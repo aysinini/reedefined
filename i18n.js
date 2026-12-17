@@ -774,6 +774,16 @@ const TRANSLATIONS = {
     'meta.terms_desc': 'The terms that apply when you read, subscribe to or contribute to Reedefined.',
     'disc.pc_public': 'Public',
     'disc.pc_view': 'View Issue →',
+    // article share button
+    'share.share': 'Share',
+    'share.menu': 'Share options',
+    'share.copy': 'Copy link',
+    'share.copied': 'Copied',
+    'share.copy_failed': 'Couldn’t copy the link',
+    'share.whatsapp': 'WhatsApp',
+    'share.x': 'X',
+    'share.linkedin': 'LinkedIn',
+    'share.email': 'Email',
   },
 
   de: {
@@ -1527,6 +1537,16 @@ const TRANSLATIONS = {
     'meta.terms_desc': 'Die Bedingungen, die gelten, wenn du Reedefined liest, abonnierst oder dazu beiträgst.',
     'disc.pc_public': 'Öffentlich',
     'disc.pc_view': 'Ausgabe ansehen →',
+    // article share button
+    'share.share': 'Teilen',
+    'share.menu': 'Teilen-Optionen',
+    'share.copy': 'Link kopieren',
+    'share.copied': 'Kopiert',
+    'share.copy_failed': 'Link konnte nicht kopiert werden',
+    'share.whatsapp': 'WhatsApp',
+    'share.x': 'X',
+    'share.linkedin': 'LinkedIn',
+    'share.email': 'E-Mail',
   },
 
   tr: {
@@ -2250,6 +2270,16 @@ const TRANSLATIONS = {
     'meta.terms_desc': 'Reedefined’ı okurken, abone olurken ya da katkı sağlarken geçerli olan koşullar.',
     'disc.pc_public': 'Herkese açık',
     'disc.pc_view': 'Sayıyı gör →',
+    // article share button
+    'share.share': 'Paylaş',
+    'share.menu': 'Paylaşım seçenekleri',
+    'share.copy': 'Bağlantıyı kopyala',
+    'share.copied': 'Kopyalandı',
+    'share.copy_failed': 'Bağlantı kopyalanamadı',
+    'share.whatsapp': 'WhatsApp',
+    'share.x': 'X',
+    'share.linkedin': 'LinkedIn',
+    'share.email': 'E-posta',
   },
 };
 
