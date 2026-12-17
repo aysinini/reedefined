@@ -742,6 +742,15 @@ const TRANSLATIONS = {
     'xlt.translated': 'Translated',
     'xlt.show_original': 'Show original',
     'xlt.failed': 'Translation failed — please try again.',
+    // site polish: page titles, 404, loading states
+    'meta.idx_title': 'Reedefined — The magazine shaped by the people you follow',
+    'meta.idx_desc': 'A personalised digital magazine. Follow the writers, critics and creators whose taste you trust. Every month, your own issue.',
+    'nf.title': 'Reedefined — Page not found',
+    'nf.eyebrow': '— Page not found',
+    'nf.h1': 'This page isn’t in this issue.',
+    'nf.p': 'The link may be out of date, or the page has moved. Everything else is right where you left it.',
+    'nf.cta': 'Back to the homepage →',
+    'common.loading': 'Loading…',
   },
 
   de: {
@@ -1463,6 +1472,15 @@ const TRANSLATIONS = {
     'xlt.translated': 'Übersetzt',
     'xlt.show_original': 'Original anzeigen',
     'xlt.failed': 'Übersetzung fehlgeschlagen — bitte erneut versuchen.',
+    // site polish: page titles, 404, loading states
+    'meta.idx_title': 'Reedefined — Das Magazin der Menschen, denen du folgst',
+    'meta.idx_desc': 'Ein persönliches digitales Magazin. Folge den Autoren, Kritikern und Kreativen, deren Geschmack du vertraust. Jeden Monat deine eigene Ausgabe.',
+    'nf.title': 'Reedefined — Seite nicht gefunden',
+    'nf.eyebrow': '— Seite nicht gefunden',
+    'nf.h1': 'Diese Seite ist nicht in dieser Ausgabe.',
+    'nf.p': 'Der Link ist vielleicht veraltet, oder die Seite ist umgezogen. Alles andere ist genau dort, wo du es verlassen hast.',
+    'nf.cta': 'Zurück zur Startseite →',
+    'common.loading': 'Wird geladen…',
   },
 
   tr: {
@@ -2154,6 +2172,15 @@ const TRANSLATIONS = {
     'xlt.translated': 'Çevrildi',
     'xlt.show_original': 'Orijinali göster',
     'xlt.failed': 'Çeviri başarısız — lütfen tekrar dene.',
+    // site polish: page titles, 404, loading states
+    'meta.idx_title': 'Reedefined — Takip ettiğin insanların şekillendirdiği dergi',
+    'meta.idx_desc': 'Kişiselleştirilmiş dijital bir dergi. Zevkine güvendiğin yazarları, eleştirmenleri ve içerik üreticilerini takip et. Her ay sana özel bir sayı.',
+    'nf.title': 'Reedefined — Sayfa bulunamadı',
+    'nf.eyebrow': '— Sayfa bulunamadı',
+    'nf.h1': 'Bu sayfa bu sayıda yok.',
+    'nf.p': 'Bağlantı eskimiş ya da sayfa taşınmış olabilir. Geri kalan her şey bıraktığın yerde.',
+    'nf.cta': 'Ana sayfaya dön →',
+    'common.loading': 'Yükleniyor…',
   },
 };
 
@@ -2267,6 +2294,17 @@ function applyLang(lang) {
     const val = fillIssue(TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key], lang);
     if (val) el.title = val;
   });
+  // <meta name="description"> and similar: translated content attribute
+  document.querySelectorAll('[data-i18n-content]').forEach(el => {
+    const key = el.getAttribute('data-i18n-content');
+    const val = fillIssue(TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key], lang);
+    if (val) el.setAttribute('content', val);
+  });
+  // <html lang> follows the switcher so screen readers, hyphenation and
+  // spell-check use the right language. Only on pages that are actually
+  // translated: legal, privacy and terms are English-only (no data-i18n),
+  // so they keep lang="en" whatever language is selected.
+  if (document.querySelector('[data-i18n]')) document.documentElement.lang = lang;
 }
 
 function updateSwitcher(lang) {

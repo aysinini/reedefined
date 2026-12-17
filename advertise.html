@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none}
 .hs-item:last-child{border:none;padding-bottom:0}
 .hs-name{font-family:var(--H);font-size:14px;font-weight:700;color:var(--ink)}
 .hs-desc{font-family:var(--H);font-size:13px;color:var(--muted)}
-.hs-badge{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;background:var(--teal-ll);color:var(--teal)}
+.hs-badge{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;background:var(--teal-ll);color:#437139}
 
 /* WHY SECTION */
 .why{padding:72px 0;background:var(--bg)}
@@ -94,8 +94,8 @@ a{color:inherit;text-decoration:none}
 
 /* QUOTE STRIP */
 .quote-strip{background:var(--teal);padding:48px 40px;text-align:center}
-.qs-text{font-family:var(--P);font-size:clamp(22px,3vw,36px);font-weight:700color:#fff;line-height:1.3;max-width:700px;margin:0 auto 12px}
-.qs-sub{font-family:var(--C);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.qs-text{font-family:var(--P);font-size:clamp(22px,3vw,36px);font-weight:700;color:#fff;line-height:1.3;max-width:700px;margin:0 auto 12px}
+.qs-sub{font-family:var(--C);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fff}
 
 /* FOOTER */
 .footer{background:var(--ink);padding:48px 40px 32px}
@@ -115,6 +115,7 @@ a{color:inherit;text-decoration:none}
 }
 </style>
 <script src="native-bridge.js"></script>
+<script src="a11y.js" defer></script>
 <style id="rd-polish">
 /* ── Shared polish ──────────────────────────────────────────────
    The same block is pasted at the end of <head> on every public page
@@ -153,9 +154,24 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 .btn-si:hover,.btn-su:hover,.btn-hero-p:hover,.btn-hero-s:hover,.btn-p:hover,.btn-o:hover,.btn-teal:hover,.btn-out:hover,.btn-submit:hover,.btn-google:hover,.nav-btn:hover{transform:translateY(-1px)}
 .btn-submit:disabled,.btn-google:disabled,.btn-p:disabled{transform:none}
 
+/* Keyboard focus: a visible green ring on everything clickable (only for
+   keyboard use, mouse clicks don't show it). Text fields keep their own
+   focus border; dark bars get a white ring. a11y.js makes the click-only
+   <span>/<div> links reachable with Tab in the first place. */
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.nav-link:focus-visible{outline-offset:-4px}
+.fi:focus-visible,.fta:focus-visible,.form-input:focus-visible,.otp-input:focus-visible{outline:none}
+.util :focus-visible,.site-ft :focus-visible,footer.footer :focus-visible,.optin-banner :focus-visible,#pwa-banner :focus-visible{outline-color:#fff}
+
+/* Loading placeholder while Supabase data arrives (discover, newsstand, portal) */
+.rd-loading{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;padding:48px 24px;background:var(--white);font-family:var(--H);font-style:italic;font-size:15px;color:var(--light)}
+.rd-loading::before{content:"";flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--teal);animation:rdpulse 1.2s ease-in-out infinite}
+@keyframes rdpulse{0%,100%{opacity:.25}50%{opacity:1}}
+
 @media (prefers-reduced-motion:reduce){
   .lang-btn,.btn-si,.btn-su,.btn-hero-p,.btn-hero-s,.btn-p,.btn-o,.btn-teal,.btn-out,.btn-submit,.btn-google,.nav-btn{transition:none}
   .btn-si:hover,.btn-su:hover,.btn-hero-p:hover,.btn-hero-s:hover,.btn-p:hover,.btn-o:hover,.btn-teal:hover,.btn-out:hover,.btn-submit:hover,.btn-google:hover,.nav-btn:hover{transform:none}
+  .rd-loading::before{animation:none}
 }
 
 /* ── Page-specific ── */

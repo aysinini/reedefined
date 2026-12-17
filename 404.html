@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title data-i18n="nf.title">Reedefined — Page not found</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Netlify serves this page for any URL that doesn't exist, at any depth,
+     so every path here is absolute (/i18n.js, /index.html). -->
+<style>
+:root{
+  --ink:#0C0C0C;--mid:#3A3A3A;--muted:#4A4A4A;--light:#6B6B6B;
+  --rule:#E0E0E0;--bg:#F8F7F4;--white:#FFF;
+  --teal:#4A7C3F;--teal-l:#D4DBCA;
+  --H:'Libre Baskerville',Georgia,serif;
+  --C:'Barlow Condensed',sans-serif;
+  --S:'Barlow',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--ink);font-family:var(--S);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+.topbar{border-bottom:3px solid var(--ink);padding:0 32px;min-height:64px;display:flex;align-items:center;justify-content:space-between;padding-top:env(safe-area-inset-top)}
+.tb-logo{font-family:var(--H);font-size:20px;font-weight:400;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.lang{display:flex;gap:6px;align-items:center}
+.lang-btn{background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)}
+.lang-sep{color:var(--rule)}
+.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:620px;width:100%;margin:0 auto;padding:72px 24px 96px}
+.code{font-family:var(--H);font-size:clamp(72px,18vw,120px);line-height:1;color:var(--teal-l);letter-spacing:.04em;margin-bottom:20px}
+.eyebrow{font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.h1{font-family:var(--H);font-size:clamp(26px,5vw,34px);font-weight:400;line-height:1.25;letter-spacing:.03em;margin-bottom:18px}
+p{font-family:var(--S);font-size:16px;line-height:1.75;color:var(--mid);margin-bottom:30px;max-width:520px}
+.cta{align-self:flex-start;display:inline-block;font-family:var(--C);font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--ink);color:#fff;border-radius:24px;padding:12px 26px;text-decoration:none;transition:background-color .2s ease,transform .2s ease}
+.cta:hover{background:var(--teal);transform:translateY(-1px)}
+@media(max-width:480px){.topbar{padding-left:18px;padding-right:18px}}
+@media(max-width:360px){.topbar{padding-left:14px;padding-right:14px}.tb-logo{font-size:19px;letter-spacing:.04em}}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}.cta:hover{transform:none}}
+</style>
+<script src="/i18n.js"></script>
+<style id="rd-polish">
+/* ── Shared polish ──────────────────────────────────────────────
+   The same block is pasted at the end of <head> on every public page
+   (index, advertise, cover-brief, legal, privacy, terms, about,
+   why-contribute, guidelines, portal, discover, newsstand) so they look
+   alike without merging their different header/footer markup. When you
+   change it, change it on all twelve pages. Page-specific additions
+   follow the shared part. (404.html carries a copy too.) */
+
+/* Header: hairline rule + frosted white background where supported */
+.nav,.topbar{border-bottom:1px solid var(--ink)}
+/* .topbar pages (about, why-contribute, guidelines, portal) get the same
+   sticky header as the .nav pages; white fallback where blur isn't supported */
+.topbar{position:sticky;top:0;z-index:100;background:var(--white)}
+/* In-page jumps (anchors, scrollIntoView) land below the sticky header */
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
+/* Keep a little air between the logo and the language switcher on phones */
+.nav-inner,.topbar{column-gap:12px}
+@media(max-width:360px){.nav-inner,.topbar{column-gap:6px}}
+@media(max-width:340px){.nav-inner,.topbar{column-gap:0}}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .nav,.topbar{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px)}
+}
+
+/* Language switcher (EN/DE/TR): larger and higher contrast. !important
+   because the buttons carry inline styles and i18n.js sets an inline
+   opacity on the inactive ones. */
+.lang-btn{font-size:13px!important;transition:opacity .2s ease,color .2s ease}
+.nav .lang-btn,.topbar .lang-btn{color:var(--ink)!important}
+.util .lang-btn{color:#fff!important}
+.lang-btn:not(.on){opacity:.72!important}
+.lang-btn.on,.lang-btn:hover{opacity:1!important}
+
+/* Buttons: one subtle hover transition everywhere */
+.btn-si,.btn-su,.btn-hero-p,.btn-hero-s,.btn-p,.btn-o,.btn-teal,.btn-out,.btn-submit,.btn-google,.nav-btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn-si:hover,.btn-su:hover,.btn-hero-p:hover,.btn-hero-s:hover,.btn-p:hover,.btn-o:hover,.btn-teal:hover,.btn-out:hover,.btn-submit:hover,.btn-google:hover,.nav-btn:hover{transform:translateY(-1px)}
+.btn-submit:disabled,.btn-google:disabled,.btn-p:disabled{transform:none}
+
+/* Keyboard focus: a visible green ring on everything clickable (only for
+   keyboard use, mouse clicks don't show it). Text fields keep their own
+   focus border; dark bars get a white ring. a11y.js makes the click-only
+   <span>/<div> links reachable with Tab in the first place. */
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.nav-link:focus-visible{outline-offset:-4px}
+.fi:focus-visible,.fta:focus-visible,.form-input:focus-visible,.otp-input:focus-visible{outline:none}
+.util :focus-visible,.site-ft :focus-visible,footer.footer :focus-visible,.optin-banner :focus-visible,#pwa-banner :focus-visible{outline-color:#fff}
+
+/* Loading placeholder while Supabase data arrives (discover, newsstand, portal) */
+.rd-loading{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;padding:48px 24px;background:var(--white);font-family:var(--H);font-style:italic;font-size:15px;color:var(--light)}
+.rd-loading::before{content:"";flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--teal);animation:rdpulse 1.2s ease-in-out infinite}
+@keyframes rdpulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .lang-btn,.btn-si,.btn-su,.btn-hero-p,.btn-hero-s,.btn-p,.btn-o,.btn-teal,.btn-out,.btn-submit,.btn-google,.nav-btn{transition:none}
+  .btn-si:hover,.btn-su:hover,.btn-hero-p:hover,.btn-hero-s:hover,.btn-p:hover,.btn-o:hover,.btn-teal:hover,.btn-out:hover,.btn-submit:hover,.btn-google:hover,.nav-btn:hover{transform:none}
+  .rd-loading::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="tb-logo" href="/index.html">Reedefined</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+    <span class="lang-sep" aria-hidden="true">/</span>
+    <button class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+    <span class="lang-sep" aria-hidden="true">/</span>
+    <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="code" aria-hidden="true">404</div>
+  <div class="eyebrow" data-i18n="nf.eyebrow">— Page not found</div>
+  <h1 class="h1" data-i18n="nf.h1">This page isn’t in this issue.</h1>
+  <p data-i18n="nf.p">The link may be out of date, or the page has moved. Everything else is right where you left it.</p>
+  <a class="cta" href="/index.html" data-i18n="nf.cta">Back to the homepage →</a>
+</main>
+
+</body>
+</html>
