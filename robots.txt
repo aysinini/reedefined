@@ -1,0 +1,19 @@
+# robots.txt for https://reedefined.app
+# Everything is crawlable except sign-in, account and admin/editor pages.
+
+User-agent: *
+Allow: /
+
+# Sign-in and post-login flows
+Disallow: /portal
+Disallow: /choose
+Disallow: /callback
+Disallow: /connections
+
+# Account, contributor dashboard, editor and admin tools
+Disallow: /dashboard
+Disallow: /editor-portal
+Disallow: /studio
+Disallow: /profile-edit
+
+Sitemap: https://reedefined.app/sitemap.xml
