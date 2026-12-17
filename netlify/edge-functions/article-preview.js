@@ -18,7 +18,7 @@
 const SUPABASE_URL = 'https://gseuejqqwkdjkhxfxxwy.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy';
 const SITE = 'https://reedefined.app';
-const DEFAULT_IMAGE = `${SITE}/images/og-image.jpg`;
+const DEFAULT_IMAGE = `${SITE}/images/og-image.jpg?v=2`;
 const DEFAULT_DESCRIPTION = 'A personalised digital magazine. Follow the writers, critics and creators whose taste you trust. Every month, your own issue.';
 const MAX_DESCRIPTION = 200;
 const CACHE_SECONDS = 300;
