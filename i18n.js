@@ -751,6 +751,29 @@ const TRANSLATIONS = {
     'nf.p': 'The link may be out of date, or the page has moved. Everything else is right where you left it.',
     'nf.cta': 'Back to the homepage →',
     'common.loading': 'Loading…',
+    // page titles + meta descriptions, discover public-issue cards
+    'meta.disc_title': 'Reedefined — Discover',
+    'meta.disc_desc': 'Discover the writers, critics and creators shaping Reedefined. Follow the voices whose taste you trust and build your own monthly issue.',
+    'meta.ns_title': 'Reedefined — The Magazine',
+    'meta.ns_desc': 'This month’s Reedefined: essays, reviews, playlists and more from the contributors you follow, plus the horoscope and the monthly puzzle.',
+    'meta.about_title': 'Reedefined — About',
+    'meta.about_desc': 'Why Reedefined exists: a letter from Ayşegül Sinmaz about a magazine shaped by the people you follow.',
+    'meta.adv_title': 'Reedefined — Advertise',
+    'meta.adv_desc': 'Advertise in Reedefined and reach readers who choose what they read. Advertising options, upcoming issues and an enquiry form.',
+    'meta.brief_title': 'Reedefined — Cover Brief · Issue No. 1',
+    'meta.brief_desc': 'Open call for illustrators: the cover brief for Reedefined Issue No. 1. Theme, format, deadline and how to submit your artwork.',
+    'meta.why_title': 'Reedefined — Why Contribute',
+    'meta.why_desc': 'Why write for Reedefined: what contributors get, who reads them, and how your work reaches readers who chose to follow you.',
+    'meta.gl_title': 'Reedefined — How to Contribute',
+    'meta.gl_desc': 'How to contribute to Reedefined: what we publish, how to submit your work, and the editorial guidelines every piece follows.',
+    'meta.legal_title': 'Reedefined — Legal',
+    'meta.legal_desc': 'Legal information for Reedefined: contact details and links to our privacy policy and terms of service.',
+    'meta.privacy_title': 'Reedefined — Privacy Policy',
+    'meta.privacy_desc': 'How Reedefined collects, uses and protects your personal data, and the rights you have over it.',
+    'meta.terms_title': 'Reedefined — Terms of Service',
+    'meta.terms_desc': 'The terms that apply when you read, subscribe to or contribute to Reedefined.',
+    'disc.pc_public': 'Public',
+    'disc.pc_view': 'View Issue →',
   },
 
   de: {
@@ -1481,6 +1504,29 @@ const TRANSLATIONS = {
     'nf.p': 'Der Link ist vielleicht veraltet, oder die Seite ist umgezogen. Alles andere ist genau dort, wo du es verlassen hast.',
     'nf.cta': 'Zurück zur Startseite →',
     'common.loading': 'Wird geladen…',
+    // page titles + meta descriptions, discover public-issue cards
+    'meta.disc_title': 'Reedefined — Entdecken',
+    'meta.disc_desc': 'Entdecke die Autoren, Kritiker und Kreativen hinter Reedefined. Folge den Stimmen, deren Geschmack du vertraust, und gestalte deine eigene Ausgabe.',
+    'meta.ns_title': 'Reedefined — Das Magazin',
+    'meta.ns_desc': 'Die aktuelle Ausgabe von Reedefined: Essays, Kritiken, Playlists und mehr von den Menschen, denen du folgst, dazu Horoskop und Monatsrätsel.',
+    'meta.about_title': 'Reedefined — Über uns',
+    'meta.about_desc': 'Warum es Reedefined gibt: ein Brief von Ayşegül Sinmaz über ein Magazin, geprägt von den Menschen, denen du folgst.',
+    'meta.adv_title': 'Reedefined — Werbung',
+    'meta.adv_desc': 'Werben in Reedefined: Erreiche Leser, die selbst wählen, was sie lesen. Werbemöglichkeiten, kommende Ausgaben und ein Anfrageformular.',
+    'meta.brief_title': 'Reedefined — Cover-Brief · Ausgabe Nr. 1',
+    'meta.brief_desc': 'Offener Aufruf für Illustratoren: das Cover-Brief für Reedefined Ausgabe Nr. 1. Thema, Format, Deadline und wie du deine Arbeit einreichst.',
+    'meta.why_title': 'Reedefined — Warum mitwirken',
+    'meta.why_desc': 'Warum für Reedefined schreiben: was Contributors erwartet, wer sie liest und wie deine Arbeit Leser erreicht, die dir bewusst folgen.',
+    'meta.gl_title': 'Reedefined — Wie man mitwirkt',
+    'meta.gl_desc': 'Wie man bei Reedefined mitwirkt: was wir veröffentlichen, wie du deine Arbeit einreichst und welche redaktionellen Richtlinien gelten.',
+    'meta.legal_title': 'Reedefined — Rechtliches',
+    'meta.legal_desc': 'Rechtliche Informationen zu Reedefined: Kontaktdaten sowie Links zu unserer Datenschutzerklärung und unseren Nutzungsbedingungen.',
+    'meta.privacy_title': 'Reedefined — Datenschutzerklärung',
+    'meta.privacy_desc': 'Wie Reedefined deine personenbezogenen Daten erhebt, nutzt und schützt, und welche Rechte du daran hast.',
+    'meta.terms_title': 'Reedefined — Nutzungsbedingungen',
+    'meta.terms_desc': 'Die Bedingungen, die gelten, wenn du Reedefined liest, abonnierst oder dazu beiträgst.',
+    'disc.pc_public': 'Öffentlich',
+    'disc.pc_view': 'Ausgabe ansehen →',
   },
 
   tr: {
@@ -2181,6 +2227,29 @@ const TRANSLATIONS = {
     'nf.p': 'Bağlantı eskimiş ya da sayfa taşınmış olabilir. Geri kalan her şey bıraktığın yerde.',
     'nf.cta': 'Ana sayfaya dön →',
     'common.loading': 'Yükleniyor…',
+    // page titles + meta descriptions, discover public-issue cards
+    'meta.disc_title': 'Reedefined — Keşfet',
+    'meta.disc_desc': 'Reedefined’ı şekillendiren yazarları, eleştirmenleri ve içerik üreticilerini keşfet. Zevkine güvendiğin sesleri takip et, kendi sayını oluştur.',
+    'meta.ns_title': 'Reedefined — Dergi',
+    'meta.ns_desc': 'Reedefined’ın bu ayki sayısı: takip ettiğin kişilerden denemeler, eleştiriler, çalma listeleri ve daha fazlası; burçlar ve aylık bulmaca da içinde.',
+    'meta.about_title': 'Reedefined — Hakkında',
+    'meta.about_desc': 'Reedefined neden var: Ayşegül Sinmaz’dan, takip ettiğin insanların şekillendirdiği bir dergi üzerine bir mektup.',
+    'meta.adv_title': 'Reedefined — Reklam Ver',
+    'meta.adv_desc': 'Reedefined’da reklam ver, ne okuyacağını kendi seçen okurlara ulaş. Reklam seçenekleri, yaklaşan sayılar ve başvuru formu.',
+    'meta.brief_title': 'Reedefined — Kapak Notu · Sayı No. 1',
+    'meta.brief_desc': 'İllüstratörler için açık çağrı: Reedefined Sayı No. 1 kapak notu. Tema, format, son tarih ve çalışmanı nasıl göndereceğin.',
+    'meta.why_title': 'Reedefined — Neden katkı sağlamalı',
+    'meta.why_desc': 'Neden Reedefined için yazmalısın: katkı sağlayanları neler bekliyor, onları kimler okuyor ve yazıların seni takip etmeyi seçen okurlara nasıl ulaşıyor.',
+    'meta.gl_title': 'Reedefined — Nasıl katkı sağlanır',
+    'meta.gl_desc': 'Reedefined’a nasıl katkı sağlanır: neler yayımlıyoruz, çalışmanı nasıl gönderirsin ve her yazının uyduğu editoryal kurallar.',
+    'meta.legal_title': 'Reedefined — Yasal',
+    'meta.legal_desc': 'Reedefined yasal bilgileri: iletişim bilgileri ile gizlilik politikamıza ve kullanım koşullarımıza bağlantılar.',
+    'meta.privacy_title': 'Reedefined — Gizlilik Politikası',
+    'meta.privacy_desc': 'Reedefined’ın kişisel verilerini nasıl topladığı, kullandığı ve koruduğu, ve bu veriler üzerindeki hakların.',
+    'meta.terms_title': 'Reedefined — Kullanım Koşulları',
+    'meta.terms_desc': 'Reedefined’ı okurken, abone olurken ya da katkı sağlarken geçerli olan koşullar.',
+    'disc.pc_public': 'Herkese açık',
+    'disc.pc_view': 'Sayıyı gör →',
   },
 };
 
@@ -2302,9 +2371,10 @@ function applyLang(lang) {
   });
   // <html lang> follows the switcher so screen readers, hyphenation and
   // spell-check use the right language. Only on pages that are actually
-  // translated: legal, privacy and terms are English-only (no data-i18n),
-  // so they keep lang="en" whatever language is selected.
-  if (document.querySelector('[data-i18n]')) document.documentElement.lang = lang;
+  // translated: legal, privacy and terms are English-only (no data-i18n in
+  // their body; only <title>/description are translated), so they keep
+  // lang="en" whatever language is selected.
+  if (document.querySelector('body [data-i18n]')) document.documentElement.lang = lang;
 }
 
 function updateSwitcher(lang) {
