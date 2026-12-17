@@ -30,6 +30,44 @@ p{font-family:var(--S);font-size:16px;line-height:1.75;color:var(--mid);margin-b
 </style>
 <script src="i18n.js"></script>
 <script src="native-bridge.js"></script>
+<style id="rd-polish">
+/* ── Shared polish ──────────────────────────────────────────────
+   The same block is pasted at the end of <head> on every public page
+   (index, advertise, cover-brief, legal, privacy, terms, about,
+   why-contribute, guidelines, portal, discover, newsstand) so they look
+   alike without merging their different header/footer markup. When you
+   change it, change it on all twelve pages. Page-specific additions
+   follow the shared part. */
+
+/* Header: hairline rule + frosted white background where supported */
+.nav,.topbar{border-bottom:1px solid var(--ink)}
+/* Keep a little air between the logo and the language switcher on phones */
+.nav-inner,.topbar{column-gap:12px}
+@media(max-width:360px){.nav-inner,.topbar{column-gap:6px}}
+@media(max-width:340px){.nav-inner,.topbar{column-gap:0}}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .nav,.topbar{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px)}
+}
+
+/* Language switcher (EN/DE/TR): larger and higher contrast. !important
+   because the buttons carry inline styles and i18n.js sets an inline
+   opacity on the inactive ones. */
+.lang-btn{font-size:13px!important;transition:opacity .2s ease,color .2s ease}
+.nav .lang-btn,.topbar .lang-btn{color:var(--ink)!important}
+.util .lang-btn{color:#fff!important}
+.lang-btn:not(.on){opacity:.72!important}
+.lang-btn.on,.lang-btn:hover{opacity:1!important}
+
+/* Buttons: one subtle hover transition everywhere */
+.btn-si,.btn-su,.btn-hero-p,.btn-hero-s,.btn-p,.btn-o,.btn-teal,.btn-out,.btn-submit,.btn-google,.nav-btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease,transform .2s ease,box-shadow .2s ease}
+.btn-si:hover,.btn-su:hover,.btn-hero-p:hover,.btn-hero-s:hover,.btn-p:hover,.btn-o:hover,.btn-teal:hover,.btn-out:hover,.btn-submit:hover,.btn-google:hover,.nav-btn:hover{transform:translateY(-1px)}
+.btn-submit:disabled,.btn-google:disabled,.btn-p:disabled{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .lang-btn,.btn-si,.btn-su,.btn-hero-p,.btn-hero-s,.btn-p,.btn-o,.btn-teal,.btn-out,.btn-submit,.btn-google,.nav-btn{transition:none}
+  .btn-si:hover,.btn-su:hover,.btn-hero-p:hover,.btn-hero-s:hover,.btn-p:hover,.btn-o:hover,.btn-teal:hover,.btn-out:hover,.btn-submit:hover,.btn-google:hover,.nav-btn:hover{transform:none}
+}
+</style>
 </head>
 <body>
 
