@@ -1,3 +1,18 @@
+// ══════════════════════════════════════════════
+// ISSUE SCHEDULE — the single source of truth for every issue date on
+// the site and in the iOS/Android apps. To move an issue, change the
+// dates here (YYYY-MM-DD), then run `npm run cap:sync` so the native
+// bundles pick it up. Translation strings below never spell out a month:
+// they use {month} / {deadline} / {deadline_short} / {launch_short} /
+// {next_month} placeholders that fillIssue() renders per language.
+// ══════════════════════════════════════════════
+const ISSUE = {
+  number: 1,
+  deadline: '2027-01-15', // last day to submit, inclusive
+  launch:   '2027-02-01', // publication date
+  next: { number: 2, launch: '2027-03-01' },
+};
+
 const TRANSLATIONS = {
   en: {
     // Nav
@@ -13,7 +28,7 @@ const TRANSLATIONS = {
     'nav.back': 'Back to Studio →',
 
     // Index
-    'index.eyebrow': 'Issue No. 1 · September 2026',
+    'index.eyebrow': 'Issue No. 1 · {month}',
     'index.h1': 'The magazine<br><em>shaped by the<br>people you follow.</em>',
     'index.sub': 'Every month a personalised issue — assembled from the columns, playlists, film diaries and wardrobes of the contributors you choose to follow.',
     'index.join': 'Join the Waitlist →',
@@ -44,7 +59,7 @@ const TRANSLATIONS = {
     'portal.waitlist.thanks': 'You\'re on the list.',
 
     // Newsstand
-    'newsstand.eyebrow': 'Issue No. 1 · September 2026',
+    'newsstand.eyebrow': 'Issue No. 1 · {month}',
     'newsstand.welcome': 'Good morning.',
     'newsstand.sub': 'Your personalised issue is ready.',
     'newsstand.open': 'Open Flip Reader',
@@ -54,7 +69,7 @@ const TRANSLATIONS = {
     'newsstand.follow': 'Follow',
 
     // Discover
-    'discover.eyebrow': 'Issue No. 1 · September 2026',
+    'discover.eyebrow': 'Issue No. 1 · {month}',
     'discover.h1': 'Discover<br><em>who to follow.</em>',
     'discover.sub': 'Browse the contributors who write for Reedefined — and see the public issues of people whose taste you admire.',
     'discover.featured': 'Featured This Month',
@@ -80,7 +95,7 @@ const TRANSLATIONS = {
     'conn.privacy_text': 'We only read public data via official APIs. We never post, like, follow or take any action on your behalf.',
 
     // Cover brief
-    'brief.eyebrow': 'Open Call · Issue No. 1 · September 2026',
+    'brief.eyebrow': 'Open Call · Issue No. 1 · {month}',
     'brief.h1': 'Cover<br>Brief.',
     'brief.sub': 'We are looking for an illustrator for the cover of Issue No. 1. Open call. Voluntary, full credit on the cover, in the issue and across our platforms. Your work will be seen by our readers.',
     'brief.submit': 'Submit My Work →',
@@ -145,14 +160,14 @@ const TRANSLATIONS = {
     'dash.empty_followers': 'No followers yet.',
     'dash.empty_following': 'Not following anyone yet.',
     'dash.current_issue': 'Current Issue',
-    'dash.submit_deadline_notice': "Submit before 25 August to be included in this issue. Drafts not submitted by the deadline won't appear in the magazine.",
+    'dash.submit_deadline_notice': "Submit by {deadline_short} to be included in this issue. Drafts not submitted by the deadline won't appear in the magazine.",
     'dash.no_draft': 'No draft in progress for this issue.',
-    'dash.editable_until': 'Editable until August 25',
+    'dash.editable_until': 'Editable until {deadline_short}',
     'dash.edit_link': 'Edit ↗',
     'dash.editing_closed': 'Editing closed',
     'dash.draft_badge': 'Draft',
     'dash.untitled': 'Untitled',
-    'dash.no_past_issues': 'No past issues yet — Issue No. 1 launches in September 2026.',
+    'dash.no_past_issues': 'No past issues yet — Issue No. 1 launches in {month}.',
     'dash.all_categories': 'All categories',
     'dash.all_dates': 'All dates',
     'dash.no_filter_match': 'No articles match these filters.',
@@ -284,14 +299,14 @@ const TRANSLATIONS = {
     'ns.your_issue': 'Your Issue',
     'ns.your_issue_empty': 'No articles yet, follow contributors on the Discover page and your issue will fill up here.',
     'ns.empty_contributors': 'No contributors have published yet.',
-    'ticker.live': 'Issue No. 1 — September 2026 — In the Making',
+    'ticker.live': 'Issue No. 1 — {month} — In the Making',
     // Index / landing page
     'idx.nav_discover': 'Discover',
     'idx.nav_advertise': 'Advertise',
     'idx.nav_illustrators': 'Illustrators',
     'idx.signin': 'Sign In',
     'idx.signup': 'Sign Up →',
-    'idx.hero_eyebrow': 'Issue No. 1 · September 2026',
+    'idx.hero_eyebrow': 'Issue No. 1 · {month}',
     'idx.hero_h1_1': 'The magazine',
     'idx.hero_h1_2': 'shaped by the',
     'idx.hero_h1_3': 'people you follow.',
@@ -402,7 +417,7 @@ const TRANSLATIONS = {
     'ns.footer_about': 'About',
     'ns.footer_signup': 'Sign Up',
     'ns.footer_signin': 'Sign In',
-    'ns.contributors_issue_label': 'Contributors — September 2026',
+    'ns.contributors_issue_label': 'Contributors — {month}',
     'ns.contributors_this_issue': 'Contributors this issue',
     'ns.footer_tagline': 'The magazine shaped by the people you follow.',
     // Discover page
@@ -442,6 +457,7 @@ const TRANSLATIONS = {
     'ep.body_ph': "Start writing. This is your column, your voice is the whole point.",
     'ep.preview': 'Preview ↗',
     'ep.submit': 'Submit Column →',
+    'ep.submit_title': 'Publish to Issue No. 1 · {month}',
     'ep.add_video': 'Video',
     'ep.add_photo': 'Photo/GIF',
     'ep.add_product': 'Product',
@@ -460,11 +476,11 @@ const TRANSLATIONS = {
     'disc.optin_sub': 'Let others see what you\'re reading this month — your contributors, your taste, your issue. You can turn it off at any time.',
     'ns.write_cta': 'Write →',
     'ns.become_contributor': 'Become a Contributor →',
-    'ns.masthead_date': 'Reedefined · September 2026',
+    'ns.masthead_date': 'Reedefined · {month}',
     'ns.stat_new': 'New',
-    'ns.stat_deadline_date': '25 August',
-    'ns.stat_launch_date': '1 September',
-    'ns.current_month': 'September 2026',
+    'ns.stat_deadline_date': '{deadline_short}',
+    'ns.stat_launch_date': '{launch_short}',
+    'ns.current_month': '{month}',
     'dash.newsstand': 'Newsstand',
     'dash.reported': 'Reported',
     'dash.loading': 'Loading…',
@@ -486,7 +502,7 @@ const TRANSLATIONS = {
     'mr.previous': '← Previous',
     'mr.my_portal': '← My Portal',
     'mr.share_title': 'Share your issue',
-    'idx.hero_eyebrow_full': 'Reedefined — Issue No. 1 · September 2026',
+    'idx.hero_eyebrow_full': 'Reedefined — Issue No. 1 · {month}',
     'mr.share_preview_sub': 'My personalised issue: Cinema, Music, Food, Fashion',
     'mr.copy_link': 'Copy Link',
     'mr.link_copied': 'Link copied to clipboard ✓',
@@ -554,9 +570,9 @@ const TRANSLATIONS = {
     'adv.enquire_now': 'Enquire Now →',
     'adv.view_formats': 'View Formats',
     'adv.current_opps': 'Current opportunities',
-    'adv.issue1_desc': 'September 2026 · Launch issue',
+    'adv.issue1_desc': '{month} · Launch issue',
     'adv.issue2_name': 'Issue No. 2',
-    'adv.issue2_desc': 'October 2026 — booking open',
+    'adv.issue2_desc': '{next_month} — booking open',
     'adv.badge_open': 'Open',
     'adv.why_h': 'Why Reedefined',
     'adv.why1_t': 'Curated, not algorithmic',
@@ -583,7 +599,7 @@ const TRANSLATIONS = {
     'adv.fmt4_desc': 'Your brand associated with the cover of an issue — limited availability, maximum visibility.',
     'adv.fmt4_price': 'Exclusive — enquire for pricing',
     'idx.hero_h1_full': '"The magazine shaped by the people you follow."',
-    'adv.qs_sub': 'Reedefined · Issue No. 1 · September 2026',
+    'adv.qs_sub': 'Reedefined · Issue No. 1 · {month}',
     'adv.contact_h': 'Get in Touch',
     'adv.contact_sub': 'Start the conversation.',
     'adv.brand_company': 'Brand / Company',
@@ -592,14 +608,14 @@ const TRANSLATIONS = {
     'adv.opt_not_sure': 'Not sure yet',
     'adv.preferred_issue': 'Preferred Issue',
     'adv.select_issue': 'Select an issue',
-    'adv.opt_issue2': 'Issue No. 2 · October 2026',
+    'adv.opt_issue2': 'Issue No. 2 · {next_month}',
     'adv.opt_open_discussion': 'Open to discussion',
     'adv.tell_us': 'Tell us about your brand',
     'adv.form_note': 'We respond to all enquiries within 48 hours. No commitment required.',
     'adv.brand_name_ph': 'Brand name',
     'adv.brand_desc_ph': 'What does your brand do, and why does Reedefined feel like the right fit?',
     'ep.draft_saved': 'Draft saved',
-    'ep.deadline_notice': 'Contributing to Issue No. 1 · Deadline 25 August 2026',
+    'ep.deadline_notice': 'Contributing to Issue No. 1 · Deadline {deadline}',
     'ep.add_content': 'Add Content',
     'ep.spotify': 'Spotify',
     'ep.social_import': 'Social Import',
@@ -635,7 +651,7 @@ const TRANSLATIONS = {
     'ep.link_title_placeholder': 'Link title will appear here',
     'ep.add_to_column_cap': 'Add to Column →',
     'ep.publish_title': 'Publish this column?',
-    'ep.publish_desc': 'This publishes it immediately under Issue No. 1 · September 2026 — every Reedefined reader will be able to see it right away, and it can no longer be edited or deleted from your dashboard. Make sure it is ready.',
+    'ep.publish_desc': 'This publishes it immediately under Issue No. 1 · {month} — every Reedefined reader will be able to see it right away, and it can no longer be edited or deleted from your dashboard. Make sure it is ready.',
     'ep.not_yet': 'Not yet',
     'ep.checking_column': 'Checking your column…',
     'ep.checking_column_desc': 'Our AI is reviewing your content before it reaches your readers. This takes just a moment.',
@@ -741,7 +757,7 @@ const TRANSLATIONS = {
     'nav.join': 'Registrieren →',
     'nav.back': 'Zurück zum Studio →',
 
-    'index.eyebrow': 'Ausgabe Nr. 1 · September 2026',
+    'index.eyebrow': 'Ausgabe Nr. 1 · {month}',
     'index.h1': 'Das Magazin,<br><em>geformt von den<br>Menschen, denen du folgst.</em>',
     'index.sub': 'Jeden Monat eine personalisierte Ausgabe — zusammengestellt aus den Kolumnen, Playlists, Filmtagebüchern und Garderoben der Beitragenden, denen du folgst.',
     'index.join': 'Warteliste beitreten →',
@@ -770,7 +786,7 @@ const TRANSLATIONS = {
     'portal.waitlist.join': 'Registrieren →',
     'portal.waitlist.thanks': 'Konto erstellt. Bitte E-Mail bestätigen.',
 
-    'newsstand.eyebrow': 'Ausgabe Nr. 1 · September 2026',
+    'newsstand.eyebrow': 'Ausgabe Nr. 1 · {month}',
     'newsstand.welcome': 'Guten Morgen.',
     'newsstand.sub': 'Deine personalisierte Ausgabe ist bereit.',
     'newsstand.open': 'Flip-Reader öffnen',
@@ -779,7 +795,7 @@ const TRANSLATIONS = {
     'newsstand.following': 'Gefolgt',
     'newsstand.follow': 'Folgen',
 
-    'discover.eyebrow': 'Ausgabe Nr. 1 · September 2026',
+    'discover.eyebrow': 'Ausgabe Nr. 1 · {month}',
     'discover.h1': 'Entdecke,<br><em>wem du folgen möchtest.</em>',
     'discover.sub': 'Entdecke die Autoren von Reedefined — und sieh die öffentlichen Ausgaben von Menschen, deren Geschmack du bewunderst.',
     'discover.featured': 'Diesen Monat empfohlen',
@@ -803,7 +819,7 @@ const TRANSLATIONS = {
     'conn.privacy': 'Datenschutzhinweis',
     'conn.privacy_text': 'Wir lesen nur öffentliche Daten über offizielle APIs. Wir posten, liken oder folgen nie in deinem Namen.',
 
-    'brief.eyebrow': 'Offener Aufruf · Ausgabe Nr. 1 · September 2026',
+    'brief.eyebrow': 'Offener Aufruf · Ausgabe Nr. 1 · {month}',
     'brief.h1': 'Cover-Brief.',
     'brief.sub': 'Wir suchen einen Illustrator für das Cover der Ausgabe Nr. 1. Offener Aufruf. Freiwillig, volle Namensnennung auf dem Cover, in der Ausgabe und auf allen unseren Plattformen. Deine Arbeit wird von unseren Lesern gesehen.',
     'brief.submit': 'Meine Arbeit einreichen →',
@@ -867,14 +883,14 @@ const TRANSLATIONS = {
     'dash.empty_followers': 'Noch keine Follower.',
     'dash.empty_following': 'Du folgst noch niemandem.',
     'dash.current_issue': 'Aktuelle Ausgabe',
-    'dash.submit_deadline_notice': 'Reiche vor dem 25. August ein, um in dieser Ausgabe enthalten zu sein. Entwürfe, die nicht fristgerecht eingereicht werden, erscheinen nicht im Magazin.',
+    'dash.submit_deadline_notice': 'Reiche bis zum {deadline_short} ein, um in dieser Ausgabe enthalten zu sein. Entwürfe, die nicht fristgerecht eingereicht werden, erscheinen nicht im Magazin.',
     'dash.no_draft': 'Kein Entwurf für diese Ausgabe in Bearbeitung.',
-    'dash.editable_until': 'Bearbeitbar bis 25. August',
+    'dash.editable_until': 'Bearbeitbar bis zum {deadline_short}',
     'dash.edit_link': 'Bearbeiten ↗',
     'dash.editing_closed': 'Bearbeitung geschlossen',
     'dash.draft_badge': 'Entwurf',
     'dash.untitled': 'Ohne Titel',
-    'dash.no_past_issues': 'Noch keine vergangenen Ausgaben — Ausgabe Nr. 1 startet im September 2026.',
+    'dash.no_past_issues': 'Noch keine vergangenen Ausgaben — Ausgabe Nr. 1 startet im {month}.',
     'dash.all_categories': 'Alle Kategorien',
     'dash.all_dates': 'Alle Daten',
     'dash.no_filter_match': 'Keine Artikel entsprechen diesen Filtern.',
@@ -1005,14 +1021,14 @@ const TRANSLATIONS = {
     'ns.your_issue': 'Deine Ausgabe',
     'ns.your_issue_empty': 'Noch keine Artikel, folge Contributors auf der Discover-Seite und deine Ausgabe füllt sich.',
     'ns.empty_contributors': 'Noch keine Contributors haben veröffentlicht.',
-    'ticker.live': 'Ausgabe Nr. 1 — September 2026 — In Arbeit',
+    'ticker.live': 'Ausgabe Nr. 1 — {month} — In Arbeit',
     // Index / landing page
     'idx.nav_discover': 'Entdecken',
     'idx.nav_advertise': 'Werbung',
     'idx.nav_illustrators': 'Illustratoren',
     'idx.signin': 'Anmelden',
     'idx.signup': 'Registrieren →',
-    'idx.hero_eyebrow': 'Ausgabe Nr. 1 · September 2026',
+    'idx.hero_eyebrow': 'Ausgabe Nr. 1 · {month}',
     'idx.hero_h1_1': 'Das Magazin,',
     'idx.hero_h1_2': 'geprägt von den',
     'idx.hero_h1_3': 'Menschen, denen du folgst.',
@@ -1123,7 +1139,7 @@ const TRANSLATIONS = {
     'ns.footer_about': 'Über uns',
     'ns.footer_signup': 'Registrieren',
     'ns.footer_signin': 'Anmelden',
-    'ns.contributors_issue_label': 'Autoren — September 2026',
+    'ns.contributors_issue_label': 'Autoren — {month}',
     'ns.contributors_this_issue': 'Autoren dieser Ausgabe',
     'ns.footer_tagline': 'Das Magazin, geprägt von den Menschen, denen du folgst.',
     // Discover page
@@ -1163,6 +1179,7 @@ const TRANSLATIONS = {
     'ep.body_ph': 'Fang an zu schreiben. Das ist deine Kolumne, deine Stimme zählt.',
     'ep.preview': 'Vorschau ↗',
     'ep.submit': 'Kolumne einreichen →',
+    'ep.submit_title': 'In Ausgabe Nr. 1 · {month} veröffentlichen',
     'ep.add_video': 'Video',
     'ep.add_photo': 'Foto/GIF',
     'ep.add_product': 'Produkt',
@@ -1181,11 +1198,11 @@ const TRANSLATIONS = {
     'disc.optin_sub': 'Lass andere sehen, was du diesen Monat liest — deine Autoren, dein Geschmack, deine Ausgabe. Du kannst es jederzeit wieder ausschalten.',
     'ns.write_cta': 'Schreiben →',
     'ns.become_contributor': 'Autor werden →',
-    'ns.masthead_date': 'Reedefined · September 2026',
+    'ns.masthead_date': 'Reedefined · {month}',
     'ns.stat_new': 'Neu',
-    'ns.stat_deadline_date': '25. August',
-    'ns.stat_launch_date': '1. September',
-    'ns.current_month': 'September 2026',
+    'ns.stat_deadline_date': '{deadline_short}',
+    'ns.stat_launch_date': '{launch_short}',
+    'ns.current_month': '{month}',
     'dash.newsstand': 'Kiosk',
     'dash.reported': 'Gemeldet',
     'dash.loading': 'Wird geladen…',
@@ -1207,7 +1224,7 @@ const TRANSLATIONS = {
     'mr.previous': '← Zurück',
     'mr.my_portal': '← Mein Portal',
     'mr.share_title': 'Teile deine Ausgabe',
-    'idx.hero_eyebrow_full': 'Reedefined — Ausgabe Nr. 1 · September 2026',
+    'idx.hero_eyebrow_full': 'Reedefined — Ausgabe Nr. 1 · {month}',
     'mr.share_preview_sub': 'Meine persönliche Ausgabe: Kino, Musik, Essen, Mode',
     'mr.copy_link': 'Link kopieren',
     'mr.link_copied': 'Link in die Zwischenablage kopiert ✓',
@@ -1275,9 +1292,9 @@ const TRANSLATIONS = {
     'adv.enquire_now': 'Jetzt anfragen →',
     'adv.view_formats': 'Formate ansehen',
     'adv.current_opps': 'Aktuelle Möglichkeiten',
-    'adv.issue1_desc': 'September 2026 · Startausgabe',
+    'adv.issue1_desc': '{month} · Startausgabe',
     'adv.issue2_name': 'Ausgabe Nr. 2',
-    'adv.issue2_desc': 'Oktober 2026 — Buchung geöffnet',
+    'adv.issue2_desc': '{next_month} — Buchung geöffnet',
     'adv.badge_open': 'Offen',
     'adv.why_h': 'Warum Reedefined',
     'adv.why1_t': 'Kuratiert, nicht algorithmisch',
@@ -1304,7 +1321,7 @@ const TRANSLATIONS = {
     'adv.fmt4_desc': 'Deine Marke verbunden mit der Titelseite einer Ausgabe — begrenzt verfügbar, maximale Sichtbarkeit.',
     'adv.fmt4_price': 'Exklusiv — Preis auf Anfrage',
     'idx.hero_h1_full': '"Das Magazin, geprägt von den Menschen, denen du folgst."',
-    'adv.qs_sub': 'Reedefined · Ausgabe Nr. 1 · September 2026',
+    'adv.qs_sub': 'Reedefined · Ausgabe Nr. 1 · {month}',
     'adv.contact_h': 'Kontakt aufnehmen',
     'adv.contact_sub': 'Starte das Gespräch.',
     'adv.brand_company': 'Marke / Unternehmen',
@@ -1313,14 +1330,14 @@ const TRANSLATIONS = {
     'adv.opt_not_sure': 'Noch unsicher',
     'adv.preferred_issue': 'Bevorzugte Ausgabe',
     'adv.select_issue': 'Ausgabe auswählen',
-    'adv.opt_issue2': 'Ausgabe Nr. 2 · Oktober 2026',
+    'adv.opt_issue2': 'Ausgabe Nr. 2 · {next_month}',
     'adv.opt_open_discussion': 'Offen für Gespräche',
     'adv.tell_us': 'Erzähl uns von deiner Marke',
     'adv.form_note': 'Wir beantworten alle Anfragen innerhalb von 48 Stunden. Unverbindlich.',
     'adv.brand_name_ph': 'Markenname',
     'adv.brand_desc_ph': 'Was macht deine Marke, und warum passt Reedefined gut dazu?',
     'ep.draft_saved': 'Entwurf gespeichert',
-    'ep.deadline_notice': 'Beitrag für Ausgabe Nr. 1 · Frist 25. August 2026',
+    'ep.deadline_notice': 'Beitrag für Ausgabe Nr. 1 · Frist {deadline}',
     'ep.add_content': 'Inhalt hinzufügen',
     'ep.spotify': 'Spotify',
     'ep.social_import': 'Social-Import',
@@ -1356,7 +1373,7 @@ const TRANSLATIONS = {
     'ep.link_title_placeholder': 'Der Linktitel erscheint hier',
     'ep.add_to_column_cap': 'Zur Kolumne hinzufügen →',
     'ep.publish_title': 'Diese Kolumne veröffentlichen?',
-    'ep.publish_desc': 'Dies veröffentlicht sie sofort unter Ausgabe Nr. 1 · September 2026 — jeder Reedefined-Leser kann sie sofort sehen, und sie kann danach nicht mehr in deinem Dashboard bearbeitet oder gelöscht werden. Stelle sicher, dass sie bereit ist.',
+    'ep.publish_desc': 'Dies veröffentlicht sie sofort unter Ausgabe Nr. 1 · {month} — jeder Reedefined-Leser kann sie sofort sehen, und sie kann danach nicht mehr in deinem Dashboard bearbeitet oder gelöscht werden. Stelle sicher, dass sie bereit ist.',
     'ep.not_yet': 'Noch nicht',
     'ep.checking_column': 'Deine Kolumne wird geprüft…',
     'ep.checking_column_desc': 'Unsere KI überprüft deinen Inhalt, bevor er deine Leser erreicht. Das dauert nur einen Moment.',
@@ -1461,7 +1478,7 @@ const TRANSLATIONS = {
     'nav.my_portal': 'Panelim',
     'nav.join': 'Kaydol →',
     'nav.back': 'Stüdyoya Dön →',
-    'index.eyebrow': 'Sayı No. 1 · Eylül 2026',
+    'index.eyebrow': 'Sayı No. 1 · {month}',
     'index.h1': 'Dergi<br><em>takip ettiğin<br>insanların şekillendirdiği.</em>',
     'index.sub': 'Her ay, takip etmeyi seçtiğin katkı sağlayanların köşe yazılarından, çalma listelerinden, film günlüklerinden ve gardıroplarından derlenen kişiselleştirilmiş bir sayı.',
     'index.join': 'Bekleme Listesine Katıl →',
@@ -1488,7 +1505,7 @@ const TRANSLATIONS = {
     'portal.waitlist.email': 'E-posta adresi',
     'portal.waitlist.join': 'Kaydol →',
     'portal.waitlist.thanks': 'Listeye eklendin.',
-    'newsstand.eyebrow': 'Sayı No. 1 · Eylül 2026',
+    'newsstand.eyebrow': 'Sayı No. 1 · {month}',
     'newsstand.welcome': 'Günaydın.',
     'newsstand.sub': 'Kişiselleştirilmiş sayın hazır.',
     'newsstand.open': 'Flip Okuyucuyu Aç',
@@ -1496,7 +1513,7 @@ const TRANSLATIONS = {
     'newsstand.discover': 'Daha fazla keşfet →',
     'newsstand.following': 'Takip Ediliyor',
     'newsstand.follow': 'Takip Et',
-    'discover.eyebrow': 'Sayı No. 1 · Eylül 2026',
+    'discover.eyebrow': 'Sayı No. 1 · {month}',
     'discover.h1': 'Kimi takip<br><em>edeceğini keşfet.</em>',
     'discover.sub': 'Reedefined için yazan katkı sağlayanlara göz at — ve beğendiğin zevke sahip kişilerin herkese açık sayılarını gör.',
     'discover.featured': 'Bu Ay Öne Çıkanlar',
@@ -1518,7 +1535,7 @@ const TRANSLATIONS = {
     'conn.disconnect': 'Bağlantıyı Kes',
     'conn.privacy': 'Gizlilik notu',
     'conn.privacy_text': 'Sadece resmi API\'ler aracılığıyla herkese açık verileri okuruz. Senin adına asla paylaşım yapmaz, beğenmez, takip etmez veya herhangi bir işlem gerçekleştirmeyiz.',
-    'brief.eyebrow': 'Açık Çağrı · Sayı No. 1 · Eylül 2026',
+    'brief.eyebrow': 'Açık Çağrı · Sayı No. 1 · {month}',
     'brief.h1': 'Kapak<br>Notu.',
     'brief.sub': 'Sayı No. 1\'in kapağı için bir illüstratör arıyoruz. Açık çağrı. Gönüllü katılım; karşılığında kapakta, sayıda ve tüm platformlarımızda tam atıf verilecek. Çalışman okuyucularımız tarafından görülecek.',
     'brief.submit': 'Çalışmamı Gönder →',
@@ -1579,14 +1596,14 @@ const TRANSLATIONS = {
     'dash.empty_followers': 'Henüz takipçi yok.',
     'dash.empty_following': 'Henüz kimseyi takip etmiyorsun.',
     'dash.current_issue': 'Güncel Sayı',
-    'dash.submit_deadline_notice': "Bu sayıya dahil olmak için 25 Ağustos'tan önce gönder. Son tarihe kadar gönderilmeyen taslaklar dergide yer almaz.",
+    'dash.submit_deadline_notice': "Bu sayıya dahil olmak için en geç {deadline_short} tarihine kadar gönder. Son tarihe kadar gönderilmeyen taslaklar dergide yer almaz.",
     'dash.no_draft': 'Bu sayı için devam eden bir taslak yok.',
-    'dash.editable_until': "25 Ağustos'a kadar düzenlenebilir",
+    'dash.editable_until': "{deadline_short} tarihine kadar düzenlenebilir",
     'dash.edit_link': 'Düzenle ↗',
     'dash.editing_closed': 'Düzenleme kapandı',
     'dash.draft_badge': 'Taslak',
     'dash.untitled': 'Başlıksız',
-    'dash.no_past_issues': "Henüz geçmiş sayı yok — Sayı No. 1 Eylül 2026'da yayınlanıyor.",
+    'dash.no_past_issues': "Henüz geçmiş sayı yok — Sayı No. 1'in yayın tarihi: {month}.",
     'dash.all_categories': 'Tüm kategoriler',
     'dash.all_dates': 'Tüm tarihler',
     'dash.no_filter_match': 'Bu filtrelere uyan makale yok.',
@@ -1699,13 +1716,13 @@ const TRANSLATIONS = {
     'ns.your_issue': 'Senin Sayın',
     'ns.your_issue_empty': 'Henüz makale yok, Keşfet sayfasından katkı sağlayanları takip et, sayın burada dolmaya başlayacak.',
     'ns.empty_contributors': 'Henüz yayınlayan katkı sağlayan yok.',
-    'ticker.live': 'Sayı No. 1 — Eylül 2026 — Hazırlanıyor',
+    'ticker.live': 'Sayı No. 1 — {month} — Hazırlanıyor',
     'idx.nav_discover': 'Keşfet',
     'idx.nav_advertise': 'Reklam Ver',
     'idx.nav_illustrators': 'İllüstratörler',
     'idx.signin': 'Giriş Yap',
     'idx.signup': 'Kaydol →',
-    'idx.hero_eyebrow': 'Sayı No. 1 · Eylül 2026',
+    'idx.hero_eyebrow': 'Sayı No. 1 · {month}',
     'idx.hero_h1_1': 'Takip ettiğin',
     'idx.hero_h1_2': 'insanların şekillendirdiği',
     'idx.hero_h1_3': 'dergi.',
@@ -1816,7 +1833,7 @@ const TRANSLATIONS = {
     'ns.footer_about': 'Hakkında',
     'ns.footer_signup': 'Kaydol',
     'ns.footer_signin': 'Giriş Yap',
-    'ns.contributors_issue_label': 'Katkı Sağlayanlar — Eylül 2026',
+    'ns.contributors_issue_label': 'Katkı Sağlayanlar — {month}',
     'ns.contributors_this_issue': 'Bu sayının katkı sağlayanları',
     'ns.footer_tagline': 'Takip ettiğin insanların şekillendirdiği dergi.',
     'disc.h1_1': 'Kimi takip',
@@ -1855,6 +1872,7 @@ const TRANSLATIONS = {
     'ep.body_ph': 'Yazmaya başla. Bu senin köşen, senin sesin bütün mesele.',
     'ep.preview': 'Önizleme ↗',
     'ep.submit': 'Köşe Yazısını Gönder →',
+    'ep.submit_title': 'Sayı No. 1 · {month} içinde yayınla',
     'ep.add_video': 'Video',
     'ep.add_photo': 'Fotoğraf/GIF',
     'ep.add_product': 'Ürün',
@@ -1872,11 +1890,11 @@ const TRANSLATIONS = {
     'disc.optin_sub': 'Bu ay ne okuduğunu başkalarının görmesine izin ver — katkı sağlayanların, zevkin, sayın. İstediğin zaman kapatabilirsin.',
     'ns.write_cta': 'Yaz →',
     'ns.become_contributor': 'Katkı Sağlayan Ol →',
-    'ns.masthead_date': 'Reedefined · Eylül 2026',
+    'ns.masthead_date': 'Reedefined · {month}',
     'ns.stat_new': 'Yeni',
-    'ns.stat_deadline_date': '25 Ağustos',
-    'ns.stat_launch_date': '1 Eylül',
-    'ns.current_month': 'Eylül 2026',
+    'ns.stat_deadline_date': '{deadline_short}',
+    'ns.stat_launch_date': '{launch_short}',
+    'ns.current_month': '{month}',
     'dash.newsstand': 'Gazete Bayisi',
     'dash.reported': 'Bildirilenler',
     'dash.loading': 'Yükleniyor…',
@@ -1898,7 +1916,7 @@ const TRANSLATIONS = {
     'mr.previous': '← Önceki',
     'mr.my_portal': '← Portalım',
     'mr.share_title': 'Sayını paylaş',
-    'idx.hero_eyebrow_full': 'Reedefined — Sayı No. 1 · Eylül 2026',
+    'idx.hero_eyebrow_full': 'Reedefined — Sayı No. 1 · {month}',
     'mr.share_preview_sub': 'Kişiselleştirilmiş sayım: Sinema, Müzik, Yemek, Moda',
     'mr.copy_link': 'Linki Kopyala',
     'mr.link_copied': 'Link panoya kopyalandı ✓',
@@ -1966,9 +1984,9 @@ const TRANSLATIONS = {
     'adv.enquire_now': 'Şimdi Bilgi Al →',
     'adv.view_formats': 'Formatları Gör',
     'adv.current_opps': 'Mevcut fırsatlar',
-    'adv.issue1_desc': 'Eylül 2026 · Lansman sayısı',
+    'adv.issue1_desc': '{month} · Lansman sayısı',
     'adv.issue2_name': 'Sayı No. 2',
-    'adv.issue2_desc': 'Ekim 2026 — rezervasyon açık',
+    'adv.issue2_desc': '{next_month} — rezervasyon açık',
     'adv.badge_open': 'Açık',
     'adv.why_h': 'Neden Reedefined',
     'adv.why1_t': 'Küratörlü, algoritmik değil',
@@ -1995,7 +2013,7 @@ const TRANSLATIONS = {
     'adv.fmt4_desc': 'Markan bir sayının kapağıyla ilişkilendirilir — sınırlı uygunluk, maksimum görünürlük.',
     'adv.fmt4_price': 'Özel — fiyat için bilgi al',
     'idx.hero_h1_full': '"Takip ettiğin insanların şekillendirdiği dergi."',
-    'adv.qs_sub': 'Reedefined · Sayı No. 1 · Eylül 2026',
+    'adv.qs_sub': 'Reedefined · Sayı No. 1 · {month}',
     'adv.contact_h': 'İletişime Geç',
     'adv.contact_sub': 'Konuşmayı başlat.',
     'adv.brand_company': 'Marka / Şirket',
@@ -2004,14 +2022,14 @@ const TRANSLATIONS = {
     'adv.opt_not_sure': 'Henüz emin değilim',
     'adv.preferred_issue': 'Tercih Edilen Sayı',
     'adv.select_issue': 'Bir sayı seç',
-    'adv.opt_issue2': 'Sayı No. 2 · Ekim 2026',
+    'adv.opt_issue2': 'Sayı No. 2 · {next_month}',
     'adv.opt_open_discussion': 'Görüşmeye açık',
     'adv.tell_us': 'Bize markanı anlat',
     'adv.form_note': '48 saat içinde tüm taleplere yanıt veririz. Taahhüt gerekmez.',
     'adv.brand_name_ph': 'Marka adı',
     'adv.brand_desc_ph': 'Markan ne yapıyor ve Reedefined neden doğru bir uyum gibi hissettiriyor?',
     'ep.draft_saved': 'Taslak kaydedildi',
-    'ep.deadline_notice': 'Sayı No. 1\'e katkı sağlıyorsun · Son Tarih 25 Ağustos 2026',
+    'ep.deadline_notice': 'Sayı No. 1\'e katkı sağlıyorsun · Son Tarih {deadline}',
     'ep.add_content': 'İçerik Ekle',
     'ep.spotify': 'Spotify',
     'ep.social_import': 'Sosyal İçe Aktarma',
@@ -2047,7 +2065,7 @@ const TRANSLATIONS = {
     'ep.link_title_placeholder': 'Link başlığı burada görünecek',
     'ep.add_to_column_cap': 'Köşe Yazısına Ekle →',
     'ep.publish_title': 'Bu köşe yazısı yayınlansın mı?',
-    'ep.publish_desc': 'Bu, Sayı No. 1 · Eylül 2026 altında hemen yayınlanır — her Reedefined okuyucusu bunu hemen görebilecek ve artık panelinden düzenlenemez veya silinemez. Hazır olduğundan emin ol.',
+    'ep.publish_desc': 'Bu, Sayı No. 1 · {month} altında hemen yayınlanır — her Reedefined okuyucusu bunu hemen görebilecek ve artık panelinden düzenlenemez veya silinemez. Hazır olduğundan emin ol.',
     'ep.not_yet': 'Henüz değil',
     'ep.checking_column': 'Köşe yazın kontrol ediliyor…',
     'ep.checking_column_desc': 'Yapay zekamız içeriğini okuyucularına ulaşmadan önce inceliyor. Bu sadece bir an sürer.',
@@ -2160,9 +2178,37 @@ function setLang(lang) {
   if (typeof applyIssueDates === 'function') applyIssueDates();
 }
 
+// ── ISSUE DATES ── (see the ISSUE object at the top of this file)
+// en-GB rather than en-US so English reads "15 January", matching the
+// site's existing day-first style.
+const ISSUE_LOCALES = { en:'en-GB', de:'de-DE', tr:'tr-TR' };
+
+function fmtIssueDate(value, opts, lang) {
+  // Date-only strings are pinned to noon UTC so no viewer timezone can
+  // shift them onto the previous/next day.
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T12:00:00Z') : new Date(value);
+  return d.toLocaleDateString(ISSUE_LOCALES[lang || getLang()] || 'en-GB', opts);
+}
+
+function issueMonth(lang)    { return fmtIssueDate(ISSUE.launch,   { month:'long', year:'numeric' }, lang); }
+function issueDeadline(lang) { return fmtIssueDate(ISSUE.deadline, { day:'numeric', month:'long', year:'numeric' }, lang); }
+
+const ISSUE_TOKENS = {
+  month:          l => issueMonth(l),
+  deadline:       l => issueDeadline(l),
+  deadline_short: l => fmtIssueDate(ISSUE.deadline, { day:'numeric', month:'long' }, l),
+  launch_short:   l => fmtIssueDate(ISSUE.launch,   { day:'numeric', month:'long' }, l),
+  next_month:     l => fmtIssueDate(ISSUE.next.launch, { month:'long', year:'numeric' }, l),
+};
+
+function fillIssue(str, lang) {
+  if (typeof str !== 'string' || str.indexOf('{') < 0) return str;
+  return str.replace(/\{(\w+)\}/g, (m, k) => ISSUE_TOKENS[k] ? ISSUE_TOKENS[k](lang) : m);
+}
+
 function t(key) {
   const lang = getLang();
-  return TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key] || key;
+  return fillIssue(TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key] || key, lang);
 }
 
 // For text set via JS directly (.textContent = ...) into an element
@@ -2188,7 +2234,7 @@ const TR_CASE_NEUTRAL_KEYS = new Set(['about.role']);
 function applyLang(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    const val = TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key];
+    const val = fillIssue(TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key], lang);
     if (val) {
       // Browsers apply CSS text-transform:uppercase using the locale-
       // unaware default case mapping (i→I), not Turkish's i→İ rule, so
@@ -2212,8 +2258,13 @@ function applyLang(lang) {
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');
-    const val = TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key];
+    const val = fillIssue(TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key], lang);
     if (val) el.placeholder = val;
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    const key = el.getAttribute('data-i18n-title');
+    const val = fillIssue(TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key], lang);
+    if (val) el.title = val;
   });
 }
 
@@ -2246,33 +2297,24 @@ document.addEventListener('DOMContentLoaded', () => {
 // ══════════════════════════════════════════════
 
 // ══════════════════════════════════════════════
-// AUTO DATE — Issue month/year auto-updates
-// Only the issue NUMBER needs manual update each month
+// ISSUE DATE ELEMENTS — fill [data-issue-date] spans from the ISSUE
+// object at the top of this file (previously this used *today's* month,
+// so e.g. a "Deadline 25 <month>" label drifted every month).
 // ══════════════════════════════════════════════
 
-const ISSUE_NUMBER = 1; // ← Update this manually each month (1, 2, 3...)
+const ISSUE_NUMBER = ISSUE.number;
 
-function getCurrentIssueDate() {
-  const localeMap = { en:'en-US', tr:'tr-TR', de:'de-DE' };
-  const lang = (typeof getLang === 'function') ? getLang() : 'en';
-  const now = new Date();
-  return now.toLocaleDateString(localeMap[lang] || 'en-US', {month:'long',year:'numeric'});
-}
-
-function getIssueLabel() {
-  return `Issue No. ${ISSUE_NUMBER} · ${getCurrentIssueDate()}`;
-}
-
-// Auto-fill any element with data-issue-date attribute
 function applyIssueDates() {
   document.querySelectorAll('[data-issue-date]').forEach(el => {
     const format = el.getAttribute('data-issue-date');
-    if (format === 'full') {
-      el.textContent = getIssueLabel();
-    } else if (format === 'month') {
-      el.textContent = getCurrentIssueDate();
+    if (format === 'month') {
+      el.textContent = issueMonth();
+    } else if (format === 'deadline') {
+      el.textContent = issueDeadline();
     } else if (format === 'number') {
-      el.textContent = `Issue No. ${ISSUE_NUMBER}`;
+      el.textContent = ISSUE_NUMBER;
+    } else if (format === 'full') {
+      el.textContent = t('idx.hero_eyebrow');
     }
   });
 }

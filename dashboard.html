@@ -195,7 +195,8 @@ async function init(){
   showTab('articles');
 }
 
-const ISSUE_DEADLINE = new Date('2026-08-25T00:00:00');
+// Drafts stay editable through the whole deadline day (ISSUE.deadline in i18n.js).
+const ISSUE_DEADLINE = new Date(ISSUE.deadline + 'T23:59:59');
 const MONTH_LOCALE_MAP = { en:'en-US', tr:'tr-TR', de:'de-DE' };
 
 function monthYearOf(iso){
