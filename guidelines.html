@@ -41,6 +41,11 @@ li{font-family:var(--S);font-size:16px;line-height:1.7;color:var(--mid);margin-b
 
 /* Header: hairline rule + frosted white background where supported */
 .nav,.topbar{border-bottom:1px solid var(--ink)}
+/* .topbar pages (about, why-contribute, guidelines, portal) get the same
+   sticky header as the .nav pages; white fallback where blur isn't supported */
+.topbar{position:sticky;top:0;z-index:100;background:var(--white)}
+/* In-page jumps (anchors, scrollIntoView) land below the sticky header */
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 /* Keep a little air between the logo and the language switcher on phones */
 .nav-inner,.topbar{column-gap:12px}
 @media(max-width:360px){.nav-inner,.topbar{column-gap:6px}}

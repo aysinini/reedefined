@@ -133,6 +133,11 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Header: hairline rule + frosted white background where supported */
 .nav,.topbar{border-bottom:1px solid var(--ink)}
+/* .topbar pages (about, why-contribute, guidelines, portal) get the same
+   sticky header as the .nav pages; white fallback where blur isn't supported */
+.topbar{position:sticky;top:0;z-index:100;background:var(--white)}
+/* In-page jumps (anchors, scrollIntoView) land below the sticky header */
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 /* Keep a little air between the logo and the language switcher on phones */
 .nav-inner,.topbar{column-gap:12px}
 @media(max-width:360px){.nav-inner,.topbar{column-gap:6px}}
@@ -161,6 +166,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 }
 
 /* ── Page-specific ── */
+/* Footer links wrap on narrow screens (DE "Kontakt" ran off the edge) */
+.footer-links{flex-wrap:wrap;row-gap:8px}
 /* Form section rule */
 .form-section{border-top-width:1px}
 </style>

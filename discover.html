@@ -251,6 +251,11 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 
 /* Header: hairline rule + frosted white background where supported */
 .nav,.topbar{border-bottom:1px solid var(--ink)}
+/* .topbar pages (about, why-contribute, guidelines, portal) get the same
+   sticky header as the .nav pages; white fallback where blur isn't supported */
+.topbar{position:sticky;top:0;z-index:100;background:var(--white)}
+/* In-page jumps (anchors, scrollIntoView) land below the sticky header */
+html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 /* Keep a little air between the logo and the language switcher on phones */
 .nav-inner,.topbar{column-gap:12px}
 @media(max-width:360px){.nav-inner,.topbar{column-gap:6px}}
@@ -279,6 +284,13 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 }
 
 /* ── Page-specific ── */
+/* Language switcher row for widths where the .util bar is hidden */
+.lang-m{display:none}
+@media(max-width:1024px){
+  .lang-m{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:8px 16px;border-bottom:1px solid var(--rule);background:var(--white);font-family:var(--C);font-size:13px;letter-spacing:1px}
+  .lang-m .lang-btn{color:var(--ink)!important}
+  .lang-m .lang-sep{color:var(--rule)}
+}
 /* Active-tab underline: realign to the new 1px header rule */
 .nav-link{margin-bottom:-1px}
 /* Section-head rules */
@@ -333,6 +345,9 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
     </div>
   </div>
 </nav>
+<!-- Language switcher for phones/tablets (the .util bar holding it is hidden there) -->
+<div class="lang-m" role="group" aria-label="Language"><button class="lang-btn" data-lang="en" onclick="setLang('en');applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">EN</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">DE</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">TR</button></div>
+
 
 <!-- HERO -->
 <div class="hero">
