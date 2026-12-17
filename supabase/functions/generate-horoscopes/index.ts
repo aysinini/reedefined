@@ -19,6 +19,10 @@
 //   curl -X POST .../functions/v1/generate-horoscopes -d '{"issue_number":1,"stage":"de"}'
 //   curl -X POST .../functions/v1/generate-horoscopes -d '{"issue_number":1,"stage":"tr"}'
 // (de/tr read the already-saved "en" rows for that issue_number, so "en" must run first.)
+//
+// Optional "target_month" (e.g. "February 2027"): writes the horoscopes for
+// that month instead of the current one — needed when an issue is generated
+// ahead of its launch month. Pass the same value to all three stages.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -71,9 +75,12 @@ function extractFinalText(data: any): string {
   return (textBlocks[textBlocks.length - 1]?.text || "").trim();
 }
 
-async function generateEnglish(apiKey: string): Promise<Record<string, string>> {
+async function generateEnglish(apiKey: string, targetMonth?: string): Promise<Record<string, string>> {
+  const transits = targetMonth
+    ? `the astrological transits forecast for ${targetMonth} (planetary positions, ingresses, major aspects during that month)`
+    : `this month's current astrological transits (planetary positions, major aspects)`;
   const prompt =
-    `Research this month's current astrological transits (planetary positions, major aspects) ` +
+    `Research ${transits} ` +
     `from a reputable astrology source such as astro.com. Then, based on that research, write ` +
     `short horoscopes (3-4 sentences each) for all 12 zodiac signs. Match the editorial voice of ` +
     `a stylish, contemporary lifestyle magazine: elegant, warm, with a light, knowing wit — never ` +
@@ -117,9 +124,10 @@ async function localize(
   apiKey: string,
   english: Record<string, string>,
   langName: string,
+  targetMonth?: string,
 ): Promise<Record<string, string>> {
   const prompt =
-    `Here are this month's English horoscopes for all 12 zodiac signs, written for a stylish ` +
+    `Here are ${targetMonth ? `the ${targetMonth}` : "this month's"} English horoscopes for all 12 zodiac signs, written for a stylish ` +
     `lifestyle magazine (elegant, warm, lightly witty tone):\n\n${JSON.stringify(english, null, 2)}\n\n` +
     `Localize these naturally into ${langName} — this is not a literal translation. Adapt the ` +
     `phrasing, idiom, and rhythm so it reads like it was originally written by a ${langName}-speaking ` +
@@ -148,7 +156,8 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { issue_number, stage } = await req.json();
+    const { issue_number, stage, target_month } = await req.json();
+    const targetMonth = typeof target_month === "string" && target_month.trim() ? target_month.trim() : undefined;
     if (!issue_number || typeof issue_number !== "number") {
       return new Response(JSON.stringify({ error: "issue_number (number) is required" }), {
         status: 400,
@@ -178,7 +187,7 @@ Deno.serve(async (req: Request) => {
     let values: Record<string, string>;
     try {
       if (stage === "en") {
-        values = await generateEnglish(apiKey);
+        values = await generateEnglish(apiKey, targetMonth);
       } else {
         const { data: enRows, error: enErr } = await supabaseAdmin
           .from("horoscopes")
@@ -189,7 +198,7 @@ Deno.serve(async (req: Request) => {
         const english: Record<string, string> = {};
         for (const row of enRows || []) english[row.sign] = row.content;
         checkComplete("en", english);
-        values = await localize(apiKey, english, LANG_NAMES[stage]);
+        values = await localize(apiKey, english, LANG_NAMES[stage], targetMonth);
       }
       checkComplete(stage, values);
     } catch (e) {

@@ -20,6 +20,8 @@
 //   curl -X POST .../functions/v1/generate-puzzle -d '{"issue_number":1,"stage":"en"}'
 //   curl -X POST .../functions/v1/generate-puzzle -d '{"issue_number":1,"stage":"de"}'
 //   curl -X POST .../functions/v1/generate-puzzle -d '{"issue_number":1,"stage":"tr"}'
+// Optional "target_month" (e.g. "February 2027") themes the puzzle around
+// that month instead of the current one, for issues generated ahead of launch.
 // (Each stage is a single Claude call + fast local grid-building, so unlike
 // generate-horoscopes this doesn't need to be split further to stay inside
 // the edge runtime's per-invocation resource limit.)
@@ -69,12 +71,18 @@ async function callClaude(apiKey: string, body: Record<string, unknown>): Promis
   return res.json();
 }
 
-async function generateWords(apiKey: string, langName: string): Promise<{ word: string; clue: string }[]> {
+async function generateWords(apiKey: string, langName: string, targetMonth?: string): Promise<{ word: string; clue: string }[]> {
+  const research = targetMonth
+    ? `Research what ${targetMonth} holds for a stylish contemporary lifestyle magazine: the season, holidays, ` +
+      `festivals, and cultural events scheduled for that month, plus the most recent news and cultural moments ` +
+      `available now. Avoid anything tied to a different season.`
+    : `Research this month's news, cultural moments, and current events relevant to a stylish contemporary ` +
+      `lifestyle magazine.`;
+  const theme = targetMonth ? `${targetMonth}'s` : "this month's";
   const prompt =
-    `Research this month's news, cultural moments, and current events relevant to a stylish contemporary ` +
-    `lifestyle magazine. Then write 15 to 20 crossword-suitable words in ${langName}: each a single word ` +
+    `${research} Then write 15 to 20 crossword-suitable words in ${langName}: each a single word ` +
     `(no spaces or hyphens), 3 to 9 letters long, common enough to be fair in a general-audience puzzle, ` +
-    `related to this month's theme or current events where possible. Write these NATIVELY in ${langName} — ` +
+    `related to ${theme} theme or current events where possible. Write these NATIVELY in ${langName} — ` +
     `do not translate from English or any other language; the words and clues should read as if originally ` +
     `written by a ${langName}-speaking magazine editor. Give each word a short, one-line clue in ${langName}. ` +
     `Return ONLY valid JSON, no markdown fences, no explanation: an array shaped exactly like ` +
@@ -324,7 +332,8 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { issue_number, stage } = await req.json();
+    const { issue_number, stage, target_month } = await req.json();
+    const targetMonth = typeof target_month === "string" && target_month.trim() ? target_month.trim() : undefined;
     if (!issue_number || typeof issue_number !== "number") {
       return new Response(JSON.stringify({ error: "issue_number (number) is required" }), {
         status: 400,
@@ -348,7 +357,7 @@ Deno.serve(async (req: Request) => {
 
     let words: { word: string; clue: string }[];
     try {
-      words = await generateWords(apiKey, LANG_NAMES[stage]);
+      words = await generateWords(apiKey, LANG_NAMES[stage], targetMonth);
     } catch (e) {
       return new Response(JSON.stringify({ error: "Word generation failed", detail: String(e) }), {
         status: 502,
