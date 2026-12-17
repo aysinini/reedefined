@@ -127,10 +127,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);min-height:100vh
 .share-btn svg{width:15px;height:15px;flex-shrink:0}
 .share-btn:hover,.share-btn[aria-expanded="true"]{border-color:var(--teal);color:var(--teal)}
 .share-menu{position:absolute;top:calc(100% + 8px);left:0;z-index:200;background:var(--white);border:1px solid rgba(74,124,63,.18);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);min-width:220px;max-width:calc(100vw - 48px);padding:6px 0}
-.share-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 18px;background:none;border:none;text-align:left;cursor:pointer;font-family:var(--H);font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.share-item{display:flex;align-items:center;gap:12px;width:100%;padding:9px 18px;background:none;border:none;text-align:left;cursor:pointer;font-family:var(--H);font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .share-item svg{width:16px;height:16px;flex-shrink:0;color:var(--teal)}
 .share-item:hover{background:var(--bg);color:var(--teal)}
 .share-item.done{color:var(--teal)}
+.share-item[hidden]{display:none}
+.share-more{border-top:1px solid var(--rule);margin-top:4px;padding-top:11px}
 .share-btn:focus-visible,.share-item:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .share-item:focus-visible{outline-offset:-2px}
 @media (prefers-reduced-motion:reduce){.share-btn{transition:none}}
@@ -222,42 +224,83 @@ function renderInlineLinks(escapedText){
 }
 
 // ── SHARE ──
-// Shares the article's own address (article.html?id=…). On the live site
-// that's the current origin; inside the native app or on a local server it
-// falls back to the public site so the link works for whoever receives it.
+// The Share button always opens our own menu (desktop and phone). Plain
+// share links only: no third-party scripts or trackers. "More…" hands
+// over to the device's own share sheet (e.g. Instagram on phones) and is
+// only shown where navigator.share exists.
+
+// The article's own address (article.html?id=…). On the live site that's
+// the current origin; inside the native app or on a local server it falls
+// back to the public site so the link works for whoever receives it.
 function articleShareUrl(){
   const pub = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|10\.|192\.168\.|\[?::1)/.test(location.hostname);
   return (pub ? location.origin : 'https://reedefined.app') + '/article.html?id=' + encodeURIComponent(CURRENT_ARTICLE.id);
 }
 function articleShareTitle(){
   const el = document.getElementById('a-title');
-  return ((el && el.textContent) || CURRENT_ARTICLE.title || 'Reedefined').trim();
+  return ((el && el.textContent) || CURRENT_ARTICLE.title || '').trim();
+}
+// Shared text: the article's title + Reedefined
+function articleShareText(){
+  const title = articleShareTitle();
+  return title ? `${title} — Reedefined` : 'Reedefined';
 }
 
+// Small one-colour line icons (inline SVG, drawn in currentColor)
+const SVG = (body, extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"${extra}>${body}</svg>`;
 const SHARE_ICONS = {
-  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>',
-  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
-  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>',
-  linkedin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>',
-  email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  share:    SVG('<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>'),
+  copy:     SVG('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
+  whatsapp: SVG('<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.2 2.9 6.2 6.2 6.4l1.2-1.3-1.9-1-.9.8a4.4 4.4 0 0 1-2.4-2.4l.8-.9-1-1.9z"/>'),
+  x:        SVG('<path d="M4 4l16 16"/><path d="M20 4l-6.6 6.9"/><path d="M10.6 13.1L4 20"/>'),
+  facebook: SVG('<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21"/><path d="M6 11h8"/>'),
+  linkedin: SVG('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/>'),
+  threads:  SVG('<path d="M16.5 11.5c0-2.6-1.8-4-4.2-4-2.3 0-3.8 1.3-4.1 3"/><path d="M16.5 11.5c0 3-1.3 4.6-3.6 4.6-1.8 0-2.9-1-2.9-2.3 0-1.6 1.6-2.5 4-2.5 4.6 0 6.2 2 6.2 3.7 0 3.1-3.3 6-8 6-5.2 0-8.7-3.6-8.7-9S7.2 3 12.3 3c4 0 6.8 1.9 7.9 5"/>'),
+  telegram: SVG('<path d="M21.5 3.5L2.5 11l6.5 2.5 2.5 7 3.5-4.5 5 3.5z"/><path d="M9 13.5l12.5-10"/>'),
+  gmail:    SVG('<path d="M3 18.5V7l9 6.5L21 7v11.5"/><path d="M3 18.5h4.5V10.2"/><path d="M21 18.5h-4.5V10.2"/><path d="M3 7a1.8 1.8 0 0 1 2.9-1.4L12 10l6.1-4.4A1.8 1.8 0 0 1 21 7"/>'),
+  email:    SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>'),
+  more:     SVG('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'),
 };
+
+// Menu rows in order; `net` rows are links filled in when the menu opens
+const SHARE_ROWS = [
+  { act:'copy' },
+  { net:'whatsapp' }, { net:'x' }, { net:'facebook' }, { net:'linkedin' },
+  { net:'threads' }, { net:'telegram' }, { net:'gmail' }, { net:'email' },
+  { act:'more' },
+];
 
 // Same markup for both spots; `pos` only keeps the ids unique.
 function shareHtml(pos){
+  const rows = SHARE_ROWS.map(r => {
+    if(r.act === 'copy') return `<button type="button" class="share-item" data-share-copy onclick="copyShareLink(this)">${SHARE_ICONS.copy}<span data-i18n="share.copy" aria-live="polite">Copy link</span></button>`;
+    if(r.act === 'more') return `<button type="button" class="share-item share-more" data-share-more onclick="shareMore('${pos}')" hidden>${SHARE_ICONS.more}<span data-i18n="share.more">More…</span></button>`;
+    const newTab = r.net === 'email' ? '' : ' target="_blank" rel="noopener noreferrer"';
+    return `<a class="share-item" data-share-net="${r.net}"${newTab}>${SHARE_ICONS[r.net]}<span data-i18n="share.${r.net}">${t('share.' + r.net)}</span></a>`;
+  }).join('');
   return `
     <div class="share" data-share="${pos}">
       <button type="button" class="share-btn" id="share-btn-${pos}" aria-haspopup="true" aria-expanded="false" aria-controls="share-menu-${pos}" onclick="onShareClick('${pos}')">
         ${SHARE_ICONS.share}<span data-i18n="share.share">Share</span>
       </button>
-      <div class="share-menu" id="share-menu-${pos}" role="group" aria-label="Share options" hidden>
-        <button type="button" class="share-item" data-share-copy onclick="copyShareLink(this)">${SHARE_ICONS.copy}<span data-i18n="share.copy" aria-live="polite">Copy link</span></button>
-        <a class="share-item" data-share-net="whatsapp" target="_blank" rel="noopener noreferrer">${SHARE_ICONS.whatsapp}<span data-i18n="share.whatsapp">WhatsApp</span></a>
-        <a class="share-item" data-share-net="x" target="_blank" rel="noopener noreferrer">${SHARE_ICONS.x}<span data-i18n="share.x">X</span></a>
-        <a class="share-item" data-share-net="linkedin" target="_blank" rel="noopener noreferrer">${SHARE_ICONS.linkedin}<span data-i18n="share.linkedin">LinkedIn</span></a>
-        <a class="share-item" data-share-net="email">${SHARE_ICONS.email}<span data-i18n="share.email">Email</span></a>
-      </div>
+      <div class="share-menu" id="share-menu-${pos}" role="group" aria-label="Share options" hidden>${rows}</div>
     </div>`;
+}
+
+// Each platform's own public share address
+function shareLinks(){
+  const url = articleShareUrl(), text = articleShareText(), title = articleShareTitle() || 'Reedefined';
+  const e = encodeURIComponent;
+  return {
+    whatsapp: `https://wa.me/?text=${e(text + ' ' + url)}`,
+    x:        `https://x.com/intent/tweet?text=${e(text)}&url=${e(url)}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`,
+    threads:  `https://www.threads.net/intent/post?text=${e(text)}&url=${e(url)}`,
+    telegram: `https://t.me/share/url?url=${e(url)}&text=${e(text)}`,
+    gmail:    `https://mail.google.com/mail/?view=cm&fs=1&su=${e(title)}&body=${e(text + '\n\n' + url)}`,
+    email:    `mailto:?subject=${e(title)}&body=${e(text + '\n\n' + url)}`,
+  };
 }
 
 function closeShareMenus(except){
@@ -268,32 +311,31 @@ function closeShareMenus(except){
   });
 }
 
-async function onShareClick(pos){
+function onShareClick(pos){
   if(!CURRENT_ARTICLE) return;
-  const url = articleShareUrl(), title = articleShareTitle();
-  // Phones and browsers with a native share sheet
-  if(navigator.share){
-    try { await navigator.share({ title, text: title, url }); return; }
-    catch(e){ if(e && e.name === 'AbortError') return; /* otherwise fall back to the menu */ }
-  }
   const menu = document.getElementById('share-menu-' + pos);
   const btn = document.getElementById('share-btn-' + pos);
   const opening = menu.hidden;
   closeShareMenus(menu);
   if(!opening){ menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); return; }
-  // Fill the plain share links for the current title/language
-  const u = encodeURIComponent(url), tt = encodeURIComponent(title);
-  const links = {
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(title + ' ' + url)}`,
-    x:        `https://x.com/intent/tweet?text=${tt}&url=${u}`,
-    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
-    email:    `mailto:?subject=${tt}&body=${encodeURIComponent(title + '\n\n' + url)}`,
-  };
+  // Fill the links for the current title/language
+  const links = shareLinks();
   menu.querySelectorAll('[data-share-net]').forEach(a => { a.href = links[a.dataset.shareNet]; });
+  menu.querySelector('[data-share-more]').hidden = typeof navigator.share !== 'function';
   menu.setAttribute('aria-label', t('share.menu'));
   menu.hidden = false;
   btn.setAttribute('aria-expanded', 'true');
-  menu.querySelector('.share-item').focus();
+  menu.scrollIntoView({ block:'nearest' });
+  menu.querySelector('.share-item').focus({ preventScroll:true });
+}
+
+// "More…": the device's own share sheet (Instagram etc. on phones)
+async function shareMore(pos){
+  closeShareMenus(null);
+  const btn = document.getElementById('share-btn-' + pos);
+  try { await navigator.share({ title: articleShareTitle() || 'Reedefined', text: articleShareText(), url: articleShareUrl() }); }
+  catch(e){ /* cancelled or unavailable: nothing to do */ }
+  btn?.focus({ preventScroll:true });
 }
 
 async function copyShareLink(item){
@@ -315,18 +357,30 @@ async function copyShareLink(item){
   item._shareTimer = setTimeout(() => { label.textContent = t('share.copy'); item.classList.remove('done'); }, 2000);
 }
 
-// Close on outside click, after picking a network, and with Escape (focus
-// goes back to the Share button)
+// Close on outside click and after picking a platform; Escape closes and
+// returns focus to the Share button; arrow keys / Home / End move through
+// the rows (Tab works too)
 document.addEventListener('click', e => {
   if(!e.target.closest('.share')) closeShareMenus(null);
   else if(e.target.closest('[data-share-net]')) closeShareMenus(null);
 });
 document.addEventListener('keydown', e => {
-  if(e.key !== 'Escape') return;
   const open = [...document.querySelectorAll('.share-menu')].find(m => !m.hidden);
   if(!open) return;
-  closeShareMenus(null);
-  document.getElementById(open.id.replace('share-menu-', 'share-btn-'))?.focus();
+  if(e.key === 'Escape'){
+    closeShareMenus(null);
+    document.getElementById(open.id.replace('share-menu-', 'share-btn-'))?.focus();
+    return;
+  }
+  if(!open.contains(document.activeElement)) return;
+  const items = [...open.querySelectorAll('.share-item')].filter(i => !i.hidden);
+  const i = items.indexOf(document.activeElement);
+  let next = null;
+  if(e.key === 'ArrowDown') next = items[(i + 1) % items.length];
+  else if(e.key === 'ArrowUp') next = items[(i - 1 + items.length) % items.length];
+  else if(e.key === 'Home') next = items[0];
+  else if(e.key === 'End') next = items[items.length - 1];
+  if(next){ e.preventDefault(); next.focus(); }
 });
 
 let CURRENT_ARTICLE = null;

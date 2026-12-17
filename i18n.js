@@ -784,6 +784,11 @@ const TRANSLATIONS = {
     'share.x': 'X',
     'share.linkedin': 'LinkedIn',
     'share.email': 'Email',
+    'share.facebook': 'Facebook',
+    'share.threads': 'Threads',
+    'share.telegram': 'Telegram',
+    'share.gmail': 'Gmail',
+    'share.more': 'More…',
   },
 
   de: {
@@ -1547,6 +1552,11 @@ const TRANSLATIONS = {
     'share.x': 'X',
     'share.linkedin': 'LinkedIn',
     'share.email': 'E-Mail',
+    'share.facebook': 'Facebook',
+    'share.threads': 'Threads',
+    'share.telegram': 'Telegram',
+    'share.gmail': 'Gmail',
+    'share.more': 'Mehr …',
   },
 
   tr: {
@@ -2280,6 +2290,11 @@ const TRANSLATIONS = {
     'share.x': 'X',
     'share.linkedin': 'LinkedIn',
     'share.email': 'E-posta',
+    'share.facebook': 'Facebook',
+    'share.threads': 'Threads',
+    'share.telegram': 'Telegram',
+    'share.gmail': 'Gmail',
+    'share.more': 'Daha fazla…',
   },
 };
 
