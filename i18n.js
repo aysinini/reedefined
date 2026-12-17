@@ -314,6 +314,7 @@ const TRANSLATIONS = {
     'idx.cta_label': 'Join the first issue',
     'idx.start_reading': 'Start Reading →',
     'idx.become_contributor': 'Become a Contributor',
+    'idx.free_line': 'Free to read. Free to follow.',
     'idx.manifesto_label': 'What we believe',
     'idx.manifesto_text': 'The internet gave everyone a voice. Algorithms decided who would be heard. <strong>Reedefined puts that choice back in your hands.</strong> You choose who writes for your magazine. You choose whose taste shapes your monthly issue. No two readers receive the same magazine, because no two readers are the same person.',
     'idx.how_label': 'How it works',
@@ -331,7 +332,7 @@ const TRANSLATIONS = {
     'cat.culture': 'Culture',
     'cat.sport': 'Sport',
     'idx.tag_design': 'Design',
-    'idx.tag_everything': 'Everything',
+    'idx.tags_more': '…and everything in between.',
     'idx.editor_label': 'Editor in Chief',
     'idx.editor_role': 'Culture · Everything',
     'idx.editor_quote': '"A magazine made of everyone who makes it. Every month, assembled just for you."',
@@ -341,11 +342,9 @@ const TRANSLATIONS = {
     'idx.footer_read': 'Read',
     'idx.footer_create': 'Create',
     'idx.footer_info': 'Info',
-    'idx.footer_create_account': 'Create Account',
     'idx.footer_discover_contributors': 'Discover Contributors',
     'idx.footer_newsstand': 'The Newsstand',
     'idx.footer_write': 'Write',
-    'idx.footer_illustrate': 'Illustrate',
     'idx.footer_about': 'About',
     'idx.footer_privacy': 'Privacy',
     'idx.footer_terms': 'Terms',
@@ -468,7 +467,7 @@ const TRANSLATIONS = {
     'ep.my_dashboard': 'My Dashboard',
     'ep.switch_reader': 'Switch to Reader',
     'ep.sign_out': 'Sign Out',
-'footer.rights': '© 2026 Reedefined. All rights reserved.',
+'footer.rights': '© {year} Reedefined. All rights reserved.',
 // ── New i18n additions ──
     'disc.util_tagline': 'Reedefined — Discover contributors & public issues',
     'disc.my_profile': 'My Profile',
@@ -1036,6 +1035,7 @@ const TRANSLATIONS = {
     'idx.cta_label': 'Der ersten Ausgabe beitreten',
     'idx.start_reading': 'Jetzt lesen →',
     'idx.become_contributor': 'Autor werden',
+    'idx.free_line': 'Kostenlos lesen. Kostenlos folgen.',
     'idx.manifesto_label': 'Woran wir glauben',
     'idx.manifesto_text': 'Das Internet gab jedem eine Stimme. Algorithmen entschieden, wer gehört wird. <strong>Reedefined gibt diese Wahl zurück in deine Hände.</strong> Du wählst, wer für dein Magazin schreibt. Du wählst, wessen Geschmack deine monatliche Ausgabe prägt. Keine zwei Leser erhalten dasselbe Magazin, weil keine zwei Leser dieselbe Person sind.',
     'idx.how_label': 'So funktioniert es',
@@ -1053,7 +1053,7 @@ const TRANSLATIONS = {
     'cat.culture': 'Kultur',
     'cat.sport': 'Sport',
     'idx.tag_design': 'Design',
-    'idx.tag_everything': 'Alles',
+    'idx.tags_more': '…und alles dazwischen.',
     'idx.editor_label': 'Editor in Chief',
     'idx.editor_role': 'Kultur · Alles',
     'idx.editor_quote': '"Ein Magazin aus allen, die es machen. Jeden Monat, nur für dich zusammengestellt."',
@@ -1063,11 +1063,9 @@ const TRANSLATIONS = {
     'idx.footer_read': 'Lesen',
     'idx.footer_create': 'Erstellen',
     'idx.footer_info': 'Info',
-    'idx.footer_create_account': 'Konto erstellen',
     'idx.footer_discover_contributors': 'Autoren entdecken',
     'idx.footer_newsstand': 'Der Newsstand',
     'idx.footer_write': 'Schreiben',
-    'idx.footer_illustrate': 'Illustrieren',
     'idx.footer_about': 'Über uns',
     'idx.footer_privacy': 'Datenschutz',
     'idx.footer_terms': 'Bedingungen',
@@ -1190,7 +1188,7 @@ const TRANSLATIONS = {
     'ep.my_dashboard': 'Mein Dashboard',
     'ep.switch_reader': 'Zum Leser wechseln',
     'ep.sign_out': 'Abmelden',
-'footer.rights': '© 2026 Reedefined. Alle Rechte vorbehalten.',
+'footer.rights': '© {year} Reedefined. Alle Rechte vorbehalten.',
 // ── New i18n additions ──
     'disc.util_tagline': 'Reedefined — Contributor und öffentliche Ausgaben entdecken',
     'disc.my_profile': 'Mein Profil',
@@ -1476,7 +1474,7 @@ const TRANSLATIONS = {
     'nav.advertise': 'Reklam Ver',
     'nav.signin': 'Giriş Yap',
     'nav.my_portal': 'Panelim',
-    'nav.join': 'Kaydol →',
+    'nav.join': 'Kayıt ol →',
     'nav.back': 'Stüdyoya Dön →',
     'index.eyebrow': 'Sayı No. 1 · {month}',
     'index.h1': 'Dergi<br><em>takip ettiğin<br>insanların şekillendirdiği.</em>',
@@ -1721,7 +1719,7 @@ const TRANSLATIONS = {
     'idx.nav_advertise': 'Reklam Ver',
     'idx.nav_illustrators': 'İllüstratörler',
     'idx.signin': 'Giriş Yap',
-    'idx.signup': 'Kaydol →',
+    'idx.signup': 'Kayıt ol →',
     'idx.hero_eyebrow': 'Sayı No. 1 · {month}',
     'idx.hero_h1_1': 'Takip ettiğin',
     'idx.hero_h1_2': 'insanların şekillendirdiği',
@@ -1730,6 +1728,7 @@ const TRANSLATIONS = {
     'idx.cta_label': 'İlk sayıya katıl',
     'idx.start_reading': 'Okumaya Başla →',
     'idx.become_contributor': 'Katkı Sağlayan Ol',
+    'idx.free_line': 'Okumak ücretsiz. Takip etmek ücretsiz.',
     'idx.manifesto_label': 'Neye inanıyoruz',
     'idx.manifesto_text': 'İnternet herkese bir ses verdi. Ama kimin duyulacağına algoritmalar karar verdi. <strong>Reedefined bu seçimi sana geri veriyor.</strong> Dergine kimin yazacağını, aylık sayının kime göre şekilleneceğini sen belirlersin. Çünkü hiçbir okuyucu bir diğeriyle aynı değil — o yüzden hiçbir sayı da birbirinin aynısı olmaz.',
     'idx.how_label': 'Nasıl çalışır',
@@ -1747,7 +1746,7 @@ const TRANSLATIONS = {
     'cat.culture': 'Kültür',
     'cat.sport': 'Spor',
     'idx.tag_design': 'Tasarım',
-    'idx.tag_everything': 'Her Şey',
+    'idx.tags_more': '…ve aradaki her şey.',
     'idx.editor_label': 'Editor in Chief',
     'idx.editor_role': 'Kültür · Her Şey',
     'idx.editor_quote': '"Katkı veren herkesten doğan bir dergi. Her ay, özenle senin için derlenir."',
@@ -1757,11 +1756,9 @@ const TRANSLATIONS = {
     'idx.footer_read': 'Oku',
     'idx.footer_create': 'Oluştur',
     'idx.footer_info': 'Bilgi',
-    'idx.footer_create_account': 'Hesap Oluştur',
     'idx.footer_discover_contributors': 'Katkı Sağlayanları Keşfet',
     'idx.footer_newsstand': 'Gazete Bayisi',
     'idx.footer_write': 'Yaz',
-    'idx.footer_illustrate': 'İllüstrasyon Yap',
     'idx.footer_about': 'Hakkında',
     'idx.footer_privacy': 'Gizlilik',
     'idx.footer_terms': 'Koşullar',
@@ -1831,7 +1828,7 @@ const TRANSLATIONS = {
     'ns.contributor_portal': 'Katkı Sağlayan Portalı',
     'ns.connect_platforms': 'Platformları Bağla',
     'ns.footer_about': 'Hakkında',
-    'ns.footer_signup': 'Kaydol',
+    'ns.footer_signup': 'Kayıt ol',
     'ns.footer_signin': 'Giriş Yap',
     'ns.contributors_issue_label': 'Katkı Sağlayanlar — {month}',
     'ns.contributors_this_issue': 'Bu sayının katkı sağlayanları',
@@ -1883,7 +1880,7 @@ const TRANSLATIONS = {
     'ep.my_dashboard': 'Editör Masam',
     'ep.switch_reader': 'Okuyucuya Geç',
     'ep.sign_out': 'Çıkış Yap',
-    'footer.rights': '© 2026 Reedefined. Tüm hakları saklıdır.',
+    'footer.rights': '© {year} Reedefined. Tüm hakları saklıdır.',
     'disc.util_tagline': 'Reedefined — Katkı sağlayanları ve herkese açık sayıları keşfet',
     'disc.my_profile': 'Profilim',
     'disc.optin_title': 'Sayını herkese açık yap',
@@ -2199,6 +2196,8 @@ const ISSUE_TOKENS = {
   deadline_short: l => fmtIssueDate(ISSUE.deadline, { day:'numeric', month:'long' }, l),
   launch_short:   l => fmtIssueDate(ISSUE.launch,   { day:'numeric', month:'long' }, l),
   next_month:     l => fmtIssueDate(ISSUE.next.launch, { month:'long', year:'numeric' }, l),
+  // Not an issue date: the current calendar year, for the footer copyright.
+  year:           () => String(new Date().getFullYear()),
 };
 
 function fillIssue(str, lang) {
@@ -2229,7 +2228,9 @@ function tCat(cat) {
 
 // Keys where an English title is embedded in an otherwise-translated TR
 // sentence (e.g. "Kurucu ve Editor in Chief, Reedefined") — see applyLang().
-const TR_CASE_NEUTRAL_KEYS = new Set(['about.role']);
+// footer.rights: the brand name must stay "REEDEFINED", not "REEDEFİNED";
+// its Turkish words have no dotted i, so the neutral mapping is safe.
+const TR_CASE_NEUTRAL_KEYS = new Set(['about.role', 'footer.rights']);
 
 function applyLang(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2320,3 +2321,9 @@ function applyIssueDates() {
 }
 
 document.addEventListener('DOMContentLoaded', applyIssueDates);
+
+// Footer copyright year on pages whose footer isn't translated (terms,
+// privacy). Translated footers get it via the {year} placeholder instead.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-current-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+});
