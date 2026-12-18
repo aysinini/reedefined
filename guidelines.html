@@ -93,11 +93,12 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 </style>
 <link rel="stylesheet" href="editorial-design.css">
+<link rel="stylesheet" href="illustrated-pages.css">
 </head>
 <body>
 
 <div class="topbar">
-  <div class="tb-logo" onclick="location.href='index.html'">Reedefined</div>
+  <a class="tb-logo" href="index.html"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></a>
   <div style="display:flex;align-items:center;gap:16px">
     <div style="display:flex;gap:6px;align-items:center">
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">EN</button>
@@ -110,32 +111,36 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<div class="wrap">
-  <div class="eyebrow" data-i18n="gl.eyebrow">— Contributor Info</div>
-  <div class="h1" data-i18n="gl.h1">How to contribute</div>
+<main class="wrap rd-letter">
+  <header>
+    <div class="eyebrow" data-i18n="gl.eyebrow">— Contributor Info</div>
+    <h1 class="h1" data-i18n="gl.h1">How to contribute</h1>
+  </header>
+  <img class="rd-watercolor" src="images/winter-typewriter.webp" width="1086" height="1448" alt="">
+  <div class="rd-letter-copy">
+    <p data-i18n="gl.intro">Reedefined is written entirely by its readers. Anyone can become a contributor, there's no application, no pitch process. You choose your topic, you write, you publish.</p>
 
-  <p data-i18n="gl.intro">Reedefined is written entirely by its readers. Anyone can become a contributor, there's no application, no pitch process. You choose your topic, you write, you publish.</p>
+    <h2 data-i18n="gl.start_h">Getting started</h2>
+    <ol>
+      <li data-i18n="gl.step1">Sign up (or upgrade your existing account) as a Contributor.</li>
+      <li data-i18n="gl.step2">Open the Contributor Portal and start a new column.</li>
+      <li data-i18n="gl.step3">Write your title, tagline, and body text, save as a draft any time.</li>
+      <li data-i18n="gl.step4">Choose a category so readers can find your writing.</li>
+      <li data-i18n="gl.step5">Submit. Your column appears in the Newsstand as soon as it's published.</li>
+    </ol>
 
-  <h2 data-i18n="gl.start_h">Getting started</h2>
-  <ol>
-    <li data-i18n="gl.step1">Sign up (or upgrade your existing account) as a Contributor.</li>
-    <li data-i18n="gl.step2">Open the Contributor Portal and start a new column.</li>
-    <li data-i18n="gl.step3">Write your title, tagline, and body text, save as a draft any time.</li>
-    <li data-i18n="gl.step4">Choose a category so readers can find your writing.</li>
-    <li data-i18n="gl.step5">Submit. Your column appears in the Newsstand as soon as it's published.</li>
-  </ol>
+    <h2 id="guidelines" data-i18n="gl.rules_h">Guidelines</h2>
+    <ul>
+      <li data-i18n="gl.rule1">Write about something you genuinely care about, culture, taste, and everything in between.</li>
+      <li data-i18n="gl.rule2">Be honest. Personal opinion is welcome; plagiarism and fabricated claims are not.</li>
+      <li data-i18n="gl.rule3">No hate speech, harassment, or content that could put someone at risk.</li>
+      <li data-i18n="gl.rule4">Photos and links you include should be your own or properly credited.</li>
+      <li data-i18n="gl.rule5">Keep it readable, a strong column is usually a few paragraphs, not a wall of text.</li>
+    </ul>
 
-  <h2 id="guidelines" data-i18n="gl.rules_h">Guidelines</h2>
-  <ul>
-    <li data-i18n="gl.rule1">Write about something you genuinely care about, culture, taste, and everything in between.</li>
-    <li data-i18n="gl.rule2">Be honest. Personal opinion is welcome; plagiarism and fabricated claims are not.</li>
-    <li data-i18n="gl.rule3">No hate speech, harassment, or content that could put someone at risk.</li>
-    <li data-i18n="gl.rule4">Photos and links you include should be your own or properly credited.</li>
-    <li data-i18n="gl.rule5">Keep it readable, a strong column is usually a few paragraphs, not a wall of text.</li>
-  </ul>
-
-  <a class="cta" href="editor-portal.html" data-i18n="gl.cta">Start Writing →</a>
-</div>
+    <a class="cta" href="editor-portal.html" data-i18n="gl.cta">Start Writing →</a>
+  </div>
+</main>
 
 </body>
 </html>
