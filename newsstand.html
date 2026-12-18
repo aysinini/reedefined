@@ -424,7 +424,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
 
   async function loadIssueArticles(category){
     let query = sb.from('contributions')
-      .select('id,title,tagline,category,translations,updated_at,profiles:user_id(name,avatar)')
+      .select('id,title,tagline,category,photos,translations,updated_at,profiles:user_id(name,avatar)')
       .eq('status','submitted');
     if(category && category!=='all') query = query.eq('category', category);
     const listEl = document.getElementById('issue-articles-list');
@@ -465,8 +465,11 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
         ? `<img src="${safeUrl(a.profiles.avatar)}" alt="${esc(authorName)}" loading="lazy" style="width:28px;height:28px;border-radius:50%;object-fit:cover" onerror="this.outerHTML='<div style=&quot;width:28px;height:28px;border-radius:50%;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:11px;color:var(--teal)&quot;>${initial}</div>'">`
         : `<div style="width:28px;height:28px;border-radius:50%;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:11px;color:var(--teal)">${initial}</div>`;
       const liked = myLikes.has(a.id);
+      let photos=[]; try { photos=Array.isArray(a.photos)?a.photos:JSON.parse(a.photos||'[]'); } catch(e){}
+      const photo=Array.isArray(photos)?photos.find(p=>p && typeof p.url==='string' && safeUrl(p.url)):null;
       return `
-      <div style="padding:20px 0;border-top:1px solid var(--rule);cursor:pointer" onclick="location.href='article.html?id=${a.id}'">
+      <div class="rd-story" onclick="location.href='article.html?id=${a.id}'">
+        ${photo ? `<div class="rd-story-image"><img src="${safeUrl(photo.url)}" alt="${esc(typeof photo.caption==='string'?photo.caption:'')}" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true"></div>` : ''}
         <div style="font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:6px">${esc(tCat(a.category) || 'Column')}</div>
         <div id="nt-title-${a.id}" style="font-family:var(--H);font-size:19px;font-weight:700;margin-bottom:4px">${esc(a.title||'Untitled')}</div>
         ${a.tagline ? `<div id="nt-tagline-${a.id}" style="font-family:var(--H);font-size:14px;color:var(--mid)">${esc(a.tagline)}</div>` : ''}
@@ -702,6 +705,21 @@ body{background:#fff}
 @media(min-width:1025px){.nav-links{display:flex}.feat-g{grid-template-columns:1fr 1fr}.ag{grid-template-columns:repeat(3,minmax(0,1fr))}.c-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1024px){.ih-g{grid-template-columns:1fr}.ns-edition{grid-template-columns:90px minmax(0,1fr)}.ns-edition .flip-cta-btn{grid-column:2;justify-self:start}}
 @media(max-width:640px){.nav-inner{height:64px}.nav-logo{font-size:22px}.ih{padding:36px 0 28px}.ih1{font-size:36px}.ih-dek{font-size:16px}.ns-edition{padding:20px;gap:16px;grid-template-columns:76px minmax(0,1fr)}.ns-edition-mark{padding:8px}.ns-edition-mark strong{font-size:11px}.ns-edition-mark span{font-size:28px}.ns-edition .flip-cta-btn{grid-column:1/-1;justify-self:stretch;justify-content:center}.sh-t{font-size:23px}.ss{padding:12px 14px}.ns-extra{gap:12px!important}.ns-extra [data-i18n]{white-space:normal!important}}
+</style>
+<style id="rd-newsstand-gallery">
+#issue-articles-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 28px}
+#issue-articles-list>.rd-story{grid-column:span 2;min-width:0;padding:20px 0;border-top:1px solid #111;cursor:pointer;overflow-wrap:anywhere}
+#issue-articles-list>.rd-story:nth-child(5n+1),#issue-articles-list>.rd-story:nth-child(5n+2){grid-column:span 3}
+#issue-articles-list>.rd-story:only-child,#issue-articles-list>.rd-loading,#issue-articles-list>div:not(.rd-story){grid-column:1/-1}
+.rd-story-image{aspect-ratio:4/3;overflow:hidden;background:#f7f7f5;margin-bottom:20px}.rd-story-image[hidden]{display:none}.rd-story-image img{width:100%;height:100%;object-fit:cover;display:block}
+.rd-story [id^="nt-title-"]{font-family:var(--P,Georgia)!important;font-size:clamp(23px,2.4vw,36px)!important;font-weight:400!important;letter-spacing:-.035em;line-height:1.15;margin:10px 0!important}
+.rd-story:nth-child(5n+1) [id^="nt-title-"]{font-size:clamp(28px,3vw,44px)!important}
+.rd-story [id^="nt-tagline-"]{font-size:16px!important;line-height:1.65}
+.ns-edition-mark strong{font-size:0}.ns-edition-mark strong::before{content:"";display:block;width:100%;aspect-ratio:1240/282;background:url(brand-wordmark.svg) center/contain no-repeat;filter:invert(1)}
+.ft-logo img{filter:invert(1)}
+@media(prefers-reduced-motion:no-preference){.rd-story-image img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.rd-story:hover .rd-story-image img{transform:scale(1.035)}}}
+@media(max-width:850px){#issue-articles-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}#issue-articles-list>.rd-story:nth-child(n){grid-column:span 1}}
+@media(max-width:540px){#issue-articles-list{grid-template-columns:1fr;gap:16px}}
 </style>
 </head>
 <body><div class="util"><div class="util-l"><div class="live"><div class="ldot"></div><span data-i18n="ticker.live">Issue No. 1 — February 2027 — In the Making</span></div></div><div class="util-r"><a href="newsstand.html" data-i18n="nav.magazine">The Magazine</a><div class="util-sep"></div><a href="portal.html" id="util-signin" data-i18n="nav.signin">Sign In</a><div class="util-sep"></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">EN</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">DE</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">TR</button></div><div class="util-sep"></div><span id="util-date">Loading…</span></div></div><nav class="nav"><div class="nav-inner"><div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><div class="nav-links"><button class="nl " onclick="location.href='index.html'" data-i18n="disc.footer_home">Home</button><button class="nl on" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</button><button class="nl  red" id="write-btn" style="display:none" onclick="location.href='editor-portal.html'" data-i18n="ns.write_cta">Write →</button><button class="nl  red" id="become-contrib-btn" style="display:none" onclick="becomeContributor()" data-i18n="ns.become_contributor">Become a Contributor →</button></div><div class="nav-r" id="nav-r-logged-out"><button class="btn-o" onclick="location.href='portal.html'" data-i18n="nav.signin">Sign In</button><button class="btn-p" onclick="location.href='portal.html'" data-i18n="nav.join">Sign Up →</button></div><div class="nav-r" id="nav-r-logged-in" style="display:none;position:relative">
