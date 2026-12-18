@@ -47,6 +47,19 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);min-height:100vh
 <script src="native-bridge.js"></script>
 <link rel="stylesheet" href="editorial-design.css">
 <link rel="icon" href="brand-icon.svg" type="image/svg+xml">
+<style id="rd-creative-directory">
+.wrap{max-width:1080px;padding:clamp(36px,7vw,90px) clamp(20px,5vw,64px)}
+.profile-hd{gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:32px}
+.profile-hd .avatar{width:clamp(120px,24vw,260px);height:auto;aspect-ratio:4/5;border-radius:0;object-fit:cover;background:#f0efeb;color:#111;font-size:clamp(48px,8vw,100px);font-weight:400}
+.p-name{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(32px,5vw,66px);font-weight:400;line-height:1.05;letter-spacing:-.045em;overflow-wrap:anywhere}
+.p-beats{font:500 12px/1.6 var(--S);letter-spacing:.08em;color:#626262}
+.p-bio{font-size:clamp(18px,2.4vw,25px);line-height:1.7;max-width:760px;padding-bottom:40px}
+.cc-follow{border-radius:0;min-height:44px;font:500 14px var(--S);letter-spacing:0;text-transform:none;border-color:#111;color:#111;padding:10px 20px}
+.arch-h{font:500 13px var(--S);letter-spacing:.12em;border-bottom:1px solid #111;padding-bottom:16px}
+.arch-item{padding:28px 0}.arch-t{font-size:clamp(23px,3vw,34px);font-weight:400;letter-spacing:-.025em}.arch-dek{font-size:16px;line-height:1.6}.arch-tag{font:500 12px var(--S);color:#626262}
+@media(max-width:540px){.profile-hd{align-items:flex-start;flex-direction:column}.profile-hd .avatar{width:160px}.topbar{padding-inline:16px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){.profile-hd{animation:rdEditorialEnter .6s both}.arch-item{transition:background .2s}.arch-item:hover{background:#f7f7f5}}
+</style>
 </head>
 <body>
 
