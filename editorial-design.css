@@ -29,3 +29,24 @@
  .rd-mobile-nav {display:flex;gap:16px;align-items:center;overflow-x:auto;padding:0 20px;min-height:44px;border-top:1px solid var(--rule);font:500 14px var(--S)}
  .rd-mobile-nav a {color:var(--ink);white-space:nowrap;text-decoration:none;padding:12px 0}
 }
+
+/* Shared editorial UI across reading, discovery and account surfaces. */
+:where(.nav,.topbar,.tb,.util) {box-shadow:none}
+:where(.nav-link,.tb-link,.profile-menu-item,.filter-btn,.btn-p,.btn-o,.btn-submit,.btn-google,.fc-btn,.tab,.fl,.report-submit,.report-cancel) {font-family:var(--S);letter-spacing:.015em}
+:where(.btn-p,.btn-o,.btn-submit,.btn-google,.fc-btn,.report-submit,.report-cancel,.filter-btn) {min-height:44px;border-radius:2px}
+:where(.fi,.fta,.form-input,.report-select,.report-textarea,.comment-input) {font-size:16px;border-radius:2px}
+:where(.fi,.fta,.form-input,.report-select,.report-textarea,.comment-input):focus-visible {outline:2px solid var(--teal);outline-offset:2px}
+:where(.a-title,.hero-h1,.main-h,.h1) {letter-spacing:-.02em}
+.a-body {font-size:19px;line-height:1.8;overflow-wrap:anywhere}
+:where(.a-bydate,.a-translate-cta,.stat-l,.fc-type,.fc-handle,.fc-followers,.sec-count,.report-link) {font-size:14px;letter-spacing:.025em}
+:where(.fc-btn,.btn-p,.btn-submit) {font-weight:600}
+:where(.featured-grid,.contrib-grid) {gap:16px;background:transparent}
+:where(.fc-initials) {font-weight:900;opacity:.08}
+@media(max-width:640px){
+ .a-body {font-size:18px;line-height:1.75}
+ .a-title {font-size:clamp(28px,7vw,36px)}
+ :where(.report-link,.a-translate-cta) {min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
