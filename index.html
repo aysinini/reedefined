@@ -287,6 +287,13 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr}.rd-cover-stage{max-width:480px;width:100%;margin:auto}.hero-h1 br{display:none}.hero-h1 span{display:inline}.hero-h1 span:not(:last-child)::after{content:" "}}
 @media(max-width:640px){.hero-cta-btns{align-items:stretch}.nav-logo .rd-brand-wordmark{width:112px!important}.nav-inner{gap:6px}.nav-right>div{margin-right:0!important}.hero-h1{font-size:clamp(36px,9vw,56px)}}
+@media(max-width:850px){
+  .hero{padding-block:24px}
+  .hero-inner{row-gap:22px;grid-template-columns:minmax(0,1fr)}
+  .rd-cover-stage{grid-row:1;width:246px;width:clamp(196px,31svh,288px);max-width:90%;row-gap:8px}
+  .hero-eyebrow{margin-bottom:14px}
+  .hero-bottom{margin-top:20px;padding-top:18px}
+}
 </style>
 </head>
 <body>

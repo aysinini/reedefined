@@ -45,15 +45,15 @@
   .rd-legal .rd-art {width:clamp(120px,40vw,216px);margin-top:24px}
 }
 @media(max-width:640px) {
-  .rd-document {padding:0;gap:14px;grid-template-columns:minmax(0,1fr) 28%}
-  .rd-document h1 {font-size:clamp(30px,8vw,40px)}
+  .rd-document {padding:0 16px;gap:14px;grid-template-columns:minmax(0,1fr) 28%}
+  .rd-document h1 {font-size:clamp(30px,8vw,40px);overflow-wrap:anywhere}
   .rd-document .eyebrow {letter-spacing:.08em}
 }
 
 /* Contributor surfaces */
 .rd-choices .opt {min-width:0;padding:0 0 24px;overflow:hidden}
-.rd-choices .opt .rd-art {aspect-ratio:2.1;object-position:50% 42%;margin-bottom:22px}
-.rd-choices .opt:first-child .rd-art {object-position:50% 56%}
+.rd-choices .opt .rd-art {aspect-ratio:1.75;object-position:50% 20%;margin-bottom:22px}
+.rd-choices .opt:first-child .rd-art {object-position:50% 42%}
 .rd-choices .opt > div {margin-inline:clamp(18px,3vw,30px)}
 .rd-profile-landscape {
   max-width:1080px;
@@ -83,7 +83,7 @@
 .rd-missing .code {font-size:clamp(48px,10vw,76px)}
 @media(max-width:680px) {
   .rd-dashboard .rd-art, .rd-profile-landscape .rd-art {aspect-ratio:3}
-  .rd-choices .opt .rd-art {margin-bottom:16px;aspect-ratio:2.3}
+  .rd-choices .opt .rd-art {margin-bottom:16px;aspect-ratio:2}
 }
 
 /* Newsstand thumbnail, using live issue number and month */
