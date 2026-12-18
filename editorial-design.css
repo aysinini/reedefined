@@ -51,14 +51,20 @@
  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-/* Dashboard-inspired visual identity, shared across public and member pages. */
-:root{--ink:#141414;--bg:#F5F3EF;--bg2:#ECE9E2;--white:#fff;--teal:#344B38;--teal-l:#D4DDD2;--teal-ll:#EDF0E3;--rule:#D9D6CF}
+
+/* Contemporary luxury editorial — shared visual baseline. */
+:root{--ink:#111;--mid:#333;--muted:#626262;--light:#737373;--white:#fff;--bg:#fff;--bg2:#f7f7f5;--rule:#e4e4e4;--rule2:#ededed;--teal:#344b38;--teal-l:#d6e0d9;--teal-ll:#f4f5f2;--S:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--C:var(--S)}
 body{background-color:var(--bg)}
-:where(.topbar,.nav,.tb){background-color:var(--white);box-shadow:none}
-:where(.tb-logo,.nav-logo,.logo){color:var(--ink)}
-:where(.tb-link,.nav-link,.lang-btn){color:var(--mid)}
-:where(.btn-p,.btn-o,.btn-submit,.btn-google,.fc-btn,.filter-btn,.btn-si,.btn-su,.btn-hero-p,.btn-hero-s){border-radius:8px}
-:where(.stat-card,.contrib-card,.tab-panel-wrap,.filter-select,.profile-card,.fc-card){border-radius:9px}
-:where(.eyebrow,.section-sub,.stat-l){color:var(--teal)}
-:where(.btn-p,.btn-submit,.btn-hero-p){background:var(--teal);color:white}
-@media(max-width:640px){:where(.tb-links,.tb-right){gap:10px;flex-wrap:wrap}}
+.nav,.topbar,.tb{background-color:#fff;border-bottom:1px solid var(--rule);box-shadow:none}
+.nav-logo,.tb-logo{color:var(--ink);letter-spacing:-.045em}
+.nav-link,.tb-link,.nl,.profile-menu-item,.lang-btn,.filter-btn,.filter-select,.tab{font-family:var(--S);font-weight:500;letter-spacing:0;text-transform:none}
+.nav-link,.tb-link,.nl{font-size:14px}
+.btn-p,.btn-submit,.btn-su,.btn-hero-p{background:#111;color:#fff;border-color:#111}
+.btn-p,.btn-o,.btn-submit,.btn-google,.fc-btn,.filter-btn,.btn-si,.btn-su,.btn-hero-p,.btn-hero-s{font-family:var(--S);font-weight:500;letter-spacing:0;text-transform:none;border-radius:0;min-height:44px}
+.btn-p:hover,.btn-submit:hover,.btn-su:hover,.btn-hero-p:hover{background:#333;color:#fff}
+.contrib-card,.profile-card,.fc-card{border-radius:0;box-shadow:none;border-color:var(--rule)}
+.hero-h1,.a-title,.main-h,.h1{letter-spacing:-.045em}
+.eyebrow,.section-sub,.stat-l,.fc-type,.sec-count{font-family:var(--S);font-weight:500;letter-spacing:.04em;color:var(--muted)}
+.fi,.fta,.form-input,.filter-select{border-radius:0;border-color:var(--rule)}
+:focus-visible{outline:2px solid #344b38;outline-offset:3px}
+@media(max-width:640px){.tb-links,.tb-right{gap:10px;flex-wrap:wrap}}
