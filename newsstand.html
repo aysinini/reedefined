@@ -666,6 +666,43 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 </style>
 <link rel="stylesheet" href="editorial-design.css">
+<style id="newsstand-editorial-v2">
+:root{--ink:#111;--mid:#333;--muted:#626262;--light:#737373;--bg:#fff;--bg2:#f7f7f5;--rule:#e4e4e4;--rule2:#ededed;--teal:#344b38;--teal-ll:#f4f5f2;--S:Inter,system-ui,-apple-system,sans-serif;--C:var(--S)}
+body{background:#fff}
+.util{font:500 12px var(--S);letter-spacing:0;padding:0 clamp(20px,4vw,64px)}
+.ldot,.ib-dot{animation:none;background:currentColor}
+.nav{border-bottom:1px solid var(--rule)}
+.nav-inner{max-width:1440px;height:76px;padding:0 clamp(20px,4vw,64px)}
+.nav-logo{font-size:28px;letter-spacing:-.055em}
+.nl,.nl.red{font:500 13px var(--S);letter-spacing:0;text-transform:none;color:var(--ink);border-bottom-width:1px}
+.sec-strip{padding:0 clamp(12px,4vw,64px);scrollbar-width:thin}
+.ss{font:500 14px var(--S);letter-spacing:0;text-transform:none;padding:16px 18px;min-height:48px}
+.ss.on{border-bottom-color:#111}
+.page{max-width:1440px;padding:0 clamp(20px,4vw,64px)}
+.ih{padding:64px 0 48px}
+.ih-g{grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:48px}
+.ih1{font-size:clamp(36px,4.8vw,64px);letter-spacing:-.055em;line-height:1.15;margin:20px 0}
+.ih-dek{font-size:17px;line-height:1.8;max-width:660px}
+.ey,.ihm,.ihm strong{font:500 12px var(--S);letter-spacing:.07em;color:var(--muted)}
+.ey::before{background:#111}
+.issue-badge.making,.issue-badge.published{font:500 12px var(--S);letter-spacing:0;text-transform:none;background:#f7f7f5;color:#525252;border-radius:0;padding:6px 10px}
+.ns-edition{background:#f7f7f5;border:0;border-radius:0;padding:32px;display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:28px}
+.ns-edition-mark{aspect-ratio:3/4;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.ns-edition-mark strong{font:400 15px var(--H);letter-spacing:-.06em}.ns-edition-mark span{font:400 40px var(--H)}.ns-edition-mark small{font:500 10px var(--S)}
+.flip-cta-btn{background:#111;color:#fff;border:1px solid #111;border-radius:0;font:500 14px var(--S);min-height:48px;padding:12px 20px}
+.flip-cta-btn svg{stroke:currentColor}.flip-cta-btn:hover{background:#333;border-color:#333}
+.ns-extra{border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;padding:20px 0!important}
+.ns-extra [data-i18n]{letter-spacing:0!important;font-weight:500!important;text-transform:none!important;color:#333!important}
+.sh{border-bottom:1px solid #111;padding-bottom:18px}.sh-t{font:400 28px var(--H);letter-spacing:-.035em;text-transform:none}.sh-l{font:500 13px var(--S);letter-spacing:0;text-transform:none}
+.feat-t,.ac-t,.ar-t{font-weight:400;letter-spacing:-.035em}.feat-tag,.ar-tag,.ac-tag,.c-b{font:500 12px var(--S);letter-spacing:.07em;color:var(--muted)}
+.ac-ft,.ar-by,.ac-min,.ar-min{font:400 12px var(--S);letter-spacing:0;text-transform:none}
+.c-c:hover,.ac:hover{background:#f7f7f5}.fol{font:500 13px var(--S);letter-spacing:0;text-transform:none;border-radius:0;min-height:44px}
+.profile-menu-item{font:500 14px var(--S);letter-spacing:0;text-transform:none}
+:focus-visible{outline:2px solid #344b38;outline-offset:3px}
+@media(min-width:1025px){.nav-links{display:flex}.feat-g{grid-template-columns:1fr 1fr}.ag{grid-template-columns:repeat(3,minmax(0,1fr))}.c-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1024px){.ih-g{grid-template-columns:1fr}.ns-edition{grid-template-columns:90px minmax(0,1fr)}.ns-edition .flip-cta-btn{grid-column:2;justify-self:start}}
+@media(max-width:640px){.nav-inner{height:64px}.nav-logo{font-size:22px}.ih{padding:36px 0 28px}.ih1{font-size:36px}.ih-dek{font-size:16px}.ns-edition{padding:20px;gap:16px;grid-template-columns:76px minmax(0,1fr)}.ns-edition-mark{padding:8px}.ns-edition-mark strong{font-size:11px}.ns-edition-mark span{font-size:28px}.ns-edition .flip-cta-btn{grid-column:1/-1;justify-self:stretch;justify-content:center}.sh-t{font-size:23px}.ss{padding:12px 14px}.ns-extra{gap:12px!important}.ns-extra [data-i18n]{white-space:normal!important}}
+</style>
 </head>
 <body><div class="util"><div class="util-l"><div class="live"><div class="ldot"></div><span data-i18n="ticker.live">Issue No. 1 — February 2027 — In the Making</span></div></div><div class="util-r"><a href="newsstand.html" data-i18n="nav.magazine">The Magazine</a><div class="util-sep"></div><a href="portal.html" id="util-signin" data-i18n="nav.signin">Sign In</a><div class="util-sep"></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">EN</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">DE</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">TR</button></div><div class="util-sep"></div><span id="util-date">Loading…</span></div></div><nav class="nav"><div class="nav-inner"><div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img src="images/logo.jpg" style="width:28px;height:28px;object-fit:contain;flex-shrink:0;border-radius:6px" alt="Reedefined">Reedefined</div><div class="nav-links"><button class="nl " onclick="location.href='index.html'" data-i18n="disc.footer_home">Home</button><button class="nl on" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</button><button class="nl  red" id="write-btn" style="display:none" onclick="location.href='editor-portal.html'" data-i18n="ns.write_cta">Write →</button><button class="nl  red" id="become-contrib-btn" style="display:none" onclick="becomeContributor()" data-i18n="ns.become_contributor">Become a Contributor →</button></div><div class="nav-r" id="nav-r-logged-out"><button class="btn-o" onclick="location.href='portal.html'" data-i18n="nav.signin">Sign In</button><button class="btn-p" onclick="location.href='portal.html'" data-i18n="nav.join">Sign Up →</button></div><div class="nav-r" id="nav-r-logged-in" style="display:none;position:relative">
   <div class="nav-av" id="nav-av" onclick="toggleNavAvMenu()" title="Account" style="cursor:pointer"></div>
@@ -702,7 +739,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 
   <!-- FLIP READER CTA -->
   <div style="margin:0 0 44px">
-    <div style="background:#FAF8F3;border:4px solid #4A7C3F;border-radius:10px;padding:36px 32px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap">
+    <div class="ns-edition"><div class="ns-edition-mark" aria-hidden="true"><strong>Reedefined</strong><span>01</span><small>FEB 2027</small></div>
       <div>
         <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:12px" data-i18n="ns.flip_eyebrow">Digital Edition</div>
         <div style="font-family:var(--H);font-style:italic;font-weight:400;font-size:30px;color:var(--ink);margin-bottom:6px" data-i18n="ns.flip_title">Turn every page.</div>
@@ -716,14 +753,14 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         <span data-i18n="newsstand.open">Open Flip Reader</span>
       </button>
     </div>
-    <div id="ns-horoscope-widget" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?horoscope=1'">
+    <div id="ns-horoscope-widget" class="ns-extra" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?horoscope=1'">
       <div style="min-width:0">
         <div style="font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px" data-i18n="ns.horoscope_widget_eyebrow">This Month's Horoscopes</div>
         <div id="ns-horoscope-preview" style="font-family:var(--S);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
       </div>
       <span style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex-shrink:0" data-i18n="ns.horoscope_widget_cta">See all signs →</span>
     </div>
-    <div style="margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?puzzle=1'">
+    <div class="ns-extra" style="margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?puzzle=1'">
       <div style="min-width:0">
         <div style="font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px" data-i18n="ns.puzzle_widget_eyebrow">This Issue's Puzzle</div>
         <div style="font-family:var(--S);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-i18n="ns.puzzle_widget_desc">Solve this month's crossword, right in the flip reader.</div>
