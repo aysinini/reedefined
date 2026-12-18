@@ -146,7 +146,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 /* MONOCLE COVER */
 .mono-cover {
   width:100%;height:100%;
-  background:#F2F0EB;
+  background:var(--rd-paper,#fff);
   display:flex;flex-direction:column;
   overflow:hidden;position:relative;border-radius:12px 0 0 12px;
 }
@@ -188,7 +188,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .mc-tease-head{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .mc-tease-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--rule)}
 .mc-tease-item{
-  background:#F2F0EB;padding:10px 12px;
+  background:var(--rd-paper,#fff);padding:10px 12px;
   cursor:pointer;transition:background .15s;
 }
 .mc-tease-item:hover{background:var(--teal-ll)}
@@ -204,7 +204,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 /* MONOCLE AD */
 .mono-ad {
   width:100%;height:100%;
-  background:#F2F0EB;
+  background:var(--rd-paper,#fff);
   display:flex;flex-direction:column;
   border-top:3px solid var(--ink);
   position:relative;overflow:hidden;border-radius:0 12px 12px 0;
@@ -228,7 +228,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 
 /* MONOCLE CONTENTS */
 .mono-contents{
-  width:100%;height:100%;background:#F2F0EB;
+  width:100%;height:100%;background:var(--rd-paper,#fff);
   display:flex;flex-direction:column;overflow:hidden;border-radius:12px 0 0 12px;
 }
 .mcc-top{height:3px;background:var(--teal)}
@@ -254,7 +254,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .mcc-foot-r{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65)}
 
 /* MONOCLE HOROSCOPE */
-.mono-horoscope{width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden;border-radius:0 12px 12px 0}
+.mono-horoscope{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden;border-radius:0 12px 12px 0}
 .mh-top{height:3px;background:var(--teal);flex-shrink:0}
 .mh-head{padding:14px 28px 10px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;flex-shrink:0}
 .mh-title{font-family:var(--H);font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.5px}
@@ -268,7 +268,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .mh-empty{padding:32px 0;font-family:var(--H);font-size:14px;color:#999;text-align:center}
 
 /* MONOCLE PUZZLE */
-.mono-puzzle{width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden;border-radius:12px 0 0 12px}
+.mono-puzzle{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden;border-radius:12px 0 0 12px}
 .pz-top{height:3px;background:var(--teal);flex-shrink:0}
 .pz-head{padding:14px 24px 10px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between;flex-shrink:0}
 .pz-title{font-family:var(--H);font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.5px}
@@ -289,7 +289,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .pz-spinner{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(255,255,255,.85);font-family:var(--C);font-size:9px;letter-spacing:.5px;text-transform:uppercase;color:var(--teal);z-index:3}
 
 /* MONOCLE PUZZLE CLUES */
-.mono-puzzle-clues{width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden;border-radius:0 12px 12px 0}
+.mono-puzzle-clues{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden;border-radius:0 12px 12px 0}
 .pzc-body{flex:1;overflow-y:auto;padding:16px 26px;touch-action:pan-y;overscroll-behavior-y:contain}
 .pzc-section-h{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin:16px 0 8px}
 .pzc-section-h:first-child,.pzm-toggle+.pzc-section-h{margin-top:0}
@@ -298,14 +298,14 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .pzc-answer{font-family:var(--H);font-weight:700;color:var(--teal)}
 
 /* MONOCLE PUZZLE — mobile combined (grid + clues stacked, single scroll) */
-.mono-puzzle-mobile{width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden}
+.mono-puzzle-mobile{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden}
 .pzm-body{flex:1;overflow-y:auto;padding:16px 20px 20px;touch-action:pan-y;overscroll-behavior-y:contain}
 .pz-grid-wrap-mobile{display:flex;justify-content:center;padding:4px 0 18px}
 .pzm-toggle{display:block;margin-left:auto;margin-bottom:10px;font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);background:none;border:none;padding:4px 0;cursor:pointer}
 .pzm-toggle:hover{text-decoration:underline}
 
 /* MONOCLE ARTICLE */
-.mono-article{width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden}
+.mono-article{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden}
 .ma2-top{height:3px;background:var(--teal)}
 .ma2-head{padding:20px 28px 16px;border-bottom:1px solid var(--rule)}
 .ma2-eyebrow{font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;display:flex;align-items:center;gap:10px}
@@ -323,7 +323,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .ma2-pgn.l{left:28px}.ma2-pgn.r{right:28px}
 
 /* MONOCLE IMAGE */
-.mono-img{width:100%;height:100%;background:#E8E4DC;display:flex;flex-direction:column;overflow:hidden}
+.mono-img{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden}
 .mi-top{height:3px;background:var(--teal)}
 .mi-img{
   flex:1;
@@ -510,7 +510,7 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .share-copied.show{display:block}
 
 /* Shared reader-page template (Editor's Letter + real article pages) */
-.mr-page{width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden}
+.mr-page{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden}
 .mr-top-rule{height:3px;background:#4A7C3F;flex-shrink:0}
 .mr-header{padding:22px 24px 14px;border-bottom:2px solid #0C0C0C;flex-shrink:0;display:flex;gap:16px;align-items:flex-start}
 .mr-title{font-family:var(--H);font-size:clamp(20px,3vw,36px);font-weight:400;color:#0C0C0C;line-height:1.25;letter-spacing:.06em;margin-bottom:12px}
@@ -554,6 +554,9 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 </style>
 <style id="rd-leisure-edit">
 .mono-puzzle,.mono-puzzle-clues,.mono-puzzle-mobile{background:#fff;border-radius:0}.pz-top{height:1px;background:#111}.pz-head{padding:18px 26px 14px;border-bottom:1px solid #111;gap:12px;flex-wrap:wrap}.pz-title{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(25px,3vw,38px);font-weight:400;letter-spacing:-.04em}.pz-issue{font:500 10px var(--S,Arial);letter-spacing:.1em;color:#626262}.pz-grid-wrap{padding:24px}.pz-grid{background:#777;border-color:#777}.pz-cell.blocked{background:#242424}.pz-cell.pz-active-word{background:#efefed}.pz-cell.pz-active{background:#d6d6d2;box-shadow:inset 0 0 0 2px #111}.pz-letter{background:transparent;font-weight:400}.pz-input{outline-color:#111}.pz-kb-btn{opacity:0;pointer-events:none;background:#fff;color:#111;border:1px solid #ccc;border-radius:0}.pz-active .pz-kb-btn,.pz-kb-btn:focus-visible{opacity:1;pointer-events:auto}.pz-spinner{color:#626262}.pzc-body{padding:22px 28px}.pzc-section-h{font-size:11px;letter-spacing:.16em;color:#111;border-top:1px solid #ddd;padding-top:12px;margin:18px 0 8px}.pzc-clue{margin:0 0 5px}.pzc-clue-select{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 7px;font:400 clamp(13px,1.15vw,16px)/1.5 var(--S,Arial);color:#333;cursor:pointer}.pzc-clue-select.is-current,.pzc-clue-select:hover{background:#f1f1ef}.pzc-clue-select small{color:#626262}.pzc-answer{color:#111}.pzm-toggle{color:#626262}.pzc-clue-select:focus-visible{outline:2px solid #111;outline-offset:2px}@media(max-width:850px){.pz-head{padding:14px 16px}.pzc-clue-select{font-size:15px}}
+</style><style id="rd-unified-paper">
+:root{--rd-paper:#fff}
+#page-left,#page-right,.mr-page,.mono-contents,.mono-article,.mono-img,.mono-horoscope,.mono-puzzle,.mono-puzzle-clues,.mono-puzzle-mobile,.rd-opening{background:var(--rd-paper)!important}
 </style></head>
 <body>
 
@@ -934,14 +937,14 @@ function syncPageInUrl(){
 function buildPage(id){
   if(id==='editor-photo') return monoEditorPhoto();
   if(id==='editor-col')   return monoEditorCol();
-  if(id==='reserved-ad')  return `<div style="width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden">
+  if(id==='reserved-ad')  return `<div style="width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden">
     <div style="height:3px;background:#4A7C3F;flex-shrink:0"></div>
     <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:20px;border:1px dashed rgba(12,12,12,.2)">
       <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:12px">Advertisement</div>
       <div style="font-family:var(--H);font-size:18px;font-weight:700;color:#0C0C0C">Reserved</div>
     </div>
   </div>`;
-  if(id==='reserved-contrib') return `<div style="width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden">
+  if(id==='reserved-contrib') return `<div style="width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden">
     <div style="height:3px;background:#4A7C3F;flex-shrink:0"></div>
     <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:20px;border:1px dashed rgba(12,12,12,.2)">
       <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:12px">Contributor Column</div>
@@ -1074,7 +1077,7 @@ function monoCover(){
 }
 
 function monoEditorPhoto(){
-  return `<div style="width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden;position:relative">
+  return `<div style="width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden;position:relative">
     <div style="height:3px;background:#4A7C3F;flex-shrink:0"></div>
     <div style="padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;flex:1;position:relative">
       <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:24px">${tUp('idx.hero_eyebrow')}</div>
