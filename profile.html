@@ -108,7 +108,7 @@ async function loadProfile(){
   const { data:p, error } = await sb.from('profiles').select('name,avatar,bio,interests,location,role').eq('id', uid).single();
   if(error || !p){ wrap.innerHTML = '<div class="empty">This profile could not be found.</div>'; return; }
 
-  const { data:subs } = await sb.from('contributions').select('id,title,tagline,category,updated_at').eq('user_id', uid).eq('status','submitted').order('updated_at', { ascending:false });
+  const { data:subs } = await sb.from('published_contributions').select('id,title,tagline,category,updated_at').eq('user_id', uid).order('issue_launch', { ascending:false });
 
   const { data:{ session } } = await sb.auth.getSession();
   const showFollowBtn = p.role === 'contrib' && (!session || session.user.id !== uid);

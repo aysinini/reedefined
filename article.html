@@ -432,10 +432,11 @@ async function loadArticle(){
 
   if(!id){ wrap.innerHTML = '<div class="empty">No article specified.</div>'; return; }
 
-  let query = sb.from('contributions')
-    .select('id,title,tagline,category,body,photos,videos,products,translations,updated_at,user_id,profiles:user_id(name,avatar)')
+  const fields = isPreview ? 'review_revision,profiles:user_id(name,avatar)' : 'issue_launch,profiles';
+  let query = sb.from(isPreview ? 'contributions' : 'published_contributions')
+    .select(fields + ',id,title,tagline,category,body,photos,videos,products,translations,updated_at,user_id')
     .eq('id', id);
-  if(!isPreview) query = query.eq('status','submitted');
+  if(isPreview && params.has('revision')) query = query.eq('review_revision', params.get('revision'));
 
   const { data:a, error } = await query.single();
 
@@ -444,8 +445,12 @@ async function loadArticle(){
   const { data:{ session } } = await sb.auth.getSession();
 
   if(isPreview && (!session || a.user_id !== session.user.id)){
-    wrap.innerHTML = '<div class="empty">You do not have permission to preview this draft.</div>';
-    return;
+    const { data: reviewer } = session ? await sb.from('profiles').select('is_admin')
+      .eq('id',session.user.id).maybeSingle() : {};
+    if(!reviewer?.is_admin){
+      wrap.innerHTML = '<div class="empty">This preview is private.</div>';
+      return;
+    }
   }
 
   CURRENT_ARTICLE = a;
@@ -457,7 +462,7 @@ async function loadArticle(){
   const avatarHtml = a.profiles?.avatar
     ? `<img class="a-avatar" src="${safeUrl(a.profiles.avatar)}" alt="${esc(name)}">`
     : `<div class="a-avatar">${initial}</div>`;
-  const date = a.updated_at ? new Date(a.updated_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
+  const date = a.issue_launch ? fmtIssueDate(a.issue_launch,{month:'long',year:'numeric'}) : a.updated_at ? new Date(a.updated_at).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
   const paragraphs = (a.body || '').split(/\n\s*\n/).map(p => `<p>${renderInlineLinks(esc(p))}</p>`).join('');
 
   let photoArr = [], videoArr = [], productArr = [];
@@ -539,6 +544,10 @@ async function loadArticle(){
   `;
 
   applyLang(getLang());
+  if(isPreview){
+    wrap.querySelectorAll('.engage-row,.comments-section,#a-translate-cta').forEach(el => el.remove());
+    return;
+  }
   renderTranslateCta();
 
   loadLikes(a.id, session);

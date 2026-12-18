@@ -318,7 +318,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
     </div>
     </div>
     <a class="rd-cover-stage" href="newsstand.html" aria-label="Reedefined — Newsstand">
-      <div class="rd-cover-art" aria-hidden="true"><img src="brand-wordmark.svg" alt="" width="160" height="37"><svg viewBox="0 0 320 380" focusable="false"><defs><linearGradient id="rdg" x2="1" y2="1"><stop stop-color="#e4dfd5"/><stop offset="1" stop-color="#716e66"/></linearGradient></defs><rect width="320" height="380" fill="url(#rdg)"/><path d="M0 380V150L170 0H320V380Z" fill="#222"/><ellipse cx="187" cy="170" rx="97" ry="138" transform="rotate(32 187 170)" fill="#b9b1a2"/><ellipse cx="205" cy="159" rx="65" ry="111" transform="rotate(32 205 159)" fill="#34332f"/><path d="M0 380L320 215V380Z" fill="#e9e5db"/></svg><div class="rd-cover-number">01<span> / 2027</span></div></div>
+      <div class="rd-cover-art" aria-hidden="true"><img src="brand-wordmark.svg" alt="" width="160" height="37"><svg viewBox="0 0 320 380" focusable="false"><defs><linearGradient id="rdg" x2="1" y2="1"><stop stop-color="#e4dfd5"/><stop offset="1" stop-color="#716e66"/></linearGradient></defs><rect width="320" height="380" fill="url(#rdg)"/><path d="M0 380V150L170 0H320V380Z" fill="#222"/><ellipse cx="187" cy="170" rx="97" ry="138" transform="rotate(32 187 170)" fill="#b9b1a2"/><ellipse cx="205" cy="159" rx="65" ry="111" transform="rotate(32 205 159)" fill="#34332f"/><path d="M0 380L320 215V380Z" fill="#e9e5db"/></svg><div class="rd-cover-number"><b data-issue-date="cover" style="font-weight:inherit">01</b><span data-issue-date="year"> / 2027</span></div></div>
       <span class="rd-cover-caption" data-i18n="idx.footer_newsstand">The Newsstand</span><span class="rd-cover-arrow" aria-hidden="true">↗</span>
     </a>
   </div>
@@ -479,6 +479,7 @@ function applyIdxSignin(){
 }
 window.applyIdxSignin = applyIdxSignin;
 (async()=>{
+  await loadPublicationCalendar(_sb);
   const {data:{session}} = await _sb.auth.getSession();
   idxSession = session;
   applyIdxSignin();
