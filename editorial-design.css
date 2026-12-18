@@ -68,3 +68,16 @@ body{background-color:var(--bg)}
 .fi,.fta,.form-input,.filter-select{border-radius:0;border-color:var(--rule)}
 :focus-visible{outline:2px solid #344b38;outline-offset:3px}
 @media(max-width:640px){.tb-links,.tb-right{gap:10px;flex-wrap:wrap}}
+
+/* Editorial motion: progressive, CSS-only, no hidden content. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes rdEditorialEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ .hero-h1,.ih1,.desk-heading,.a-title,.main-h{animation:rdEditorialEnter .6s cubic-bezier(.2,.8,.2,1) both}
+ .nav-link,.tb-link,.nl{transition:color .22s ease,text-decoration-color .22s ease;text-underline-offset:5px;text-decoration-color:transparent}
+ .nav-link:hover,.tb-link:hover,.nl:hover{text-decoration:underline;text-decoration-color:currentColor}
+ .btn-p,.btn-o,.btn-submit,.btn-hero-p,.btn-hero-s,.desk-new,.flip-cta-btn{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+ .ac img,.feat-g img,.ar img,.contrib-card img,.fc-card img{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+ @media(hover:hover) and (pointer:fine){
+ .ac:hover img,.feat-g a:hover img,.ar:hover img,.contrib-card:hover img,.fc-card:hover img{transform:scale(1.025)}
+ }
+}
