@@ -466,7 +466,11 @@ dialog button{display:block;margin:20px auto 0}
     <textarea class="tagline-input" id="col-tagline" placeholder="A single line that earns the read…" rows="1" oninput="autoResize(this)" data-i18n-placeholder="ep.tagline_ph"></textarea>
 
     <div class="desk-toolbar">
-      <div class="studio-tools" role="group" aria-label="Media tools"><button type="button" onclick="openModal('photo')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m6 20 9-9 6 6"/></svg><span data-i18n="ep.add_photo">Photo/GIF</span></button><button type="button" onclick="openModal('video')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="2"/><path d="m16 10 5.5-3v10L16 14Z"/></svg><span data-i18n="ep.add_video">Video</span></button><button type="button" onclick="openModal('link')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-3 3m-3 3-2 2a4.25 4.25 0 1 1-6-6l3-3"/></svg><span data-i18n="ep.add_link">Link</span></button></div>
+      <div class="studio-tools" role="group" aria-label="Media tools">
+        <button type="button" onclick="openModal('photo')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m6 20 9-9 6 6"/></svg><span data-i18n="ep.add_photo">Photo/GIF</span></button>
+        <button type="button" onclick="openModal('video')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="13.5" height="14" rx="2"/><path d="m16 10 5.5-3v10L16 14Z"/></svg><span data-i18n="ep.add_video">Video</span></button>
+        <button type="button" onclick="openModal('link')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 15 6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-3 3m-3 3-2 2a4.25 4.25 0 1 1-6-6l3-3"/></svg><span data-i18n="ep.add_link">Link</span></button>
+      </div>
       <div class="body-plus-wrap" id="body-plus-wrap">
         <button class="body-plus" id="body-plus" aria-expanded="false" aria-controls="add-menu" onclick="toggleAddMenu()" title="Add to your column">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="ep.add_content">Add Content</span>
@@ -505,7 +509,8 @@ dialog button{display:block;margin:20px auto 0}
         </defs>
         <path d="M3 11V10a9 9 0 0 1 18 0v34a6.7 6.7 0 0 1-13.4 0V17a4.2 4.2 0 0 1 8.4 0v23" stroke="url(#wire)" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
-      <h2 id="studio-settings">Publication</h2>    <div class="issue-label">
+      <h2 id="studio-settings">Publication</h2>
+    <div class="issue-label">
       <div class="il-dot"></div>
       <span class="il-text" data-i18n="ep.deadline_notice">Contributing to Issue No. 1 · Deadline 15 January 2027</span>
     </div>
@@ -531,10 +536,10 @@ dialog button{display:block;margin:20px auto 0}
 
     <label id="editors-letter-field" style="display:flex;align-items:center;gap:8px;margin:-16px 0 20px;cursor:pointer;font-family:var(--S);font-size:13px;font-weight:600;letter-spacing:.5px;color:#4A7C3F">
       <input type="checkbox" id="col-editors-letter" style="accent-color:#4A7C3F;width:15px;height:15px;cursor:pointer">
-      Mark as Editor's Letter
+      <span id="desk-letter-label">Mark as Editor's Letter</span>
     </label>
 
-<div class="studio-count" id="studio-count">0</div>
+    <div class="studio-count" id="studio-count">0</div>
     </div>
   </aside>
 </main><!-- end layout -->
@@ -871,7 +876,33 @@ function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'
 })();
 document.querySelectorAll('textarea').forEach(t=>{autoResize(t);t.addEventListener('input',()=>autoResize(t))});
 
-(()=>{const body=document.getElementById('col-body'), count=document.getElementById('studio-count'), heading=document.getElementById('studio-settings');function refresh(){const lang=document.documentElement.lang||'en';const n=(body.innerText||'').trim().split(/\s+/).filter(Boolean).length;count.textContent=n+' '+(lang==='de'?'Wörter':lang==='tr'?'kelime':'words');heading.textContent=lang==='de'?'Veröffentlichung':lang==='tr'?'Yayın':'Publication'}body.addEventListener('input',refresh);new MutationObserver(refresh).observe(body,{childList:true,subtree:true,characterData:true});new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});refresh()})();
+(()=>{const body=document.getElementById('col-body');
+  const count=document.getElementById('studio-count');
+  const labels={
+    en:['Publication','words',"Mark as Editor's Letter",'Article body','Column category','Media tools','Add to your column'],
+    tr:['Yayın','kelime','Editör mektubu olarak işaretle','Yazı metni','Yazı kategorisi','Medya araçları','Yazına ekle'],
+    de:['Veröffentlichung','Wörter','Als Editorial markieren','Beitragstext','Kategorie','Medien','Zur Kolumne hinzufügen']
+  };
+  function copy(){return labels[document.documentElement.lang]||labels.en}
+  function refresh(){
+    const n=(body.innerText||'').trim().split(/\s+/).filter(Boolean).length;
+    count.textContent=n+' '+copy()[1];
+  }
+  function language(){
+    const [title,,letter,article,category,tools,more]=copy();
+    document.getElementById('studio-settings').textContent=title;
+    document.getElementById('desk-letter-label').textContent=letter;
+    body.setAttribute('aria-label',article);
+    document.getElementById('col-category').setAttribute('aria-label',category);
+    document.querySelector('.studio-tools').setAttribute('aria-label',tools);
+    document.getElementById('body-plus').title=more;
+    refresh();
+  }
+  body.addEventListener('input',refresh);
+  new MutationObserver(refresh).observe(body,{childList:true,subtree:true,characterData:true});
+  new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  language();
+})();
 
 setLang(['tr','de'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'en');
 </script></body></html>
