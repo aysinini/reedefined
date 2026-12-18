@@ -6,7 +6,7 @@
 <meta name="tiktok-domain-verification" content="4Oo4Nq3DlWoB7f8isxeU4GwMijyr5fcU">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Reedefined — Write Your Column</title>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
 <style>
 :root{
   --ink:#0C0C0C;--mid:#3A3A3A;--muted:#4A4A4A;--light:#6B6B6B;
@@ -15,9 +15,9 @@
   --gold:#B8860B;
   --red:#C8251A;
   --H:'Libre Baskerville',Georgia,serif;
-  --P:'Playfair Display',Georgia,serif;
-  --C:'Barlow Condensed',sans-serif;
-  --S:'Barlow',sans-serif;
+  --P:'Libre Baskerville',Georgia,serif;
+  --C:'Inter',sans-serif;
+  --S:'Inter',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -103,7 +103,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:900px){.body-plus-wrap{position:static;margin-bottom:12px}}
 .link-selection-btn{
   display:none;position:fixed;z-index:900;
-  font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  font-family:var(--S);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
   background:var(--ink);color:#fff;border:none;border-radius:14px;padding:7px 14px;cursor:pointer;
   box-shadow:0 6px 16px rgba(0,0,0,.18);
 }
@@ -510,15 +510,61 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
   });
 }
 </script>
-  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="brand-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/logo.jpg">
 <script src="native-bridge.js"></script>
+<link rel="stylesheet" href="editorial-design.css">
+
+<style id="studio-modern">
+:root{--ink:#171717;--mid:#404040;--muted:#525252;--light:#737373;--bg:#fff;--bg2:#f5f5f5;--rule:#e2e2e2;--rule2:#ededed;--teal:#263f32;--teal-l:#d6e0d9;--teal-ll:#f0f5f1;--S:Inter,system-ui,-apple-system,sans-serif;--C:var(--S)}
+body{background:#fff}
+.topbar{background:#fff;border-bottom:1px solid var(--rule);min-height:68px;padding:12px 24px;gap:16px}
+.tb-logo{color:var(--ink);letter-spacing:-.03em}
+.tb-issue,.tb-draft,.tb-btn,.topbar .lang-btn{font-family:var(--S);font-size:13px;letter-spacing:0;text-transform:none;color:#525252}
+.topbar .lang-btn{color:#525252!important;min-height:36px}
+.tb-sep{background:var(--rule)}
+.tb-btn{border:1px solid #dedede;border-radius:8px;min-height:44px;padding:10px 16px;font-weight:600}
+.tb-btn:hover{background:#f5f5f5;color:#171717;border-color:#aaa}
+.tb-submit,.tb-submit:hover{background:var(--teal);color:white;border-color:var(--teal)}
+.layout{max-width:1160px;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;align-items:start}
+.editor-area{padding:48px 0 80px;border:0}
+.issue-label{margin-bottom:28px}.il-dot{animation:none}.il-text{font:500 13px/1.5 var(--S);letter-spacing:0;text-transform:none;color:#525252}
+.title-input{font-family:var(--P);font-size:clamp(34px,4vw,48px);font-weight:600;letter-spacing:-.035em}
+.tagline-input{font-family:var(--S);font-size:18px;line-height:1.6;margin-bottom:20px}
+.title-input::placeholder,.tagline-input::placeholder,.body-area:empty:before{color:#737373}
+.body-area{font-family:var(--H);font-size:19px;line-height:1.85;min-height:340px}
+.body-plus-wrap{position:relative;left:auto;top:auto;margin:0 0 20px;display:flex;align-items:center;gap:8px}
+.body-plus{width:auto;height:44px;padding:0 14px;gap:8px;border-radius:8px;color:var(--teal);font:600 14px var(--S)}
+.add-menu{border-radius:10px;min-width:190px}
+.add-menu button{min-height:44px}
+.studio-tools{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:12px 0;margin-top:12px}
+.studio-tools button{font:500 14px var(--S);background:#f5f5f5;border:1px solid var(--rule);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.studio-panel{margin-top:48px;background:#fafafa;border:1px solid var(--rule);border-radius:12px;padding:20px;min-width:0}
+.studio-panel h2{font:600 16px var(--S);margin-bottom:20px}
+.studio-panel #col-category{font:500 14px var(--S)!important;letter-spacing:0!important;text-transform:none!important;color:#171717!important;background:#fff!important;border:1px solid #d5d5d5!important;border-radius:8px;padding:12px!important;margin:0 0 20px!important;width:100%;appearance:auto!important}
+.studio-panel #editors-letter-field{margin:0 0 16px!important;font:500 13px var(--S)!important;color:var(--teal)!important}
+.studio-panel .issue-label{margin:0 0 20px;align-items:flex-start}
+.studio-panel .il-dot{margin-top:5px;flex-shrink:0}
+.studio-panel .studio-count{font:500 13px var(--S);color:#525252;border-top:1px solid var(--rule);padding-top:16px}
+.modal,.submit-card,.mod-card{border:1px solid var(--rule);border-radius:14px;max-width:calc(100vw - 32px)}
+.modal-title,.mod-title,.sc-title{font-family:var(--S)}
+.mt,.m-label,.bh-label{font-family:var(--S);letter-spacing:0;text-transform:none}
+.modal-tabs{overflow-x:auto}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:0;max-width:760px;padding:0 20px}.studio-panel{grid-row:1;margin-top:20px}.editor-area{padding-top:28px}.tb-center{display:none}.topbar{flex-wrap:wrap}.tb-right{flex-wrap:wrap}.tb-av{display:flex}}
+@media(max-width:640px){.topbar{padding:10px 14px}.tb-btn{padding:8px 10px;font-size:12px}.title-input{font-size:34px}.body-area{font-size:18px}.studio-panel{padding:16px}}
+</style>
+<style id="rd-publishing-studio">
+body{background:#f7f7f5}.topbar{position:sticky;top:0;z-index:100;background:#fff}.layout{max-width:1320px;grid-template-columns:minmax(0,1fr) 280px;gap:32px;padding:32px clamp(16px,4vw,48px) 64px}.editor-area{background:#fff;border:1px solid #e4e4e4;padding:clamp(24px,5vw,64px);min-width:0}.title-input{font-size:clamp(32px,4vw,54px);font-weight:400;line-height:1.15}.tagline-input{font-family:var(--H);font-style:italic;font-size:20px}.body-area{min-height:440px;line-height:1.85;overflow-wrap:anywhere}.studio-panel{position:sticky;top:100px;margin:0;background:#fff;border-radius:0;padding:24px}.studio-panel h2{font:500 19px var(--S);letter-spacing:-.02em}.studio-panel #col-category{border-radius:0}.studio-tools{gap:6px;border-bottom:1px solid #e4e4e4}.studio-tools button,.body-plus,.tb-btn{border-radius:0;background:#fff;border-color:#ddd}.studio-tools button:hover,.body-plus:hover{background:#f7f7f5}.tb-submit,.tb-submit:hover{background:#111;border-color:#111;color:#fff}.body-plus-wrap{margin-bottom:20px}.body-area:focus-visible{outline:2px solid #344b38;outline-offset:6px}.modal,.submit-card,.mod-card{border-radius:0}.studio-count{font-variant-numeric:tabular-nums}.editor-area .editor-rule{margin-bottom:20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:16px;padding-top:16px}.studio-panel{position:static;grid-row:auto;margin:0}.editor-area{padding:24px}.topbar{position:relative}.tb-center{display:flex;flex-wrap:wrap;order:3;width:100%}.body-area{min-height:300px}}
+@media(max-width:480px){.layout{padding-inline:10px}.editor-area{padding:18px}.tb-right{gap:6px}.tb-btn{font-size:12px;padding:8px}.studio-tools button{padding:8px 12px}}
+</style>
 </head>
 <body>
 
 <!-- TOP BAR -->
 <div class="topbar">
-  <div class="tb-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;cursor:pointer;"><img src="images/logo.jpg" style="width:28px;height:28px;object-fit:contain;flex-shrink:0;border-radius:6px" alt="Reedefined">Reedefined</div>
+  <div class="tb-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;cursor:pointer;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div>
   <div class="tb-center">
     <span class="tb-issue" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</span>
     <div class="tb-sep"></div>
@@ -554,19 +600,46 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
   <!-- EDITOR -->
   <div class="editor-area">
 
-    <div class="issue-label">
-      <div class="il-dot"></div>
-      <span class="il-text" data-i18n="ep.deadline_notice">Contributing to Issue No. 1 · Deadline 15 January 2027</span>
-    </div>
-
     <!-- Title -->
     <textarea class="title-input" id="col-title" placeholder="Your column title…" rows="1" oninput="autoResize(this)" data-i18n-placeholder="ep.title_ph"></textarea>
 
     <!-- Tagline -->
     <textarea class="tagline-input" id="col-tagline" placeholder="A single line that earns the read…" rows="1" oninput="autoResize(this)" data-i18n-placeholder="ep.tagline_ph"></textarea>
 
+    <div class="studio-tools" role="group" aria-label="Media tools"><button type="button" onclick="openModal('photo')" data-i18n="ep.add_photo">Photo/GIF</button><button type="button" onclick="openModal('video')" data-i18n="ep.add_video">Video</button><button type="button" onclick="openModal('link')" data-i18n="ep.add_link">Link</button></div><div class="editor-rule"></div>
+
+    <!-- Body -->
+    <div class="body-wrap">
+      <div class="body-plus-wrap" id="body-plus-wrap">
+        <button class="body-plus" id="body-plus" onclick="toggleAddMenu()" title="Add to your column">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="ep.add_content">Add Content</span>
+        </button>
+        <div class="add-menu" id="add-menu">
+          <button onclick="openModal('spotify')" data-i18n="ep.spotify">Spotify</button>
+          <button onclick="openModal('video')" data-i18n="ep.add_video">Video</button>
+          <button onclick="openModal('photo')" data-i18n="ep.add_photo">Photo/GIF</button>
+          <button onclick="openModal('product')" data-i18n="ep.add_product">Product</button>
+          <button onclick="openModal('link')" data-i18n="ep.add_link">Link</button>
+        </div>
+      </div>
+      <div class="body-area" id="col-body" role="textbox" aria-multiline="true" aria-label="Article body" contenteditable="true" data-placeholder="Start writing. This is your column, your voice is the whole point." data-i18n-placeholder="ep.body_ph"></div>
+      <button class="link-selection-btn" id="link-selection-btn" onmousedown="event.preventDefault()" onclick="linkSelectedText()" data-i18n="ep.link_selected">🔗 Link</button>
+    </div>
+
+    <!-- BLOCKS LIST -->
+    <div class="blocks-list" id="blocks-list">
+    </div>
+
+  </div>
+
+
+<aside class="studio-panel"><h2 id="studio-settings">Publication</h2>    <div class="issue-label">
+      <div class="il-dot"></div>
+      <span class="il-text" data-i18n="ep.deadline_notice">Contributing to Issue No. 1 · Deadline 15 January 2027</span>
+    </div>
+
     <!-- Category -->
-    <select id="col-category" aria-label="Column category" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#777;background:none;border:none;border-bottom:1px solid #E0E0E0;padding:6px 0;margin:8px 0 28px;cursor:pointer;appearance:none;-webkit-appearance:none">
+    <select id="col-category" aria-label="Column category" style="font-family:var(--S);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#777;background:none;border:none;border-bottom:1px solid #E0E0E0;padding:6px 0;margin:8px 0 28px;cursor:pointer;appearance:none;-webkit-appearance:none">
       <option value="" data-i18n="ep.category_ph">Choose a category…</option>
       <option value="culture" data-i18n="cat.culture">Culture</option>
       <option value="sport" data-i18n="cat.sport">Sport</option>
@@ -584,38 +657,13 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
       <option value="tech" data-i18n="cat.tech">Tech</option>
     </select>
 
-    <label id="editors-letter-field" style="display:none;align-items:center;gap:8px;margin:-16px 0 20px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:.5px;color:#4A7C3F">
+    <label id="editors-letter-field" style="display:none;align-items:center;gap:8px;margin:-16px 0 20px;cursor:pointer;font-family:var(--S);font-size:13px;font-weight:600;letter-spacing:.5px;color:#4A7C3F">
       <input type="checkbox" id="col-editors-letter" style="accent-color:#4A7C3F;width:15px;height:15px;cursor:pointer">
       Mark as Editor's Letter
     </label>
 
-    <div class="editor-rule"></div>
-
-    <!-- Body -->
-    <div class="body-wrap">
-      <div class="body-plus-wrap" id="body-plus-wrap">
-        <button class="body-plus" id="body-plus" onclick="toggleAddMenu()" title="Add to your column">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </button>
-        <div class="add-menu" id="add-menu">
-          <button onclick="openModal('spotify')" data-i18n="ep.spotify">Spotify</button>
-          <button onclick="openModal('video')" data-i18n="ep.add_video">Video</button>
-          <button onclick="openModal('photo')" data-i18n="ep.add_photo">Photo/GIF</button>
-          <button onclick="openModal('product')" data-i18n="ep.add_product">Product</button>
-          <button onclick="openModal('link')" data-i18n="ep.add_link">Link</button>
-        </div>
-      </div>
-      <div class="body-area" id="col-body" contenteditable="true" data-placeholder="Start writing. This is your column, your voice is the whole point." data-i18n-placeholder="ep.body_ph"></div>
-      <button class="link-selection-btn" id="link-selection-btn" onmousedown="event.preventDefault()" onclick="linkSelectedText()" data-i18n="ep.link_selected">🔗 Link</button>
-    </div>
-
-    <!-- BLOCKS LIST -->
-    <div class="blocks-list" id="blocks-list">
-    </div>
-
-  </div>
-
-
+<div class="studio-count" id="studio-count">0</div></aside>
+</div><!-- end layout -->
 <!-- MODAL -->
 <div class="modal-bg" id="modal">
   <div class="modal">
@@ -856,7 +904,7 @@ async function handlePhotoFiles(files) {
     if(!modResult.passed) {
       const rejected = document.createElement('div');
       rejected.style.cssText = 'padding:12px;background:#FFF0F0;border:1px solid #FFCDD2;border-radius:4px;font-family:var(--H);font-size:13px;color:#C0392B';
-      rejected.textContent = modResult.unavailable ? `${file.name}: ${modResult.reason}` : `${file.name} was rejected: ${modResult.reason || 'Content policy violation'}`;
+      rejected.textContent = `<strong>${file.name}</strong> was rejected: ${modResult.reason || 'Content policy violation'}`;
       previewList.appendChild(rejected);
       continue;
     }
@@ -993,7 +1041,7 @@ async function handleProductImage(file) {
   const modResult = await moderatePhoto(file);
   if(!modResult.passed) {
     status.style.color = '#C0392B';
-    status.textContent = modResult.unavailable ? modResult.reason : `${t('ep.rejected_prefix')} ${modResult.reason || t('ep.content_policy_violation')}`;
+    status.textContent = `${t('ep.rejected_prefix')} ${modResult.reason || t('ep.content_policy_violation')}`;
     return;
   }
 
@@ -1571,5 +1619,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeS
 </div>
 
 <script src="/i18n.js"></script>
-</body>
+<script>
+(()=>{const body=document.getElementById('col-body'), count=document.getElementById('studio-count'), heading=document.getElementById('studio-settings');function refresh(){const lang=document.documentElement.lang||'en';const n=(body.innerText||'').trim().split(/\s+/).filter(Boolean).length;count.textContent=n+' '+(lang==='de'?'Wörter':lang==='tr'?'kelime':'words');heading.textContent=lang==='de'?'Veröffentlichung':lang==='tr'?'Yayın':'Publication'}body.addEventListener('input',refresh);new MutationObserver(refresh).observe(body,{childList:true,subtree:true,characterData:true});new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});refresh()})();
+</script></body>
 </html>
