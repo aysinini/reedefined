@@ -552,7 +552,9 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 .mono-horoscope{background:#fff;border-radius:0}.mh-top{height:1px;background:#111}.mh-head{padding:20px 28px 16px;border-bottom:1px solid #111;gap:12px;flex-wrap:wrap}.mh-title{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(24px,3vw,38px);font-weight:400;letter-spacing:-.04em}.mh-issue{font:500 10px var(--S,Arial);letter-spacing:.1em;color:#626262}.mh-sign{padding:clamp(18px,2.4vh,30px) 28px;gap:18px;border-color:#e4e4e4}.mh-icon{width:clamp(44px,5vw,68px);height:auto;aspect-ratio:1}.mh-icon svg{display:block;width:100%;height:auto}.mh-sign-name{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(22px,2.3vw,32px);font-weight:400;letter-spacing:-.025em;margin-bottom:8px}.mh-sign-text{font-family:var(--H,Georgia),Georgia,serif;font-size:clamp(13px,1.15vw,16px);line-height:1.65;color:#333}.rd-reader-bottom{background:#fff!important;border-top:1px solid #ddd!important;backdrop-filter:none!important}.rd-reader-bottom #text-prev{color:#111!important;border:1px solid #ccc!important;border-radius:0!important}.rd-reader-bottom #text-next{background:#111!important;color:#fff!important;border-color:#111!important;border-radius:0!important}.rd-reader-bottom #text-page-label{color:#626262!important}.rd-reader-bottom button{font-family:var(--S,Arial)!important;font-weight:500!important}
 @media(max-width:640px){.mh-head{padding:16px}.mh-sign{padding:20px 16px;gap:12px}.mh-sign-text{font-size:15px}.mh-icon{width:44px}}
 </style>
-</head>
+<style id="rd-leisure-edit">
+.mono-puzzle,.mono-puzzle-clues,.mono-puzzle-mobile{background:#fff;border-radius:0}.pz-top{height:1px;background:#111}.pz-head{padding:18px 26px 14px;border-bottom:1px solid #111;gap:12px;flex-wrap:wrap}.pz-title{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(25px,3vw,38px);font-weight:400;letter-spacing:-.04em}.pz-issue{font:500 10px var(--S,Arial);letter-spacing:.1em;color:#626262}.pz-grid-wrap{padding:24px}.pz-grid{background:#777;border-color:#777}.pz-cell.blocked{background:#242424}.pz-cell.pz-active-word{background:#efefed}.pz-cell.pz-active{background:#d6d6d2;box-shadow:inset 0 0 0 2px #111}.pz-letter{background:transparent;font-weight:400}.pz-input{outline-color:#111}.pz-kb-btn{opacity:0;pointer-events:none;background:#fff;color:#111;border:1px solid #ccc;border-radius:0}.pz-active .pz-kb-btn,.pz-kb-btn:focus-visible{opacity:1;pointer-events:auto}.pz-spinner{color:#626262}.pzc-body{padding:22px 28px}.pzc-section-h{font-size:11px;letter-spacing:.16em;color:#111;border-top:1px solid #ddd;padding-top:12px;margin:18px 0 8px}.pzc-clue{margin:0 0 5px}.pzc-clue-select{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 7px;font:400 clamp(13px,1.15vw,16px)/1.5 var(--S,Arial);color:#333;cursor:pointer}.pzc-clue-select.is-current,.pzc-clue-select:hover{background:#f1f1ef}.pzc-clue-select small{color:#626262}.pzc-answer{color:#111}.pzm-toggle{color:#626262}.pzc-clue-select:focus-visible{outline:2px solid #111;outline-offset:2px}@media(max-width:850px){.pz-head{padding:14px 16px}.pzc-clue-select{font-size:15px}}
+</style></head>
 <body>
 
 <!-- READER BAR -->
@@ -1390,13 +1392,13 @@ function pzCellsHtml(){
   return cellsHtml;
 }
 
-function pzClueRow(e){
-  return `<div class="pzc-clue"><b>${e.number}.</b>${escMR(e.clue)} <span class="pzc-answer" hidden>— ${escMR(e.answer)}</span></div>`;
+function pzClueRow(e,dir,idx){
+  return `<div class="pzc-clue"><button type="button" class="pzc-clue-select" data-dir="${dir}" data-idx="${idx}" onclick="pzSelectClue(this)"><b>${e.number}.</b>${escMR(e.clue)} <small>(${e.length})</small></button> <span class="pzc-answer" hidden>— ${escMR(e.answer)}</span></div>`;
 }
 
 function pzCluesHtml(){
-  const acrossHtml = PUZZLE.across.map(pzClueRow).join('');
-  const downHtml = PUZZLE.down.map(pzClueRow).join('');
+  const acrossHtml = PUZZLE.across.map((e,i)=>pzClueRow(e,'A',i)).join('');
+  const downHtml = PUZZLE.down.map((e,i)=>pzClueRow(e,'D',i)).join('');
   return `<button class="pzm-toggle" type="button" onclick="togglePuzzleAnswers(this)">${escMR(t('mr.puzzle_show_answers'))}</button>
     <div class="pzc-section-h">${escMR(t('mr.puzzle_across'))}</div>
     ${acrossHtml}
@@ -1404,6 +1406,12 @@ function pzCluesHtml(){
     ${downHtml}`;
 }
 
+function pzSelectClue(btn){
+ const dir=btn.dataset.dir, idx=Number(btn.dataset.idx);
+ const w=(dir==='A'?PUZZLE.across:PUZZLE.down)[idx];
+ if(!w)return;
+ activeDir=dir;activeCell={row:w.row,col:w.col};highlightActiveWord();
+}
 function togglePuzzleAnswers(btn){
   const container = btn.closest('.pzc-body, .pzm-body');
   const spans = container.querySelectorAll('.pzc-answer');
@@ -1567,6 +1575,7 @@ function highlightActiveWord(){
   }
   const cur = cellAt(activeCell.row, activeCell.col);
   if(cur) cur.classList.add('pz-active');
+  document.querySelectorAll('.pzc-clue-select').forEach(b=>b.classList.toggle('is-current',b.dataset.dir===activeDir && Number(b.dataset.idx)===wordIdx));
 }
 
 // Skips already-filled cells within the word; once it runs out, jumps to
@@ -1743,7 +1752,7 @@ function attachPuzzleHandlers(){
   });
 
   document.querySelectorAll('.pz-kb-btn').forEach(btn => {
-    btn.addEventListener('click', () => switchCellToKeyboard(btn.closest('.pz-cell')));
+    btn.addEventListener('click', e => {e.stopPropagation();switchCellToKeyboard(btn.closest('.pz-cell'));});
   });
 }
 
