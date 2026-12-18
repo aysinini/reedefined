@@ -45,6 +45,23 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);-webkit-font-smo
 <script src="i18n.js"></script>
 <script src="native-bridge.js"></script>
 <link rel="stylesheet" href="editorial-design.css">
+<style id="choose-editorial">
+.wrap{padding:64px 24px;min-width:0}
+.card{max-width:920px;margin:auto}
+.h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;line-height:1.2}
+.sub{max-width:640px;margin:16px auto 44px;line-height:1.65}
+.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.opts-divider{display:none}
+.opt{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:var(--ink);border-radius:0;padding:36px 32px;min-height:290px;transition:background-color .25s,border-color .25s}
+.opt:hover,.opt:focus-visible{background:#f7f7f5;border-color:#111}
+.opt-icon{margin-bottom:26px}
+.opt-t{font-size:clamp(23px,2.7vw,30px);letter-spacing:-.035em;line-height:1.25}
+.opt-d{font-size:15px;line-height:1.65;margin-bottom:24px}
+.opt-arrow{margin-top:auto;font:500 14px/1.5 var(--S);letter-spacing:0;text-transform:none;transition:transform .25s}
+.opt:hover .opt-arrow,.opt:focus-visible .opt-arrow{transform:translateX(4px)}
+@media(max-width:680px){.wrap{padding:36px 20px}.opts{grid-template-columns:1fr;gap:16px}.opt{padding:26px;min-height:230px}.sub{margin-bottom:28px}.topbar{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){.opt,.opt-arrow{transition:none}.opt:hover .opt-arrow,.opt:focus-visible .opt-arrow{transform:none}}
+</style>
 </head>
 <body>
 
@@ -73,7 +90,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);-webkit-font-smo
     <div class="h1" data-i18n="choose.h1">What would you like to do?</div>
     <div class="sub" data-i18n="choose.sub">You're both a reader and a contributor. Pick where you want to go, you can always switch later.</div>
     <div class="opts">
-      <div class="opt" onclick="location.href='newsstand.html'">
+      <a class="opt" href="newsstand.html">
         <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.2">
           <path d="M12 5.5c-2.2-1.4-5-1.9-9-1.3v14.6c4-.6 6.8-.1 9 1.3 2.2-1.4 5-1.9 9-1.3V4.2c-4-.6-6.8-.1-9 1.3z"/>
           <path d="M12 5.5v14.6"/>
@@ -81,9 +98,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);-webkit-font-smo
         <div class="opt-t" data-i18n="choose.read_t">I want to read</div>
         <div class="opt-d" data-i18n="choose.read_d">Open your personal issue, flip through past issues, and discover new people to follow.</div>
         <div class="opt-arrow" data-i18n="choose.read_cta">Go to Newsstand →</div>
-      </div>
-      <div class="opts-divider"></div>
-      <div class="opt" onclick="location.href='editor-portal.html'">
+      </a>
+      
+      <a class="opt" href="editor-portal.html">
         <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.2">
           <path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/>
           <path d="M14 7l3 3"/>
@@ -91,7 +108,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);-webkit-font-smo
         <div class="opt-t" data-i18n="choose.write_t">I want to contribute</div>
         <div class="opt-d" data-i18n="choose.write_d">Write your column, manage your submissions, and see how your writing is doing.</div>
         <div class="opt-arrow" data-i18n="choose.write_cta">Go to Contributor Portal →</div>
-      </div>
+      </a>
     </div>
   </div>
 </div>
