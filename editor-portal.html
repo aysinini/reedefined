@@ -821,13 +821,13 @@ async function moderatePhoto(file) {
       try {
         const sb = supabase.createClient('https://gseuejqqwkdjkhxfxxwy.supabase.co','sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy',{auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
         const { data, error } = await sb.functions.invoke('moderate-photo', { body: { base64, mediaType } });
-        if(error) throw error;
+        if(error || typeof data?.passed !== 'boolean') throw error || new Error('Invalid moderation response');
         resolve(data);
       } catch(e) {
-        // If moderation fails, allow by default
-        resolve({ passed: true });
+        resolve({ passed: false, unavailable: true, reason: 'Image check temporarily unavailable. Please try again later.' });
       }
     };
+    reader.onerror = reader.onabort = () => resolve({ passed: false, unavailable: true, reason: 'Unable to read image. Please try again.' });
     reader.readAsDataURL(file);
   });
 }
@@ -856,7 +856,7 @@ async function handlePhotoFiles(files) {
     if(!modResult.passed) {
       const rejected = document.createElement('div');
       rejected.style.cssText = 'padding:12px;background:#FFF0F0;border:1px solid #FFCDD2;border-radius:4px;font-family:var(--H);font-size:13px;color:#C0392B';
-      rejected.innerHTML = `<strong>${file.name}</strong> was rejected: ${modResult.reason || 'Content policy violation'}`;
+      rejected.textContent = modResult.unavailable ? `${file.name}: ${modResult.reason}` : `${file.name} was rejected: ${modResult.reason || 'Content policy violation'}`;
       previewList.appendChild(rejected);
       continue;
     }
@@ -993,7 +993,7 @@ async function handleProductImage(file) {
   const modResult = await moderatePhoto(file);
   if(!modResult.passed) {
     status.style.color = '#C0392B';
-    status.textContent = `${t('ep.rejected_prefix')} ${modResult.reason || t('ep.content_policy_violation')}`;
+    status.textContent = modResult.unavailable ? modResult.reason : `${t('ep.rejected_prefix')} ${modResult.reason || t('ep.content_policy_violation')}`;
     return;
   }
 
