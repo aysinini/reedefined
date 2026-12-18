@@ -543,12 +543,17 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 @media(prefers-reduced-motion:no-preference){.rd-cover-masthead{animation:rdEditorialEnter .6s both}}
 @media(prefers-reduced-motion:reduce){.page-wrap,.page-flip-enter,.page-flip-exit{animation:none!important;transition:none!important}}
 </style>
+<style id="rd-art-direction">
+.rd-type-cover,.rd-opening{height:100%;width:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px);overflow:auto}
+.rd-type-cover{background:#e8e4da;color:#171713}.rd-cover-edition,.rd-cover-url,.rd-opening-issue{font:500 11px/1.5 var(--S,Arial);letter-spacing:.16em;text-transform:uppercase}.rd-type-masthead{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(32px,5.4vw,88px);letter-spacing:-.075em;line-height:1.05;margin-top:clamp(20px,4vh,48px);white-space:nowrap}.rd-type-masthead em,.rd-reader-type em{font-weight:400}.rd-cover-rule{height:1px;background:#171713;margin-top:20px}.rd-cover-lines{margin-top:auto;padding-top:24px}.rd-cover-line{font:400 clamp(15px,1.8vw,25px)/1.3 var(--H,Georgia);padding:12px 0;border-top:1px solid #b9b5ac}.rd-cover-url{margin-top:24px}.rd-opening{background:#fff;color:#171713}.rd-opening-copy{margin:auto 0;font:italic 400 clamp(24px,3.8vw,56px)/1.25 var(--H,Georgia);letter-spacing:-.04em;max-width:12em}.rd-opening-foot{font:400 18px var(--P,Georgia)}.rd-reader-type{font:400 24px var(--P,Georgia);letter-spacing:-.05em;color:#111}.reader-bar{background:#fff;border-color:#ddd}.rb-page,.rb-issue,.rb-btn,.rb-close,.reader-bar .lang-btn{color:#333!important}.rb-btn{border-color:#ccc}.rb-btn:hover,.rb-close:hover{color:#111!important;background:#eee}.reader-bar :focus-visible{outline-color:#111}.stage{background:#e9e8e5}.book{box-shadow:0 6px 24px #00000012!important;border-radius:0!important}.book #page-left,.book #page-right{border-radius:0!important;box-shadow:none!important}.spine{background:#d6d3cc!important;box-shadow:none!important;width:3px!important}.nav-arrow{background:#fff!important;color:#111!important;border:1px solid #ccc!important;box-shadow:none!important;border-radius:50%!important}.nav-arrow:hover{background:#eee!important}
+@media(max-width:640px){.rd-type-masthead{font-size:clamp(30px,10vw,62px)}}
+</style>
 </head>
 <body>
 
 <!-- READER BAR -->
 <div class="reader-bar">
-  <div class="rb-logo" onclick="location.href='newsstand.html'" style="display:flex;align-items:center;gap:10px;cursor:pointer"><img class="rd-reader-logo" src="brand-wordmark.svg" alt="Reedefined"></div>
+  <div class="rb-logo" onclick="location.href='newsstand.html'" style="display:flex;align-items:center;gap:10px;cursor:pointer"><span class="rd-reader-type">R<em>ee</em>defined</span></div>
   <div class="rb-info">
     <span class="rb-issue" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</span>
     <span class="rb-page" id="rb-page">Cover</span>
@@ -1056,28 +1061,10 @@ function vogImg(i){
 // MONOCLE BUILDERS
 // ════════════════════════════════════════════
 function monoCover(){
-  const coverItems = (typeof CONTRIBUTIONS !== 'undefined' && CONTRIBUTIONS && CONTRIBUTIONS.length > 0)
-    ? CONTRIBUTIONS.slice(0,4).map(c => ({ cat: tCat(c.category) || 'Column', title: c.title || 'Untitled' }))
-    : ARTICLES.slice(0,4).map(a => ({ cat: a.cat, title: a.title }));
-
-  const linesHtml = coverItems.map(it => `
-    <div style="display:flex;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.25)">
-      <span style="font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#bdbdbd;flex-shrink:0">${escMR(it.cat)}</span>
-      <span style="font-family:var(--H);font-size:15px;color:#fff;line-height:1.3">${escMR(it.title)}</span>
-    </div>`).join('');
-
-  return `<div class="rd-living-cover">
-    
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,4vw,36px);overflow:auto">
-      <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ddd;margin-bottom:20px">${tUp('idx.hero_eyebrow')}</div>
-      <img class="rd-cover-masthead" src="brand-wordmark.svg" alt="Reedefined">
-      <div class="rd-cover-graphic" aria-hidden="true"><svg viewBox="0 0 320 110"><rect width="320" height="110" fill="#ddd8cd"/><path d="M0 110V70L160 0H320V110Z" fill="#34332f"/><ellipse cx="192" cy="50" rx="72" ry="38" transform="rotate(-20 192 50)" fill="#b9b1a2"/><path d="M0 110L320 60V110Z" fill="#f1eee7"/></svg></div>
-      <div>${linesHtml}</div>
-    </div>
-    <div style="padding:16px 32px;border-top:1px solid rgba(12,12,12,.14);font-family:var(--C);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#ddd">reedefined.app</div>
-  </div>`;
+ const items=(typeof CONTRIBUTIONS!=='undefined'&&CONTRIBUTIONS.length?CONTRIBUTIONS:ARTICLES).slice(0,3);
+ const lines=items.map(it=>'<div class="rd-cover-line">'+escMR(it.title||'Untitled')+'</div>').join('');
+ return `<div class="rd-type-cover"><div class="rd-cover-edition">${tUp('idx.hero_eyebrow')}</div><div class="rd-type-masthead">R<em>ee</em>defined</div><div class="rd-cover-rule"></div><div class="rd-cover-lines">${lines}</div><div class="rd-cover-url">reedefined.app</div></div>`;
 }
-
 
 function monoEditorPhoto(){
   return `<div style="width:100%;height:100%;background:#F2F0EB;display:flex;flex-direction:column;overflow:hidden;position:relative">
@@ -1290,21 +1277,9 @@ function monoArticleFull(idx){
 }
 
 function monoAd(){
-  return `<div class="mono-ad">
-    <div class="ma-inner">
-      <div class="ma-corner tl"></div>
-      <div class="ma-corner tr"></div>
-      <div class="ma-corner bl"></div>
-      <div class="ma-corner br"></div>
-      <div class="ma-label">Advertisement</div>
-      <div class="ma-placeholder">Your<br><em>Brand</em><br>Here.</div>
-      <div class="ma-sub">Full page · Premium · Issue No. 1</div>
-    </div>
-    <div class="ma-foot">
-      <span class="ma-foot-l">Reedefined · ${issueMonthUp()}</span>
-      <span class="ma-foot-r">Advertising enquiries: advertising@reedefined.app</span>
-    </div>
-  </div>`;
+ const lang=(document.documentElement.lang||'en').slice(0,2);
+ const copy=lang==='tr'?'Takip ettiğin insanların şekillendirdiği dergi.':lang==='de'?'Das Magazin, geprägt von den Menschen, denen du folgst.':'The magazine shaped by the people you follow.';
+ return `<div class="rd-opening"><div class="rd-opening-issue">${tUp('idx.hero_eyebrow')}</div><div class="rd-opening-copy">${escMR(copy)}</div><div class="rd-opening-foot">Reedefined</div></div>`;
 }
 
 function monoContents(){
