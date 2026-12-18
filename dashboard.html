@@ -99,6 +99,15 @@ body{background:#fff;font-family:var(--S)}
 .profile-menu-item{font:500 13px var(--S);text-transform:none;letter-spacing:0}
 :focus-visible{outline:2px solid #344b38;outline-offset:3px}
 @media(max-width:700px){.wrap{padding:36px 20px 70px}.topbar{flex-wrap:wrap;gap:12px}.tb-links{gap:12px;flex-wrap:wrap}.desk-heading{align-items:flex-start;flex-direction:column;margin-bottom:28px}.stats-row{margin-bottom:28px}.stat-card,.stat-card.on,.stat-card:hover{flex-basis:33%;padding:16px 12px}.stat-n{font-size:28px}.current-edition{grid-template-columns:1fr;padding:20px!important;gap:20px}.edition-mark{width:112px}.section-h{font-size:24px}}
+
+.review-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:20px 0;border-top:1px solid var(--rule)}
+.review-row>div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.review-row a{display:block;color:var(--ink);font:18px/1.5 var(--rd-serif);text-decoration:underline;text-underline-offset:4px}
+.review-row small{display:block;font:13px/1.6 var(--rd-sans);color:var(--muted);margin-top:5px}
+.review-row button,.review-row select{max-width:100%;min-height:44px;background:white;border:1px solid var(--ink);color:var(--ink);padding:10px 14px;cursor:pointer;font:14px var(--rd-sans)}
+.review-row button{background:var(--ink);color:white}
+.review-row button:disabled{opacity:.5;cursor:wait}
+@media(max-width:580px){.review-row>*{width:100%}.review-row select{font-size:16px}}
 </style>
 <link rel="icon" href="brand-icon.svg" type="image/svg+xml">
 </head>
@@ -108,11 +117,11 @@ body{background:#fff;font-family:var(--S)}
   <div class="tb-logo" onclick="goHome()"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div>
   <div class="tb-links">
     <div style="display:flex;gap:6px;align-items:center">
-      <button class="lang-btn" data-lang="en" onclick="setLang('en')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">EN</button>
+      <button class="lang-btn" data-lang="en" onclick="setDeskLanguage('en')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">EN</button>
       <span style="color:var(--rule)">/</span>
-      <button class="lang-btn" data-lang="de" onclick="setLang('de')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">DE</button>
+      <button class="lang-btn" data-lang="de" onclick="setDeskLanguage('de')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">DE</button>
       <span style="color:var(--rule)">/</span>
-      <button class="lang-btn" data-lang="tr" onclick="setLang('tr')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">TR</button>
+      <button class="lang-btn" data-lang="tr" onclick="setDeskLanguage('tr')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">TR</button>
     </div>
     <div style="position:relative">
       <button onclick="toggleNotifMenu()" style="background:none;border:none;cursor:pointer;position:relative;padding:4px;display:flex;align-items:center">
@@ -161,7 +170,7 @@ function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 // user-submitted "javascript:" (or similar) URL can never end up live.
 function safeUrl(u){ const s=(u||'').toString().trim(); return /^https?:\/\//i.test(s) ? esc(s) : ''; }
 
-let DATA = { published:[], drafts:[], followers:[], following:[], reports:[] };
+let DATA = { queue:[], pending:[], published:[], drafts:[], followers:[], following:[], reports:[] };
 let IS_ADMIN = false;
 
 async function init(){
@@ -186,20 +195,31 @@ async function init(){
   if(myProfileBtn) myProfileBtn.setAttribute('onclick', `location.href='profile.html?id=${uid}'`);
   window.__sbSignOut = async()=>{ await sb.auth.signOut(); location.href='index.html'; };
 
-  const [{ data:articles }, { data:followerRows }, { data:followingRows }, { data:profile }] = await Promise.all([
-    sb.from('contributions').select('id,title,category,status,updated_at,is_editors_letter').eq('user_id', uid).order('updated_at',{ascending:false}),
+  const edition = await loadPublicationCalendar(sb, true);
+  const [{ data:articles, error:articleError }, { data:followerRows }, { data:followingRows }, { data:profile }] = await Promise.all([
+    sb.from('contributions').select('id,title,category,status,updated_at,is_editors_letter,issue,moderation_passed,review_revision').eq('user_id', uid).order('updated_at',{ascending:false}),
     sb.from('follows').select('user_id').eq('contributor_id', uid),
     sb.from('follows').select('contributor_id').eq('user_id', uid),
     sb.from('profiles').select('is_admin').eq('id', uid).maybeSingle()
   ]);
 
+  if(!edition || articleError){
+    document.getElementById('tab-content').textContent = t('pub.unavailable');
+    return;
+  }
   IS_ADMIN = !!profile?.is_admin;
   if(IS_ADMIN){
     document.getElementById('tab-reported').style.display = '';
+    const { data:queue, error } = await sb.from('contributions')
+      .select('id,title,issue,is_editors_letter,moderation_passed,review_revision,profiles:user_id(name)')
+      .eq('status','submitted').order('submitted_at');
+    DATA.queue = error ? null : queue.filter(row => !wasPublished(row));
     await loadReports();
   }
 
-  DATA.published = (articles||[]).filter(a => a.status==='submitted');
+  const sent = (articles||[]).filter(a => a.status==='submitted');
+  DATA.published = sent.filter(wasPublished);
+  DATA.pending = sent.filter(a => !wasPublished(a));
   DATA.drafts = (articles||[]).filter(a => a.status==='draft');
 
   if(DATA.published.length){
@@ -233,14 +253,16 @@ async function init(){
   showTab('articles');
 }
 
-// Drafts stay editable through the whole deadline day (ISSUE.deadline in i18n.js).
-const ISSUE_DEADLINE = new Date(ISSUE.deadline + 'T23:59:59');
-const MONTH_LOCALE_MAP = { en:'en-US', tr:'tr-TR', de:'de-DE' };
+function editionOf(article){
+  return publicationCalendar.find(row => row.issue === article.issue);
+}
+
+function wasPublished(article){
+  return article.moderation_passed === true && editionOf(article)?.released === true;
+}
 
 function monthYearOf(iso){
-  const d = new Date(iso);
-  const lang = (typeof getLang === 'function') ? getLang() : 'en';
-  return d.toLocaleDateString(MONTH_LOCALE_MAP[lang] || 'en-US', {month:'long',year:'numeric'});
+  return fmtIssueDate(iso, {month:'long',year:'numeric'});
 }
 
 async function deleteDraft(id){
@@ -256,20 +278,18 @@ async function deleteDraft(id){
 
 function renderCurrentIssueSection(){
   const draft = DATA.drafts[0];
-  const editable = !!draft && new Date() < ISSUE_DEADLINE;
 
   let body;
   if(!draft){
     body = `<div class="empty">${t('dash.no_draft')}</div>`;
   } else {
-    const rightMeta = editable ? `
-        <span style="font-family:var(--C);font-size:12px;letter-spacing:1px;color:var(--muted);flex-shrink:0">${t('dash.editable_until')}</span>
+    const rightMeta = `
+        <span style="font-family:var(--C);font-size:12px;letter-spacing:1px;color:var(--muted);flex-shrink:0">${ISSUE.accepting ? t('dash.editable_until') : ''}</span>
         <span style="font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:1px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex-shrink:0">${t('dash.edit_link')}</span>
-        <span style="font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:1px;color:#C0392B;text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex-shrink:0" onclick="event.stopPropagation();deleteDraft(${draft.id})">${t('art.delete')}</span>` : `
-        <span style="font-family:var(--C);font-size:12px;letter-spacing:1px;color:var(--light);flex-shrink:0">${t('dash.editing_closed')}</span>`;
+        <span style="font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:1px;color:#C0392B;text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex-shrink:0" onclick="event.stopPropagation();deleteDraft(${draft.id})">${t('art.delete')}</span>`;
 
     body = `
-      <div class="art-row" ${editable ? `onclick="location.href='editor-portal.html'"` : ''} style="${editable ? '' : 'cursor:default'}">
+      <div class="art-row" onclick="location.href='editor-portal.html'">
         <span class="art-status draft">${t('dash.draft_badge')}</span>
         <span class="art-t">${esc(draft.title || t('dash.untitled'))}</span>
         ${rightMeta}
@@ -278,10 +298,10 @@ function renderCurrentIssueSection(){
   }
 
   return `
-    <div class="section-block current-edition"><div class="edition-mark" aria-hidden="true"><strong>Reedefined</strong><span>01</span><small>FEB 2027</small></div><div>
+    <div class="section-block current-edition"><div class="edition-mark" aria-hidden="true"><strong>Reedefined</strong><span>${String(ISSUE_NUMBER).padStart(2,'0')}</span><small>${issueMonth()}</small></div><div>
       <div class="section-h">${t('dash.current_issue')}</div>
       <div class="section-sub">${t('idx.hero_eyebrow')}</div>
-      <div style="font-family:var(--S);font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:16px">${t('dash.submit_deadline_notice')}</div>
+      <div style="font-family:var(--S);font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:16px">${t(ISSUE.accepting ? 'dash.submit_deadline_notice' : 'pub.unassigned')}</div>
       ${body}
     </div></div>`;
 }
@@ -294,7 +314,7 @@ function renderPastArtRow(a){
     : '';
   return `
       <div class="art-row" onclick="location.href='article.html?id=${a.id}'">
-        <span class="art-status submitted">${t('dash.published')}</span>
+        <span class="art-status submitted">${t('dash.published')} · ${monthYearOf(editionOf(a).launch)}</span>
         ${letterBadge}
         <span class="art-t">${esc(a.title || t('dash.untitled'))}</span>
         <span style="display:flex;align-items:center;gap:4px;font-family:var(--C);font-size:12px;color:var(--muted);flex-shrink:0">
@@ -314,7 +334,7 @@ function renderPastIssuesSection(){
     listHtml = `<div class="empty">${t('dash.no_past_issues')}</div>`;
   } else {
     const categories = [...new Set(DATA.published.map(a => a.category).filter(Boolean))];
-    const dateBuckets = [...new Set(DATA.published.map(a => monthYearOf(a.updated_at)))];
+    const dateBuckets = [...new Set(DATA.published.map(a => monthYearOf(editionOf(a).launch)))];
 
     const catOptions = ['all', ...categories].map(c =>
       `<option value="${esc(c)}" ${pastCatFilter===c?'selected':''}>${c==='all'?t('dash.all_categories'):esc(tCat(c))}</option>`).join('');
@@ -329,7 +349,7 @@ function renderPastIssuesSection(){
 
     const filtered = DATA.published.filter(a =>
       (pastCatFilter==='all' || a.category===pastCatFilter) &&
-      (pastDateFilter==='all' || monthYearOf(a.updated_at)===pastDateFilter));
+      (pastDateFilter==='all' || monthYearOf(editionOf(a).launch)===pastDateFilter));
 
     listHtml = filtered.length === 0
       ? `<div class="empty">${t('dash.no_filter_match')}</div>`
@@ -344,16 +364,63 @@ function renderPastIssuesSection(){
     </div>`;
 }
 
-function renderForthcomingSection(){
-  return `
-    <div class="section-block">
-      <div class="section-h">${t('dash.forthcoming_issues')}</div>
-      <div class="empty">${t('dash.no_forthcoming')}</div>
-    </div>`;
+function renderSubmission(row, review){
+  const edition = editionOf(row);
+  const scheduled = row.moderation_passed === true;
+  const meta = [
+    row.profiles?.name, row.is_editors_letter ? t('mr.label_editor') : '',
+    t(scheduled ? 'pub.scheduled' : 'pub.pending'),
+    edition ? monthYearOf(edition.launch) : ''
+  ].filter(Boolean).map(esc).join(' · ');
+  const options = publicationCalendar.filter(i => !i.released).map(i =>
+    `<option value="${i.issue}" ${i.issue===row.issue ? 'selected' : ''}>${monthYearOf(i.launch)}</option>`
+  ).join('');
+  return `<div class="review-row">
+    <div><a target="_blank" rel="noopener" href="article.html?id=${row.id}&amp;preview=1&amp;revision=${row.review_revision}">${esc(row.title || t('dash.untitled'))} ↗</a>
+      <small>${meta}</small>
+    </div>
+    ${review && !scheduled ? `<select aria-label="${esc(t('pub.choose'))}"><option value="">${t('pub.choose')}</option>${options}</select>` : ''}
+    ${review ? `<button type="button" onclick="reviewSubmission(${row.id}, this)">${t(scheduled ? 'pub.withdraw' : 'pub.approve')}</button>` : ''}
+  </div>`;
+}
+
+function renderSubmissions(rows, review){
+  const title = t(review ? 'pub.queue' : 'dash.forthcoming_issues');
+  const empty = t(rows ? 'dash.no_forthcoming' : 'pub.unavailable');
+  return `<section class="section-block"><h2 class="section-h">${title}</h2>
+    ${rows?.length ? rows.map(row => renderSubmission(row,review)).join('') : `<div class="empty">${empty}</div>`}
+  </section>`;
+}
+
+async function reviewSubmission(id, button){
+  const row = IS_ADMIN && DATA.queue?.find(a => a.id === id);
+  if(!row || button.disabled) return;
+  const approving = row.moderation_passed !== true;
+  const issue = approving ? button.parentElement.querySelector('select').value : row.issue;
+  if(approving && !issue){ alert(t('pub.choose')); return; }
+  const edition = publicationCalendar.find(i => i.issue === issue);
+  const message = t(approving ? 'pub.confirm' : 'pub.withdraw');
+  if(!confirm([message, row.title, edition && monthYearOf(edition.launch)].filter(Boolean).join('\n'))) return;
+  button.disabled = true;
+  try {
+    // Match the revision used by the private preview, even across multiple browser tabs.
+    const {data, error} = await sb.from('contributions')
+      .update({issue, moderation_passed: approving})
+      .eq('id',id).eq('status','submitted').eq('review_revision',row.review_revision)
+      .select('id,moderation_passed').single();
+    if(error || data?.moderation_passed !== approving){
+      alert(t(error?.code === '23505' ? 'pub.duplicate' : 'pub.conflict'));
+      return;
+    }
+    await init();
+  } catch(e) {
+    alert(t('pub.conflict'));
+  } finally { button.disabled = false; }
 }
 
 function renderArticlesPanel(){
-  return renderCurrentIssueSection() + renderPastIssuesSection() + renderForthcomingSection();
+  return (IS_ADMIN ? renderSubmissions(DATA.queue,true) : '') +
+    renderCurrentIssueSection() + renderSubmissions(DATA.pending,false) + renderPastIssuesSection();
 }
 
 async function loadReports(){
@@ -412,11 +479,19 @@ async function removeArticle(articleId){
   const { error } = await sb.from('contributions').update({ status:'removed' }).eq('id', articleId);
   if(error){ alert('Could not remove article: ' + (error.message || 'unknown error')); return; }
 
-  await loadReports();
+  await init();
   showTab('reported');
 }
 
+let activeDeskTab = 'articles';
+function setDeskLanguage(lang){
+  setLang(lang);
+  pastDateFilter='all';
+  showTab(activeDeskTab);
+}
+
 function showTab(tab){
+  activeDeskTab = tab;
   document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('on'));
   if(tab==='articles'){
     document.getElementById('tab-published').classList.add('on');

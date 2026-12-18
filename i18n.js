@@ -1,11 +1,5 @@
-// ══════════════════════════════════════════════
-// ISSUE SCHEDULE — the single source of truth for every issue date on
-// the site and in the iOS/Android apps. To move an issue, change the
-// dates here (YYYY-MM-DD), then run `npm run cap:sync` so the native
-// bundles pick it up. Translation strings below never spell out a month:
-// they use {month} / {deadline} / {deadline_short} / {launch_short} /
-// {next_month} placeholders that fillIssue() renders per language.
-// ══════════════════════════════════════════════
+// Static labels for offline use. The release calendar comes from Postgres.
+// A default date must never grant permission to read an unreleased issue.
 const ISSUE = {
   number: 1,
   deadline: '2027-01-15', // last day to submit, inclusive
@@ -28,7 +22,7 @@ const TRANSLATIONS = {
     'nav.back': 'Back to Studio →',
 
     // Index
-    'index.eyebrow': 'Issue No. 1 · {month}',
+    'index.eyebrow': 'Issue No. {number} · {month}',
     'index.h1': 'The magazine<br><em>shaped by the<br>people you follow.</em>',
     'index.sub': 'Every month a personalised issue — assembled from the columns, playlists, film diaries and wardrobes of the contributors you choose to follow.',
     'index.join': 'Join the Waitlist →',
@@ -59,7 +53,7 @@ const TRANSLATIONS = {
     'portal.waitlist.thanks': 'You\'re on the list.',
 
     // Newsstand
-    'newsstand.eyebrow': 'Issue No. 1 · {month}',
+    'newsstand.eyebrow': 'Issue No. {number} · {month}',
     'newsstand.welcome': 'Good morning.',
     'newsstand.sub': 'Your personalised issue is ready.',
     'newsstand.open': 'Open Flip Reader',
@@ -69,7 +63,7 @@ const TRANSLATIONS = {
     'newsstand.follow': 'Follow',
 
     // Discover
-    'discover.eyebrow': 'Issue No. 1 · {month}',
+    'discover.eyebrow': 'Issue No. {number} · {month}',
     'discover.h1': 'Discover<br><em>who to follow.</em>',
     'discover.sub': 'Browse the contributors who write for Reedefined — and see the public issues of people whose taste you admire.',
     'discover.featured': 'Featured This Month',
@@ -148,6 +142,22 @@ const TRANSLATIONS = {
     'dash.eyebrow': 'My Dashboard',
     'dash.h1': "Your writer's desk",
     'dash.published': 'Published',
+    'pub.none': "No columns in this issue yet.",
+    'pub.before': "This issue will be available on {launch_short}.",
+    'pub.follow': "Follow a writer to build your issue.",
+    'pub.unavailable': "The schedule could not be loaded. Please reload.",
+    'pub.duplicate': "This issue already has an editor’s letter.",
+    'pub.conflict': "Please reload and review the current version.",
+    'pub.confirm': "Approve this version for publication?",
+    'pub.withdraw': "Withdraw approval",
+    'pub.approve': "Approve and schedule",
+    'pub.choose': "Choose an issue",
+    'pub.queue': "Editorial review",
+    'pub.recheck': "The column changed. Please run the check again.",
+    'pub.received': "Submitted for editorial review.",
+    'pub.unassigned': "The editors will assign an issue after review.",
+    'pub.scheduled': "Scheduled",
+    'pub.pending': "In review",
     'dash.drafts': 'Drafts',
     'dash.followers': 'Followers',
     'dash.following': 'Following',
@@ -167,13 +177,13 @@ const TRANSLATIONS = {
     'dash.editing_closed': 'Editing closed',
     'dash.draft_badge': 'Draft',
     'dash.untitled': 'Untitled',
-    'dash.no_past_issues': 'No past issues yet — Issue No. 1 launches in {month}.',
+    'dash.no_past_issues': "No published columns yet.",
     'dash.all_categories': 'All categories',
     'dash.all_dates': 'All dates',
     'dash.no_filter_match': 'No articles match these filters.',
     'dash.past_issues': 'Past Issues',
     'dash.forthcoming_issues': 'Forthcoming Issues',
-    'dash.no_forthcoming': 'No forthcoming drafts yet. Once Issue No. 1 closes, your next draft will appear here.',
+    'dash.no_forthcoming': "No submissions awaiting publication.",
     'dash.confirm_delete_draft': 'Delete this draft? This cannot be undone.',
     'dash.delete_draft_failed': 'Could not delete draft.',
 
@@ -277,7 +287,7 @@ const TRANSLATIONS = {
     'cat.tech': 'Tech',
 
     // Newsstand body
-    'ns.issue_h1': 'Issue No. 1',
+    'ns.issue_h1': 'Issue No. {number}',
     'ns.issue_sub': 'The personal magazine.',
     'ns.issue_dek': "Every article here was written by a real person about something they genuinely love. Follow the contributors whose taste speaks to you, and your next issue will be shaped entirely by them.",
     'ns.stat_contributor': 'Contributor',
@@ -287,7 +297,7 @@ const TRANSLATIONS = {
     'ns.issue_making': 'In the Making',
     'ns.flip_eyebrow': 'Digital Edition',
     'ns.flip_title': 'Turn every page.',
-    'ns.flip_sub': 'Flip through Issue No. 1 like a real magazine, spread by spread.',
+    'ns.flip_sub': 'Flip through Issue No. {number} like a real magazine, spread by spread.',
     'ns.horoscope_widget_eyebrow': "This Month's Horoscopes",
     'ns.horoscope_widget_cta': 'See all signs →',
     'ns.puzzle_widget_eyebrow': "This Issue's Puzzle",
@@ -299,14 +309,14 @@ const TRANSLATIONS = {
     'ns.your_issue': 'Your Issue',
     'ns.your_issue_empty': 'No articles yet, follow contributors on the Discover page and your issue will fill up here.',
     'ns.empty_contributors': 'No contributors have published yet.',
-    'ticker.live': 'Issue No. 1 — {month} — In the Making',
+    'ticker.live': 'Issue No. {number} — {month} — In the Making',
     // Index / landing page
     'idx.nav_discover': 'Discover',
     'idx.nav_advertise': 'Advertise',
     'idx.nav_illustrators': 'Illustrators',
     'idx.signin': 'Sign In',
     'idx.signup': 'Sign Up →',
-    'idx.hero_eyebrow': 'Issue No. 1 · {month}',
+    'idx.hero_eyebrow': 'Issue No. {number} · {month}',
     'idx.hero_h1_1': 'The magazine',
     'idx.hero_h1_2': 'shaped by the',
     'idx.hero_h1_3': 'people you follow.',
@@ -456,7 +466,7 @@ const TRANSLATIONS = {
     'ep.body_ph': "Start writing. This is your column, your voice is the whole point.",
     'ep.preview': 'Preview ↗',
     'ep.submit': 'Submit Column →',
-    'ep.submit_title': 'Publish to Issue No. 1 · {month}',
+    'ep.submit_title': "Submit for review",
     'ep.add_video': 'Video',
     'ep.add_photo': 'Photo/GIF',
     'ep.add_product': 'Product',
@@ -501,7 +511,7 @@ const TRANSLATIONS = {
     'mr.previous': '← Previous',
     'mr.my_portal': '← My Portal',
     'mr.share_title': 'Share your issue',
-    'idx.hero_eyebrow_full': 'Reedefined — Issue No. 1 · {month}',
+    'idx.hero_eyebrow_full': 'Reedefined — Issue No. {number} · {month}',
     'mr.share_preview_sub': 'My personalised issue: Cinema, Music, Food, Fashion',
     'mr.copy_link': 'Copy Link',
     'mr.link_copied': 'Link copied to clipboard ✓',
@@ -614,7 +624,7 @@ const TRANSLATIONS = {
     'adv.brand_name_ph': 'Brand name',
     'adv.brand_desc_ph': 'What does your brand do, and why does Reedefined feel like the right fit?',
     'ep.draft_saved': 'Draft saved',
-    'ep.deadline_notice': 'Contributing to Issue No. 1 · Deadline {deadline}',
+    'ep.deadline_notice': 'Contributing to Issue No. {number} · Deadline {deadline}',
     'ep.add_content': 'Add Content',
     'ep.spotify': 'Spotify',
     'ep.social_import': 'Social Import',
@@ -649,8 +659,8 @@ const TRANSLATIONS = {
     'ep.url_label': 'URL',
     'ep.link_title_placeholder': 'Link title will appear here',
     'ep.add_to_column_cap': 'Add to Column →',
-    'ep.publish_title': 'Publish this column?',
-    'ep.publish_desc': 'This publishes it immediately under Issue No. 1 · {month} — every Reedefined reader will be able to see it right away, and it can no longer be edited or deleted from your dashboard. Make sure it is ready.',
+    'ep.publish_title': "Submit this column for review?",
+    'ep.publish_desc': "Once submitted, your column is locked. The editorial team will review it and choose an issue before it appears.",
     'ep.not_yet': 'Not yet',
     'ep.checking_column': 'Checking your column…',
     'ep.checking_column_desc': 'Our AI is reviewing your content before it reaches your readers. This takes just a moment.',
@@ -803,7 +813,7 @@ const TRANSLATIONS = {
     'nav.join': 'Registrieren →',
     'nav.back': 'Zurück zum Studio →',
 
-    'index.eyebrow': 'Ausgabe Nr. 1 · {month}',
+    'index.eyebrow': 'Ausgabe Nr. {number} · {month}',
     'index.h1': 'Das Magazin,<br><em>geformt von den<br>Menschen, denen du folgst.</em>',
     'index.sub': 'Jeden Monat eine personalisierte Ausgabe — zusammengestellt aus den Kolumnen, Playlists, Filmtagebüchern und Garderoben der Beitragenden, denen du folgst.',
     'index.join': 'Warteliste beitreten →',
@@ -832,7 +842,7 @@ const TRANSLATIONS = {
     'portal.waitlist.join': 'Registrieren →',
     'portal.waitlist.thanks': 'Konto erstellt. Bitte E-Mail bestätigen.',
 
-    'newsstand.eyebrow': 'Ausgabe Nr. 1 · {month}',
+    'newsstand.eyebrow': 'Ausgabe Nr. {number} · {month}',
     'newsstand.welcome': 'Guten Morgen.',
     'newsstand.sub': 'Deine personalisierte Ausgabe ist bereit.',
     'newsstand.open': 'Flip-Reader öffnen',
@@ -841,7 +851,7 @@ const TRANSLATIONS = {
     'newsstand.following': 'Gefolgt',
     'newsstand.follow': 'Folgen',
 
-    'discover.eyebrow': 'Ausgabe Nr. 1 · {month}',
+    'discover.eyebrow': 'Ausgabe Nr. {number} · {month}',
     'discover.h1': 'Entdecke,<br><em>wem du folgen möchtest.</em>',
     'discover.sub': 'Entdecke die Autoren von Reedefined — und sieh die öffentlichen Ausgaben von Menschen, deren Geschmack du bewunderst.',
     'discover.featured': 'Diesen Monat empfohlen',
@@ -917,6 +927,22 @@ const TRANSLATIONS = {
     'dash.eyebrow': 'Mein Dashboard',
     'dash.h1': 'Dein Schreibtisch',
     'dash.published': 'Veröffentlicht',
+    'pub.none': "Noch keine Beiträge in dieser Ausgabe.",
+    'pub.before': "Diese Ausgabe erscheint am {launch_short}.",
+    'pub.follow': "Folge Autorinnen und Autoren für deine Ausgabe.",
+    'pub.unavailable': "Der Zeitplan konnte nicht geladen werden. Bitte neu laden.",
+    'pub.duplicate': "Diese Ausgabe hat bereits ein Editorial.",
+    'pub.conflict': "Bitte neu laden und die aktuelle Version prüfen.",
+    'pub.confirm': "Diese Version zur Veröffentlichung freigeben?",
+    'pub.withdraw': "Freigabe zurückziehen",
+    'pub.approve': "Freigeben und einplanen",
+    'pub.choose': "Ausgabe wählen",
+    'pub.queue': "Redaktionelle Prüfung",
+    'pub.recheck': "Der Beitrag wurde geändert. Bitte erneut prüfen.",
+    'pub.received': "Zur redaktionellen Prüfung eingereicht.",
+    'pub.unassigned': "Die Redaktion wählt nach der Prüfung eine Ausgabe aus.",
+    'pub.scheduled': "Eingeplant",
+    'pub.pending': "In Prüfung",
     'dash.drafts': 'Entwürfe',
     'dash.followers': 'Follower',
     'dash.following': 'Folgt',
@@ -936,13 +962,13 @@ const TRANSLATIONS = {
     'dash.editing_closed': 'Bearbeitung geschlossen',
     'dash.draft_badge': 'Entwurf',
     'dash.untitled': 'Ohne Titel',
-    'dash.no_past_issues': 'Noch keine vergangenen Ausgaben — Ausgabe Nr. 1 startet im {month}.',
+    'dash.no_past_issues': "Noch keine veröffentlichten Kolumnen.",
     'dash.all_categories': 'Alle Kategorien',
     'dash.all_dates': 'Alle Daten',
     'dash.no_filter_match': 'Keine Artikel entsprechen diesen Filtern.',
     'dash.past_issues': 'Vergangene Ausgaben',
     'dash.forthcoming_issues': 'Kommende Ausgaben',
-    'dash.no_forthcoming': 'Noch keine kommenden Entwürfe. Sobald Ausgabe Nr. 1 schließt, erscheint dein nächster Entwurf hier.',
+    'dash.no_forthcoming': "Keine Beiträge zur Veröffentlichung vorgemerkt.",
     'dash.confirm_delete_draft': 'Diesen Entwurf löschen? Dies kann nicht rückgängig gemacht werden.',
     'dash.delete_draft_failed': 'Entwurf konnte nicht gelöscht werden.',
 
@@ -1045,7 +1071,7 @@ const TRANSLATIONS = {
     'cat.tech': 'Technik',
 
     // Newsstand body
-    'ns.issue_h1': 'Ausgabe Nr. 1',
+    'ns.issue_h1': 'Ausgabe Nr. {number}',
     'ns.issue_sub': 'Das persönliche Magazin.',
     'ns.issue_dek': 'Jeder Artikel hier wurde von einer echten Person über etwas geschrieben, das sie wirklich liebt. Folge den Contributors, deren Geschmack dich anspricht, und deine nächste Ausgabe wird komplett von ihnen geprägt.',
     'ns.stat_contributor': 'Autor',
@@ -1055,7 +1081,7 @@ const TRANSLATIONS = {
     'ns.issue_making': 'In Arbeit',
     'ns.flip_eyebrow': 'Digitale Ausgabe',
     'ns.flip_title': 'Blättere jede Seite.',
-    'ns.flip_sub': 'Blättere durch Ausgabe Nr. 1 wie durch ein echtes Magazin, Seite für Seite.',
+    'ns.flip_sub': 'Blättere durch Ausgabe Nr. {number} wie durch ein echtes Magazin, Seite für Seite.',
     'ns.horoscope_widget_eyebrow': 'Die Horoskope dieses Monats',
     'ns.horoscope_widget_cta': 'Alle Sternzeichen →',
     'ns.puzzle_widget_eyebrow': 'Das Rätsel dieser Ausgabe',
@@ -1067,14 +1093,14 @@ const TRANSLATIONS = {
     'ns.your_issue': 'Deine Ausgabe',
     'ns.your_issue_empty': 'Noch keine Artikel, folge Contributors auf der Discover-Seite und deine Ausgabe füllt sich.',
     'ns.empty_contributors': 'Noch keine Contributors haben veröffentlicht.',
-    'ticker.live': 'Ausgabe Nr. 1 — {month} — In Arbeit',
+    'ticker.live': 'Ausgabe Nr. {number} — {month} — In Arbeit',
     // Index / landing page
     'idx.nav_discover': 'Entdecken',
     'idx.nav_advertise': 'Werbung',
     'idx.nav_illustrators': 'Illustratoren',
     'idx.signin': 'Anmelden',
     'idx.signup': 'Registrieren →',
-    'idx.hero_eyebrow': 'Ausgabe Nr. 1 · {month}',
+    'idx.hero_eyebrow': 'Ausgabe Nr. {number} · {month}',
     'idx.hero_h1_1': 'Das Magazin,',
     'idx.hero_h1_2': 'geprägt von den',
     'idx.hero_h1_3': 'Menschen, denen du folgst.',
@@ -1224,7 +1250,7 @@ const TRANSLATIONS = {
     'ep.body_ph': 'Fang an zu schreiben. Das ist deine Kolumne, deine Stimme zählt.',
     'ep.preview': 'Vorschau ↗',
     'ep.submit': 'Kolumne einreichen →',
-    'ep.submit_title': 'In Ausgabe Nr. 1 · {month} veröffentlichen',
+    'ep.submit_title': "Zur Prüfung einreichen",
     'ep.add_video': 'Video',
     'ep.add_photo': 'Foto/GIF',
     'ep.add_product': 'Produkt',
@@ -1269,7 +1295,7 @@ const TRANSLATIONS = {
     'mr.previous': '← Zurück',
     'mr.my_portal': '← Mein Portal',
     'mr.share_title': 'Teile deine Ausgabe',
-    'idx.hero_eyebrow_full': 'Reedefined — Ausgabe Nr. 1 · {month}',
+    'idx.hero_eyebrow_full': 'Reedefined — Ausgabe Nr. {number} · {month}',
     'mr.share_preview_sub': 'Meine persönliche Ausgabe: Kino, Musik, Essen, Mode',
     'mr.copy_link': 'Link kopieren',
     'mr.link_copied': 'Link in die Zwischenablage kopiert ✓',
@@ -1382,7 +1408,7 @@ const TRANSLATIONS = {
     'adv.brand_name_ph': 'Markenname',
     'adv.brand_desc_ph': 'Was macht deine Marke, und warum passt Reedefined gut dazu?',
     'ep.draft_saved': 'Entwurf gespeichert',
-    'ep.deadline_notice': 'Beitrag für Ausgabe Nr. 1 · Frist {deadline}',
+    'ep.deadline_notice': 'Beitrag für Ausgabe Nr. {number} · Frist {deadline}',
     'ep.add_content': 'Inhalt hinzufügen',
     'ep.spotify': 'Spotify',
     'ep.social_import': 'Social-Import',
@@ -1417,8 +1443,8 @@ const TRANSLATIONS = {
     'ep.url_label': 'URL',
     'ep.link_title_placeholder': 'Der Linktitel erscheint hier',
     'ep.add_to_column_cap': 'Zur Kolumne hinzufügen →',
-    'ep.publish_title': 'Diese Kolumne veröffentlichen?',
-    'ep.publish_desc': 'Dies veröffentlicht sie sofort unter Ausgabe Nr. 1 · {month} — jeder Reedefined-Leser kann sie sofort sehen, und sie kann danach nicht mehr in deinem Dashboard bearbeitet oder gelöscht werden. Stelle sicher, dass sie bereit ist.',
+    'ep.publish_title': "Kolumne zur Prüfung einreichen?",
+    'ep.publish_desc': "Nach der Abgabe kannst du den Beitrag nicht mehr bearbeiten. Die Redaktion prüft ihn und wählt die Ausgabe aus.",
     'ep.not_yet': 'Noch nicht',
     'ep.checking_column': 'Deine Kolumne wird geprüft…',
     'ep.checking_column_desc': 'Unsere KI überprüft deinen Inhalt, bevor er deine Leser erreicht. Das dauert nur einen Moment.',
@@ -1570,7 +1596,7 @@ const TRANSLATIONS = {
     'nav.my_portal': 'Panelim',
     'nav.join': 'Kayıt ol →',
     'nav.back': 'Stüdyoya Dön →',
-    'index.eyebrow': 'Sayı No. 1 · {month}',
+    'index.eyebrow': 'Sayı No. {number} · {month}',
     'index.h1': 'Dergi<br><em>takip ettiğin<br>insanların şekillendirdiği.</em>',
     'index.sub': 'Her ay, takip etmeyi seçtiğin katkı sağlayanların köşe yazılarından, çalma listelerinden, film günlüklerinden ve gardıroplarından derlenen kişiselleştirilmiş bir sayı.',
     'index.join': 'Bekleme Listesine Katıl →',
@@ -1597,7 +1623,7 @@ const TRANSLATIONS = {
     'portal.waitlist.email': 'E-posta adresi',
     'portal.waitlist.join': 'Kaydol →',
     'portal.waitlist.thanks': 'Listeye eklendin.',
-    'newsstand.eyebrow': 'Sayı No. 1 · {month}',
+    'newsstand.eyebrow': 'Sayı No. {number} · {month}',
     'newsstand.welcome': 'Günaydın.',
     'newsstand.sub': 'Kişiselleştirilmiş sayın hazır.',
     'newsstand.open': 'Flip Okuyucuyu Aç',
@@ -1605,7 +1631,7 @@ const TRANSLATIONS = {
     'newsstand.discover': 'Daha fazla keşfet →',
     'newsstand.following': 'Takip Ediliyor',
     'newsstand.follow': 'Takip Et',
-    'discover.eyebrow': 'Sayı No. 1 · {month}',
+    'discover.eyebrow': 'Sayı No. {number} · {month}',
     'discover.h1': 'Kimi takip<br><em>edeceğini keşfet.</em>',
     'discover.sub': 'Reedefined için yazan katkı sağlayanlara göz at — ve beğendiğin zevke sahip kişilerin herkese açık sayılarını gör.',
     'discover.featured': 'Bu Ay Öne Çıkanlar',
@@ -1676,6 +1702,22 @@ const TRANSLATIONS = {
     'dash.eyebrow': 'Panelim',
     'dash.h1': 'Editör Masam',
     'dash.published': 'Yayınlandı',
+    'pub.none': "Bu sayıda henüz yazı yok.",
+    'pub.before': "Bu sayı {launch_short} tarihinde yayımlanacak.",
+    'pub.follow': "Kendi sayını oluşturmak için bir yazarı takip et.",
+    'pub.unavailable': "Yayın takvimi yüklenemedi. Sayfayı yenile.",
+    'pub.duplicate': "Bu sayıda zaten bir editör mektubu var.",
+    'pub.conflict': "Sayfayı yenileyip son sürümü incele.",
+    'pub.confirm': "Bu sürümü yayımlamak üzere onaylıyor musun?",
+    'pub.withdraw': "Onayı geri al",
+    'pub.approve': "Onayla ve planla",
+    'pub.choose': "Sayı seç",
+    'pub.queue': "Editör incelemesi",
+    'pub.recheck': "Yazı değişti. Lütfen yeniden kontrol et.",
+    'pub.received': "Yazın editör incelemesine gönderildi.",
+    'pub.unassigned': "Editörler incelemeden sonra bir sayı seçecek.",
+    'pub.scheduled': "Yayın planında",
+    'pub.pending': "İncelemede",
     'dash.drafts': 'Taslaklar',
     'dash.followers': 'Takipçiler',
     'dash.following': 'Takip Edilenler',
@@ -1695,13 +1737,13 @@ const TRANSLATIONS = {
     'dash.editing_closed': 'Düzenleme kapandı',
     'dash.draft_badge': 'Taslak',
     'dash.untitled': 'Başlıksız',
-    'dash.no_past_issues': "Henüz geçmiş sayı yok — Sayı No. 1'in yayın tarihi: {month}.",
+    'dash.no_past_issues': "Henüz yayımlanmış yazın yok.",
     'dash.all_categories': 'Tüm kategoriler',
     'dash.all_dates': 'Tüm tarihler',
     'dash.no_filter_match': 'Bu filtrelere uyan makale yok.',
     'dash.past_issues': 'Geçmiş Sayılar',
     'dash.forthcoming_issues': 'Yaklaşan Sayılar',
-    'dash.no_forthcoming': "Henüz yaklaşan bir taslak yok. Sayı No. 1 kapandığında, bir sonraki taslağın burada görünecek.",
+    'dash.no_forthcoming': "Yayın bekleyen gönderin yok.",
     'dash.confirm_delete_draft': 'Bu taslak silinsin mi? Bu işlem geri alınamaz.',
     'dash.delete_draft_failed': 'Taslak silinemedi.',
     'profile.archive': 'Arşiv',
@@ -1786,7 +1828,7 @@ const TRANSLATIONS = {
     'cat.astrology': 'Astroloji',
     'cat.design': 'Tasarım',
     'cat.tech': 'Teknoloji',
-    'ns.issue_h1': 'Sayı No. 1',
+    'ns.issue_h1': 'Sayı No. {number}',
     'ns.issue_sub': 'Kişisel dergi.',
     'ns.issue_dek': 'Buradaki her makale, gerçekten sevdikleri bir şey hakkında gerçek bir kişi tarafından yazıldı. Zevki sana hitap eden katkı sağlayanları takip et, bir sonraki sayın tamamen onlar tarafından şekillendirilecek.',
     'ns.stat_contributor': 'Katkı Sağlayan',
@@ -1796,7 +1838,7 @@ const TRANSLATIONS = {
     'ns.issue_making': 'Hazırlanıyor',
     'ns.flip_eyebrow': 'Dijital Baskı',
     'ns.flip_title': 'Her sayfayı çevir.',
-    'ns.flip_sub': 'Sayı No. 1\'i gerçek bir dergi gibi, sayfa sayfa çevir.',
+    'ns.flip_sub': 'Sayı No. {number} · Dergiyi sayfa sayfa çevir.',
     'ns.horoscope_widget_eyebrow': 'Bu Ayın Burçları',
     'ns.horoscope_widget_cta': 'Tüm burçları gör →',
     'ns.puzzle_widget_eyebrow': 'Bu Sayının Bulmacası',
@@ -1808,13 +1850,13 @@ const TRANSLATIONS = {
     'ns.your_issue': 'Senin Sayın',
     'ns.your_issue_empty': 'Henüz makale yok, Keşfet sayfasından katkı sağlayanları takip et, sayın burada dolmaya başlayacak.',
     'ns.empty_contributors': 'Henüz yayınlayan katkı sağlayan yok.',
-    'ticker.live': 'Sayı No. 1 — {month} — Hazırlanıyor',
+    'ticker.live': 'Sayı No. {number} — {month} — Hazırlanıyor',
     'idx.nav_discover': 'Keşfet',
     'idx.nav_advertise': 'Reklam Ver',
     'idx.nav_illustrators': 'İllüstratörler',
     'idx.signin': 'Giriş Yap',
     'idx.signup': 'Kayıt ol →',
-    'idx.hero_eyebrow': 'Sayı No. 1 · {month}',
+    'idx.hero_eyebrow': 'Sayı No. {number} · {month}',
     'idx.hero_h1_1': 'Takip ettiğin',
     'idx.hero_h1_2': 'insanların şekillendirdiği',
     'idx.hero_h1_3': 'dergi.',
@@ -1963,7 +2005,7 @@ const TRANSLATIONS = {
     'ep.body_ph': 'Yazmaya başla. Bu senin köşen, senin sesin bütün mesele.',
     'ep.preview': 'Önizleme ↗',
     'ep.submit': 'Köşe Yazısını Gönder →',
-    'ep.submit_title': 'Sayı No. 1 · {month} içinde yayınla',
+    'ep.submit_title': "İncelemeye gönder",
     'ep.add_video': 'Video',
     'ep.add_photo': 'Fotoğraf/GIF',
     'ep.add_product': 'Ürün',
@@ -2007,7 +2049,7 @@ const TRANSLATIONS = {
     'mr.previous': '← Önceki',
     'mr.my_portal': '← Portalım',
     'mr.share_title': 'Sayını paylaş',
-    'idx.hero_eyebrow_full': 'Reedefined — Sayı No. 1 · {month}',
+    'idx.hero_eyebrow_full': 'Reedefined — Sayı No. {number} · {month}',
     'mr.share_preview_sub': 'Kişiselleştirilmiş sayım: Sinema, Müzik, Yemek, Moda',
     'mr.copy_link': 'Linki Kopyala',
     'mr.link_copied': 'Link panoya kopyalandı ✓',
@@ -2120,7 +2162,7 @@ const TRANSLATIONS = {
     'adv.brand_name_ph': 'Marka adı',
     'adv.brand_desc_ph': 'Markan ne yapıyor ve Reedefined neden doğru bir uyum gibi hissettiriyor?',
     'ep.draft_saved': 'Taslak kaydedildi',
-    'ep.deadline_notice': 'Sayı No. 1\'e katkı sağlıyorsun · Son Tarih {deadline}',
+    'ep.deadline_notice': 'Sayı No. {number} · Son teslim {deadline}',
     'ep.add_content': 'İçerik Ekle',
     'ep.spotify': 'Spotify',
     'ep.social_import': 'Sosyal İçe Aktarma',
@@ -2155,8 +2197,8 @@ const TRANSLATIONS = {
     'ep.url_label': 'URL',
     'ep.link_title_placeholder': 'Link başlığı burada görünecek',
     'ep.add_to_column_cap': 'Köşe Yazısına Ekle →',
-    'ep.publish_title': 'Bu köşe yazısı yayınlansın mı?',
-    'ep.publish_desc': 'Bu, Sayı No. 1 · {month} altında hemen yayınlanır — her Reedefined okuyucusu bunu hemen görebilecek ve artık panelinden düzenlenemez veya silinemez. Hazır olduğundan emin ol.',
+    'ep.publish_title': "Yazıyı incelemeye gönderelim mi?",
+    'ep.publish_desc': "Gönderdikten sonra yazını düzenleyemezsin. Editörler yazını inceleyip hangi sayıda yer alacağına karar verecek.",
     'ep.not_yet': 'Henüz değil',
     'ep.checking_column': 'Köşe yazın kontrol ediliyor…',
     'ep.checking_column_desc': 'Yapay zekamız içeriğini okuyucularına ulaşmadan önce inceliyor. Bu sadece bir an sürer.',
@@ -2322,16 +2364,18 @@ function setLang(lang) {
 const ISSUE_LOCALES = { en:'en-GB', de:'de-DE', tr:'tr-TR' };
 
 function fmtIssueDate(value, opts, lang) {
+  if (!value) return '—';
   // Date-only strings are pinned to noon UTC so no viewer timezone can
   // shift them onto the previous/next day.
   const d = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T12:00:00Z') : new Date(value);
-  return d.toLocaleDateString(ISSUE_LOCALES[lang || getLang()] || 'en-GB', opts);
+  return d.toLocaleDateString(ISSUE_LOCALES[lang || getLang()] || 'en-GB', { timeZone:'Europe/Berlin', ...opts });
 }
 
 function issueMonth(lang)    { return fmtIssueDate(ISSUE.launch,   { month:'long', year:'numeric' }, lang); }
 function issueDeadline(lang) { return fmtIssueDate(ISSUE.deadline, { day:'numeric', month:'long', year:'numeric' }, lang); }
 
 const ISSUE_TOKENS = {
+  number:         () => String(ISSUE.number),
   month:          l => issueMonth(l),
   deadline:       l => issueDeadline(l),
   deadline_short: l => fmtIssueDate(ISSUE.deadline, { day:'numeric', month:'long' }, l),
@@ -2456,12 +2500,66 @@ document.addEventListener('DOMContentLoaded', () => {
 // so e.g. a "Deadline 25 <month>" label drifted every month).
 // ══════════════════════════════════════════════
 
-const ISSUE_NUMBER = ISSUE.number;
+let ISSUE_NUMBER = ISSUE.number;
+let publicationCalendar = [];
+let calendarRequest;
+
+// Writers see the next open call. Readers see the most recent released issue
+// (or a cover-only preview before the first release). Dates are server decisions.
+function selectEdition(rows, writing = false) {
+  const upcoming = rows.find(row => !row.released);
+  const latest = rows.filter(row => row.released).at(-1);
+  return writing ? rows.find(row => row.accepting) || upcoming || latest : latest || upcoming;
+}
+
+function loadPublicationCalendar(sb, writing = false) {
+  if (!calendarRequest) calendarRequest = (async () => {
+    const { data, error } = await sb.from('publication_calendar')
+      .select('issue,launch,deadline,released,accepting').order('launch');
+    if (error || !data?.length) throw error || new Error('Empty publication calendar');
+    const chosen = selectEdition(data, writing);
+    publicationCalendar = data;
+    ISSUE_NUMBER = Number(chosen.issue);
+    Object.assign(ISSUE, chosen, { number: ISSUE_NUMBER });
+    if (writing && !chosen.accepting) {
+      document.querySelectorAll('[data-i18n="ep.deadline_notice"],[data-i18n="dash.submit_deadline_notice"]')
+        .forEach(el => el.dataset.i18n = 'pub.unassigned');
+    }
+    if (!chosen.deadline) {
+      const field = document.querySelector('[data-i18n="ns.stat_deadline_date"]');
+      if (field) field.parentElement.hidden = true;
+    }
+    if (chosen.released) {
+      for (const [from,to] of [['ns.issue_making','dash.published'], ['ticker.live','idx.hero_eyebrow'],
+                               ['ns.stat_next','dash.published'], ['idx.cta_label','ns.issue_sub']]) {
+        document.querySelectorAll('[data-i18n="'+from+'"]').forEach(el => el.dataset.i18n = to);
+      }
+    }
+    applyLang(getLang());
+    applyIssueDates();
+    return chosen;
+  })().catch(error => {
+    console.error('Publication calendar unavailable', error);
+    return null;
+  });
+  return calendarRequest;
+}
+
+// The public view excludes unapproved, undated and future work even for authors.
+function issueColumns(sb, fields) {
+  if (!ISSUE.released) throw new Error('No released issue selected');
+  return sb.from('published_contributions').select(fields).eq('issue', String(ISSUE_NUMBER));
+}
+
 
 function applyIssueDates() {
   document.querySelectorAll('[data-issue-date]').forEach(el => {
     const format = el.getAttribute('data-issue-date');
-    if (format === 'month') {
+    if (format === 'cover') {
+      el.textContent = String(ISSUE_NUMBER).padStart(2, '0');
+    } else if (format === 'year') {
+      el.textContent = ' / ' + ISSUE.launch.slice(0,4);
+    } else if (format === 'month') {
       el.textContent = issueMonth();
     } else if (format === 'deadline') {
       el.textContent = issueDeadline();

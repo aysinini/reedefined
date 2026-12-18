@@ -882,9 +882,9 @@ document.addEventListener('click', e=>{
 async function loadRealContributors(){
   try {
     const { data: subs, error } = await sb
-      .from('contributions')
-      .select('user_id, title, category, tagline, profiles:user_id(name,avatar)')
-      .eq('status', 'submitted');
+      .from('published_contributions')
+      .select('user_id, title, category, tagline, profiles')
+      .order('issue_launch',{ascending:false});
 
     if(error || !subs) return;
 
@@ -930,7 +930,7 @@ async function loadRealContributors(){
 renderContribs();
 renderPublic();
 initFeatured();
-loadRealContributors();
+loadPublicationCalendar(sb).then(() => { applyUtilSignin(); loadRealContributors(); });
 loadPublicIssues();
 loadFollowedState();
 </script>

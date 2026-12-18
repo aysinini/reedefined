@@ -389,6 +389,9 @@ function safeUrl(u){ const s=(u||'').toString().trim(); return /^https?:\/\//i.t
   if(role!=='contrib'){ location.href='newsstand.html'; return; }
 
   function applyEditorUI(){
+    loadPublicationCalendar(sb, true).then(edition => {
+      if(!edition) document.querySelector('.il-text').textContent = t('pub.unavailable');
+    });
     const name=session.user?.user_metadata?.full_name||session.user?.email||'';
     const av=document.getElementById('tb-av-text');
     if(av&&name) av.textContent=name.charAt(0).toUpperCase();
@@ -580,7 +583,7 @@ body{background:#f7f7f5}.topbar{position:sticky;top:0;z-index:100;background:#ff
     </div>
     <button class="tb-btn" onclick="saveDraft()" data-i18n="ep.save" title="Keep editing until the deadline">Save Draft</button>
     <button class="tb-btn" onclick="previewDraft()" data-i18n="ep.preview">Preview ↗</button>
-    <button class="tb-btn tb-submit" onclick="openSubmit()" data-i18n="ep.submit" data-i18n-title="ep.submit_title" title="Publish to Issue No. 1 · February 2027">Submit Column →</button>
+    <button class="tb-btn tb-submit" onclick="openSubmit()" data-i18n="ep.submit" data-i18n-title="ep.submit_title" title="Submit for review">Submit Column →</button>
     <div style="position:relative">
       <div class="tb-av" id="tb-av-text" onclick="toggleAvMenu()"> </div>
       <div id="av-menu" class="profile-menu" style="display:none;position:absolute;top:40px;right:0;z-index:300">
@@ -829,8 +832,8 @@ body{background:#f7f7f5}.topbar{position:sticky;top:0;z-index:100;background:#ff
       <div class="sc-icon">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-10" stroke="#4A7C3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="sc-title" data-i18n="ep.publish_title">Publish this column?</div>
-      <div class="sc-sub" data-i18n="ep.publish_desc">This publishes it immediately under Issue No. 1 · February 2027 — every Reedefined reader will be able to see it right away, and it can no longer be edited or deleted from your dashboard. Make sure it is ready.</div>
+      <div class="sc-title" data-i18n="ep.publish_title">Submit this column for review?</div>
+      <div class="sc-sub" data-i18n="ep.publish_desc">The editorial team will review this column before publication.</div>
       <div class="sc-acts">
         <button class="btn-cancel" onclick="closeSubmit()" data-i18n="ep.not_yet">Not yet</button>
         <button class="btn-add" onclick="confirmSubmit()" data-i18n="ep.submit">Submit Column →</button>
@@ -1291,10 +1294,7 @@ function linkSelectedText(){
   document.getElementById('col-body').dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-async function saveDraft(){
-  const status = document.getElementById('draft-status');
-  status.textContent = t('ep.saving');
-
+function readColumn(){
   const title   = document.getElementById('col-title')?.value?.trim() || '';
   const tagline = document.getElementById('col-tagline')?.value?.trim() || '';
   const category = document.getElementById('col-category')?.value || '';
@@ -1325,6 +1325,15 @@ async function saveDraft(){
   }));
   const videos = JSON.stringify(videoBlocks);
 
+  return { title, tagline, category, body, photos, products, videos, is_editors_letter: isEditorsLetter };
+}
+
+async function saveDraft(){
+  const status = document.getElementById('draft-status');
+  status.textContent = t('ep.saving');
+
+  const fields = readColumn();
+  const { title, body } = fields;
   if(!title && !body){ status.textContent = t('ep.nothing_to_save'); return; }
 
   try {
@@ -1334,15 +1343,14 @@ async function saveDraft(){
 
     const payload = {
       user_id: session.user.id,
-      title, tagline, category, body, photos, products, videos,
-      is_editors_letter: isEditorsLetter,
+      ...fields,
       status: 'draft',
       updated_at: new Date().toISOString()
     };
 
     if(currentDraftId){
       // Update the same draft row we've been working on
-      var { error } = await sb.from('contributions').update(payload).eq('id', currentDraftId);
+      var { error } = await sb.from('contributions').update(payload).eq('id', currentDraftId).eq('status','draft').select('id').single();
     } else {
       // No draft in progress yet — create a fresh row (keeps past submitted articles intact)
       var { data: inserted, error } = await sb.from('contributions').insert(payload).select('id').single();
@@ -1415,7 +1423,11 @@ function delBlock(id){
 }
 
 // Submit
-function openSubmit(){document.getElementById('submit-overlay').classList.add('open');document.body.style.overflow='hidden'}
+function openSubmit(){
+  if(!publicationCalendar.length){ alert(t('pub.unavailable')); return; }
+  document.getElementById('submit-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
 function closeSubmit(){document.getElementById('submit-overlay').classList.remove('open');document.body.style.overflow=''}
 // ══ CONTENT MODERATION ══
 function openModOverlay(){
@@ -1426,6 +1438,8 @@ function openModOverlay(){
   document.getElementById('mod-top').className='mod-top-ok';
 }
 function closeModOverlay(){
+  moderationAttempt++;
+  checkedColumn = null;
   document.getElementById('mod-overlay').classList.remove('open');
   document.body.style.overflow='';
 }
@@ -1469,22 +1483,26 @@ async function moderateText(title, body){
   }
 }
 
+let checkedColumn = null;
+let moderationAttempt = 0;
+
 async function confirmSubmit(){
+  const attempt = ++moderationAttempt;
+  checkedColumn = null;
   closeSubmit();
   openModOverlay();
 
-  const title = document.getElementById('col-title').value;
-  const body  = getBodyPlainText();
-
-  // Run text moderation via Claude
-  const result = await moderateText(title, body);
+  const fields = readColumn();
+  const result = await moderateText(fields.title, fields.body);
+  if(attempt !== moderationAttempt) return;
 
   if(result.unavailable){
     showModResult(false, 'Content check unavailable.', 'Your column has not been rejected. Please try again later.', result.reason);
   } else if(result.passed === true){
+    checkedColumn = fields;
     showModResult(true,
       'Your column is clear. ◆',
-      'No issues found. Ready to submit to your readers.'
+      t('ep.publish_desc')
     );
   } else {
     showModResult(false,
@@ -1496,35 +1514,15 @@ async function confirmSubmit(){
 }
 
 async function doSubmit(){
+  const fields = checkedColumn;
   closeModOverlay();
-  const title   = document.getElementById('col-title')?.value?.trim() || '';
-  const tagline = document.getElementById('col-tagline')?.value?.trim() || '';
-  const category = document.getElementById('col-category')?.value || '';
-  const isEditorsLetter = document.getElementById('col-editors-letter')?.checked || false;
-  const body    = getBodyPlainText();
-
-  if(!category){ alert('Please choose a category before submitting.'); return; }
-
-  const photoBlocks = Array.from(document.querySelectorAll('.photo-block')).map(b => ({
-    url: b.dataset.url,
-    caption: b.dataset.caption || ''
-  }));
-  const photos = JSON.stringify(photoBlocks);
-
-  const productBlocks = Array.from(document.querySelectorAll('.product-block')).map(b => ({
-    name: b.dataset.name,
-    brand: b.dataset.brand,
-    price: b.dataset.price,
-    platform: b.dataset.platform,
-    url: b.dataset.url,
-    img: b.dataset.img
-  }));
-  const products = JSON.stringify(productBlocks);
-
-  const videoBlocks = Array.from(document.querySelectorAll('.video-block')).map(b => ({
-    embedUrl: b.dataset.embedUrl
-  }));
-  const videos = JSON.stringify(videoBlocks);
+  if(!fields || JSON.stringify(fields) !== JSON.stringify(readColumn())){
+    alert(t('pub.recheck'));
+    return;
+  }
+  if(!fields.category){ alert('Please choose a category before submitting.'); return; }
+  const submitButton = document.querySelector('.tb-submit');
+  submitButton.disabled = true;
 
   try {
     const sb = supabase.createClient('https://gseuejqqwkdjkhxfxxwy.supabase.co','sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy',{auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
@@ -1533,25 +1531,28 @@ async function doSubmit(){
 
     const payload = {
       user_id: session.user.id,
-      title, tagline, category, body, photos, products, videos,
-      is_editors_letter: isEditorsLetter,
+      ...fields,
       status: 'submitted',
       updated_at: new Date().toISOString()
     };
 
     let error;
     if(currentDraftId){
-      ({ error } = await sb.from('contributions').update(payload).eq('id', currentDraftId));
+      ({ error } = await sb.from('contributions').update(payload).eq('id', currentDraftId)
+        .eq('status','draft').select('id').single());
     } else {
       ({ error } = await sb.from('contributions').insert(payload));
     }
 
     if(error) throw error;
     currentDraftId = null; // next column the contributor writes starts as a brand new article
-    alert('Column submitted. Your readers will see it in their issue.');
+    alert(t('pub.received'));
+    location.href = 'dashboard.html';
   } catch(e) {
     console.error(e);
     alert('Submission failed: ' + (e.message || 'unknown error') + '\n\nPlease send this exact message so it can be fixed.');
+  } finally {
+    submitButton.disabled = false;
   }
 }
 

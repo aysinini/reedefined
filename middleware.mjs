@@ -31,7 +31,7 @@ export default async function middleware(request) {
   let article;
   try {
     const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/contributions?id=eq.${id}&status=eq.submitted&select=title,tagline,category,photos`,
+      `${SUPABASE_URL}/rest/v1/published_contributions?id=eq.${id}&select=title,tagline,category,photos`,
       { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` } }
     );
     if (!res.ok) return next();
