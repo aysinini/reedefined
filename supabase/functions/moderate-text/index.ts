@@ -67,18 +67,24 @@ Deno.serve(async (req: Request) => {
     }
 
     const data = await anthropicRes.json();
-    const raw = data?.content?.[0]?.text?.trim() || '{"passed":true,"reason":null}';
+    const raw = data?.content?.[0]?.text?.trim() || "";
     const cleaned = raw.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
 
     let parsed;
     try {
       parsed = JSON.parse(cleaned);
     } catch {
-      // If the model didn't return clean JSON, fail open rather than block a real submission
-      parsed = { passed: true, reason: null };
+      parsed = null;
     }
 
-    return new Response(JSON.stringify(parsed), {
+    if (typeof parsed?.passed !== "boolean" || (parsed.passed === false && (typeof parsed.reason !== "string" || !parsed.reason.trim()))) {
+      return new Response(JSON.stringify({ error: "Moderation temporarily unavailable" }), {
+        status: 503,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(JSON.stringify({ passed: parsed.passed, reason: parsed.passed ? null : parsed.reason }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
