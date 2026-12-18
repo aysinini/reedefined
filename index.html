@@ -250,6 +250,23 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 </style>
 <link rel="stylesheet" href="editorial-design.css">
+<style id="rd-home-v2">
+.hero{padding:clamp(36px,6vw,88px) 0;background:#f7f7f5}
+.hero-inner{max-width:1440px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,90px);align-items:center}
+.hero-h1{font-size:clamp(38px,5.5vw,86px);letter-spacing:-.055em;line-height:1.04;overflow-wrap:break-word}
+.hero-h1 span{color:#111!important}.hero-h1 span:last-child{font-style:italic}
+.hero-eyebrow,.hero-cta-label{font:500 12px/1.5 var(--S);letter-spacing:.1em;color:#626262}
+.hero-bottom{display:block;margin-top:30px;padding-top:24px}.hero-sub{border:0;padding:0;max-width:560px;font-size:16px;line-height:1.75}.hero-cta-side{padding:24px 0 0}.hero-cta-btns{flex-wrap:wrap}
+.rd-cover-stage{display:grid;grid-template-columns:1fr auto;gap:14px;text-decoration:none;color:#111;min-width:0;perspective:1200px}
+.rd-cover-art{grid-column:1/-1;background:#111;padding:6%;color:#fff;box-shadow:12px 18px 35px #0002;transform-origin:left center;overflow:hidden}
+.rd-cover-art>img{width:100%;height:auto;filter:invert(1);margin-bottom:5%}.rd-cover-art svg{display:block;width:100%;height:auto}.rd-cover-number{font:400 42px/1.2 Georgia,serif;padding-top:12px}.rd-cover-number span{font:400 12px var(--S);letter-spacing:.1em}
+.rd-cover-caption,.rd-cover-arrow{font:500 14px var(--S)}.rd-cover-arrow{font-size:20px}
+.manifesto{background:#111;color:#fff;padding:clamp(60px,9vw,120px) 0}.manifesto .m-label,.manifesto .m-text{color:#fff}.m-text{font-size:clamp(24px,3vw,40px);line-height:1.5}.how-n{font-weight:400;color:#111;font-style:italic}.how-t{font-weight:400;font-size:24px}.contrib-card{border:0;border-top:1px solid #111;background:#f7f7f5}.cc-quote{border:0;padding:0;font-style:italic}.cta{background:#f7f7f5}.footer-logo img{filter:invert(1)}
+.fade{opacity:1;transform:none}.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:no-preference){.rd-cover-art{transition:transform .65s cubic-bezier(.2,.8,.2,1);animation:rdEditorialEnter .8s both}.rd-cover-stage:hover .rd-cover-art{transform:rotateY(-7deg) translateY(-4px)}}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.rd-cover-stage{max-width:480px;width:100%;margin:auto}.hero-h1 br{display:none}.hero-h1 span{display:inline}.hero-h1 span:not(:last-child)::after{content:" "}}
+@media(max-width:640px){.hero-cta-btns{align-items:stretch}.nav-logo .rd-brand-wordmark{width:112px!important}.nav-inner{gap:6px}.nav-right>div{margin-right:0!important}.hero-h1{font-size:clamp(36px,9vw,56px)}}
+</style>
 </head>
 <body>
 
@@ -285,6 +302,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
+    <div class="rd-hero-copy">
     <div class="hero-eyebrow" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</div>
     <h1 class="hero-h1"><span data-i18n="idx.hero_h1_1">The magazine</span><br><span data-i18n="idx.hero_h1_2">shaped by the</span><br><span style="color:var(--teal)" data-i18n="idx.hero_h1_3">people you follow.</span></h1>
     <div class="hero-bottom">
@@ -298,6 +316,11 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         <div class="hero-free" data-i18n="idx.free_line">Free to read. Free to follow.</div>
       </div>
     </div>
+    </div>
+    <a class="rd-cover-stage" href="newsstand.html" aria-label="Reedefined — Newsstand">
+      <div class="rd-cover-art" aria-hidden="true"><img src="brand-wordmark.svg" alt="" width="160" height="37"><svg viewBox="0 0 320 380" focusable="false"><defs><linearGradient id="rdg" x2="1" y2="1"><stop stop-color="#e4dfd5"/><stop offset="1" stop-color="#716e66"/></linearGradient></defs><rect width="320" height="380" fill="url(#rdg)"/><path d="M0 380V150L170 0H320V380Z" fill="#222"/><ellipse cx="187" cy="170" rx="97" ry="138" transform="rotate(32 187 170)" fill="#b9b1a2"/><ellipse cx="205" cy="159" rx="65" ry="111" transform="rotate(32 205 159)" fill="#34332f"/><path d="M0 380L320 215V380Z" fill="#e9e5db"/></svg><div class="rd-cover-number">01<span> / 2027</span></div></div>
+      <span class="rd-cover-caption" data-i18n="idx.footer_newsstand">The Newsstand</span><span class="rd-cover-arrow" aria-hidden="true">↗</span>
+    </a>
   </div>
 </section>
 
