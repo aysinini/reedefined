@@ -1413,12 +1413,11 @@ async function moderateText(title, body){
   try {
     const sb = supabase.createClient('https://gseuejqqwkdjkhxfxxwy.supabase.co','sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy',{auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
     const { data, error } = await sb.functions.invoke('moderate-text', { body: { title, body } });
-    if(error) throw error;
+    if(error || typeof data?.passed !== 'boolean') throw error || new Error('Invalid moderation response');
     return data;
   } catch(e) {
     console.log('Moderation error:', e);
-    // Fail open — if moderation API is down, allow submission
-    return { passed: true, reason: null };
+    return { passed: false, unavailable: true, reason: 'The content check is temporarily unavailable. Please try again later.' };
   }
 }
 
@@ -1432,7 +1431,9 @@ async function confirmSubmit(){
   // Run text moderation via Claude
   const result = await moderateText(title, body);
 
-  if(result.passed){
+  if(result.unavailable){
+    showModResult(false, 'Content check unavailable.', 'Your column has not been rejected. Please try again later.', result.reason);
+  } else if(result.passed === true){
     showModResult(true,
       'Your column is clear. ◆',
       'No issues found. Ready to submit to your readers.'
