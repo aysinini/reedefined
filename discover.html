@@ -238,7 +238,7 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
   });
 }
 </script>
-  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="brand-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/logo.jpg">
 <script src="native-bridge.js"></script>
 <script src="a11y.js" defer></script>
@@ -345,7 +345,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img src="images/logo.jpg" style="width:28px;height:28px;object-fit:contain;flex-shrink:0;border-radius:6px" alt="Reedefined">Reedefined</div>
+    <div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div>
     <div class="nav-links">
       <span class="nav-link" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</span>
       <span class="nav-link on" data-i18n="nav.discover">Discover</span>

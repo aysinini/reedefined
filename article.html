@@ -165,11 +165,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);min-height:100vh
 </style>
 <script src="native-bridge.js"></script>
 <link rel="stylesheet" href="editorial-design.css">
+<link rel="icon" href="brand-icon.svg" type="image/svg+xml">
 </head>
 <body>
 
 <div class="topbar">
-  <div class="tb-logo" onclick="goHome()">Reedefined</div>
+  <div class="tb-logo" onclick="goHome()"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div>
   <div class="tb-actions">
     <div style="display:flex;gap:6px;align-items:center;margin-right:8px">
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">EN</button>

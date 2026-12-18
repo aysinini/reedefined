@@ -100,11 +100,12 @@ body{background:#fff;font-family:var(--S)}
 :focus-visible{outline:2px solid #344b38;outline-offset:3px}
 @media(max-width:700px){.wrap{padding:36px 20px 70px}.topbar{flex-wrap:wrap;gap:12px}.tb-links{gap:12px;flex-wrap:wrap}.desk-heading{align-items:flex-start;flex-direction:column;margin-bottom:28px}.stats-row{margin-bottom:28px}.stat-card,.stat-card.on,.stat-card:hover{flex-basis:33%;padding:16px 12px}.stat-n{font-size:28px}.current-edition{grid-template-columns:1fr;padding:20px!important;gap:20px}.edition-mark{width:112px}.section-h{font-size:24px}}
 </style>
+<link rel="icon" href="brand-icon.svg" type="image/svg+xml">
 </head>
 <body>
 
 <div class="topbar">
-  <div class="tb-logo" onclick="goHome()">Reedefined</div>
+  <div class="tb-logo" onclick="goHome()"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div>
   <div class="tb-links">
     <div style="display:flex;gap:6px;align-items:center">
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">EN</button>
