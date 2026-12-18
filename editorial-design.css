@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap");
 /* Reedefined editorial design pilot. Load after page styles. */
 :root {
  --ink:#141414; --mid:#353535; --muted:#505050; --light:#666666;
@@ -109,3 +110,11 @@ body{background-color:var(--bg)}
  @media(pointer:fine){.rd-bottom-nav a:hover{color:#111}}
  .rd-bottom-nav a:active,.cc-follow:active,.like-btn:active{transform:translateY(1px)}
 }
+
+/* Canonical Reedefined typography and paper — all editorial surfaces. */
+:root{--rd-serif:'Libre Baskerville',Georgia,serif;--rd-sans:'Inter',Arial,sans-serif;--rd-paper:#fff;--H:var(--rd-serif);--P:var(--rd-serif);--S:var(--rd-sans);--C:var(--rd-sans);--B:var(--rd-sans);--rd-display:var(--rd-serif);--rd-reading:var(--rd-sans);--rd-interface:var(--rd-sans)}
+body{font-family:var(--rd-sans)}
+button,input,textarea,select{font-family:var(--rd-sans)}
+:where(h1,h2,h3,.hero-h1,.a-title,.main-h,.h1,.desk-heading){font-family:var(--rd-serif);letter-spacing:-.035em}
+:where(.a-body,.ma2-text,.mh-sign-text){font-family:var(--rd-sans)}
+:focus-visible{outline-color:#111}
