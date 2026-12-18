@@ -196,6 +196,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 </style>
 <link rel="stylesheet" href="editorial-design.css">
+<link rel="stylesheet" href="illustrated-pages.css">
 </head>
 <body>
 
@@ -213,7 +214,9 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<div class="main">
+<main class="rd-entry">
+  <img class="rd-watercolor" src="images/haze-door.webp" width="1086" height="1448" alt="">
+  <div class="main">
 
   <div class="eyebrow" id="eyebrow" data-i18n="p.welcome_back">Welcome back</div>
   <h1 class="main-h" id="main-h" data-i18n="p.signin_h">Sign in</h1>
@@ -349,7 +352,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
     <button class="btn-submit" id="btn-reset" onclick="updatePasswordFromRecovery()" data-i18n="p.update_pw_btn">Update Password →</button>
   </div>
 
-</div>
+  </div>
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="session-storage.js"></script>

@@ -92,11 +92,12 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 </style>
 <link rel="stylesheet" href="editorial-design.css">
+<link rel="stylesheet" href="illustrated-pages.css">
 </head>
 <body>
 
 <div class="topbar">
-  <div class="tb-logo" onclick="location.href='index.html'">Reedefined</div>
+  <a class="tb-logo" href="index.html"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></a>
   <div style="display:flex;align-items:center;gap:16px">
     <div style="display:flex;gap:6px;align-items:center">
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">EN</button>
@@ -109,24 +110,28 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<div class="wrap">
-  <div class="eyebrow" data-i18n="why.eyebrow">— For Contributors</div>
-  <div class="h1" data-i18n="why.h1">Why write for Reedefined?</div>
+<main class="wrap rd-letter rd-letter--writer">
+  <header>
+    <div class="eyebrow" data-i18n="why.eyebrow">— For Contributors</div>
+    <h1 class="h1" data-i18n="why.h1">Why write for Reedefined?</h1>
+  </header>
+  <img class="rd-watercolor" src="images/haze-writer.webp" width="1086" height="1448" alt="">
+  <div class="rd-letter-copy">
+    <p data-i18n="why.intro">Reedefined exists because magazine publishing became too generic, algorithm-chasing, ad-stuffed, written for everyone and no one. We're building the opposite: a magazine shaped entirely by the people who write it and the people who follow them. That only works if real people show up with real taste.</p>
 
-  <p data-i18n="why.intro">Reedefined exists because magazine publishing became too generic, algorithm-chasing, ad-stuffed, written for everyone and no one. We're building the opposite: a magazine shaped entirely by the people who write it and the people who follow them. That only works if real people show up with real taste.</p>
+    <h2 data-i18n="why.paid_h">Is it paid?</h2>
+    <p data-i18n="why.paid_p">Right now, contributing is unpaid. Reedefined is early, this issue is one of our first, and we're not yet running the kind of advertising that would let us pay writers.</p>
 
-  <h2 data-i18n="why.paid_h">Is it paid?</h2>
-  <p data-i18n="why.paid_p">Right now, contributing is unpaid. Reedefined is early, this issue is one of our first, and we're not yet running the kind of advertising that would let us pay writers.</p>
+    <div class="note">
+      <span data-i18n="why.note">That's expected to change. As Reedefined grows, part of our advertising revenue is intended to go back to the contributors whose columns bring readers in. Nothing is guaranteed or scheduled yet, but revenue-sharing with contributors is a direction we're actively building toward, not an afterthought.</span>
+    </div>
 
-  <div class="note">
-    <span data-i18n="why.note">That's expected to change. As Reedefined grows, part of our advertising revenue is intended to go back to the contributors whose columns bring readers in. Nothing is guaranteed or scheduled yet, but revenue-sharing with contributors is a direction we're actively building toward, not an afterthought.</span>
+    <h2 data-i18n="why.now_h">So why write now, before that exists?</h2>
+    <p data-i18n="why.now_p">Because being early means shaping what this becomes. The contributors writing today are the reason Reedefined can stay niche and personal instead of turning into another feed optimized for clicks. That's rare, and it's worth something on its own, a real audience, a real byline, and a real say in what this magazine is, before it's a finished thing.</p>
+
+    <a class="cta" href="editor-portal.html" data-i18n="why.cta">Start Writing →</a>
   </div>
-
-  <h2 data-i18n="why.now_h">So why write now, before that exists?</h2>
-  <p data-i18n="why.now_p">Because being early means shaping what this becomes. The contributors writing today are the reason Reedefined can stay niche and personal instead of turning into another feed optimized for clicks. That's rare, and it's worth something on its own, a real audience, a real byline, and a real say in what this magazine is, before it's a finished thing.</p>
-
-  <a class="cta" href="editor-portal.html" data-i18n="why.cta">Start Writing →</a>
-</div>
+</main>
 
 </body>
 </html>

@@ -93,11 +93,12 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 </style>
 <link rel="stylesheet" href="editorial-design.css">
+<link rel="stylesheet" href="illustrated-pages.css">
 </head>
 <body>
 
 <div class="topbar">
-  <div class="tb-logo" onclick="location.href='index.html'">Reedefined</div>
+  <a class="tb-logo" href="index.html"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></a>
   <div style="display:flex;align-items:center;gap:16px">
     <div style="display:flex;gap:6px;align-items:center">
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" style="background:none;border:none;font-family:var(--C);font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--mid)">EN</button>
@@ -110,25 +111,29 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   </div>
 </div>
 
-<div class="wrap">
-  <div class="eyebrow" data-i18n="about.eyebrow">— About</div>
-  <div class="h1" data-i18n="about.h1">Why Reedefined exists</div>
+<main class="wrap rd-letter rd-letter--desk">
+  <header>
+    <div class="eyebrow" data-i18n="about.eyebrow">— About</div>
+    <h1 class="h1" data-i18n="about.h1">Why Reedefined exists</h1>
+  </header>
+  <img class="rd-watercolor" src="images/haze-desk.webp" width="1086" height="1448" alt="">
+  <div class="rd-letter-copy">
+    <p data-i18n="about.p1">I've always loved reading magazines, not any single one, but the specific joy each one gives you. A film column here, a way of writing about food there, someone's taste in music somewhere else entirely. I never wanted to choose just one. I wanted all of it, in one place, shaped by people rather than an algorithm.</p>
 
-  <p data-i18n="about.p1">I've always loved reading magazines, not any single one, but the specific joy each one gives you. A film column here, a way of writing about food there, someone's taste in music somewhere else entirely. I never wanted to choose just one. I wanted all of it, in one place, shaped by people rather than an algorithm.</p>
+    <p data-i18n="about.p2">At the same time, we're living through the richest moment there's ever been for people sharing what they love, everyone has a playlist, a way of seeing a film, an opinion on a restaurant worth writing down. Social media gave everyone a voice, but scattered it across a hundred platforms with no real home. Reedefined is my attempt to bring that back into something that reads like a magazine again.</p>
 
-  <p data-i18n="about.p2">At the same time, we're living through the richest moment there's ever been for people sharing what they love, everyone has a playlist, a way of seeing a film, an opinion on a restaurant worth writing down. Social media gave everyone a voice, but scattered it across a hundred platforms with no real home. Reedefined is my attempt to bring that back into something that reads like a magazine again.</p>
+    <p data-i18n="about.p3">I believe everyone has something worth contributing to someone else, a perspective, a taste, a way of noticing things. Put enough of those together, issue by issue, and you get something no single editor could ever plan: a genuinely valuable, genuinely different magazine, built by the people reading it.</p>
 
-  <p data-i18n="about.p3">I believe everyone has something worth contributing to someone else, a perspective, a taste, a way of noticing things. Put enough of those together, issue by issue, and you get something no single editor could ever plan: a genuinely valuable, genuinely different magazine, built by the people reading it.</p>
+    <p data-i18n="about.p4">That's what we're building here, together.</p>
 
-  <p data-i18n="about.p4">That's what we're building here, together.</p>
+    <div class="signature">
+      <div class="sig-name">Ayşegül Sinmaz</div>
+      <div class="sig-role" data-i18n="about.role">Founder &amp; Editor in Chief, Reedefined</div>
+    </div>
 
-  <div class="signature">
-    <div class="sig-name">Ayşegül Sinmaz</div>
-    <div class="sig-role" data-i18n="about.role">Founder &amp; Editor in Chief, Reedefined</div>
+    <a class="cta" href="discover.html" data-i18n="about.cta">Meet the Contributors →</a>
   </div>
-
-  <a class="cta" href="discover.html" data-i18n="about.cta">Meet the Contributors →</a>
-</div>
+</main>
 
 </body>
 </html>
