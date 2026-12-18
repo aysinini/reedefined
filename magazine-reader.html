@@ -548,6 +548,10 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 .rd-type-cover{background:#e8e4da;color:#171713}.rd-cover-edition,.rd-cover-url,.rd-opening-issue{font:500 11px/1.5 var(--S,Arial);letter-spacing:.16em;text-transform:uppercase}.rd-type-masthead{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(32px,5.4vw,88px);letter-spacing:-.075em;line-height:1.05;margin-top:clamp(20px,4vh,48px);white-space:nowrap}.rd-type-masthead em,.rd-reader-type em{font-weight:400}.rd-cover-rule{height:1px;background:#171713;margin-top:20px}.rd-cover-lines{margin-top:auto;padding-top:24px}.rd-cover-line{font:400 clamp(15px,1.8vw,25px)/1.3 var(--H,Georgia);padding:12px 0;border-top:1px solid #b9b5ac}.rd-cover-url{margin-top:24px}.rd-opening{background:#fff;color:#171713}.rd-opening-copy{margin:auto 0;font:italic 400 clamp(24px,3.8vw,56px)/1.25 var(--H,Georgia);letter-spacing:-.04em;max-width:12em}.rd-opening-foot{font:400 18px var(--P,Georgia)}.rd-reader-type{font:400 24px var(--P,Georgia);letter-spacing:-.05em;color:#111}.reader-bar{background:#fff;border-color:#ddd}.rb-page,.rb-issue,.rb-btn,.rb-close,.reader-bar .lang-btn{color:#333!important}.rb-btn{border-color:#ccc}.rb-btn:hover,.rb-close:hover{color:#111!important;background:#eee}.reader-bar :focus-visible{outline-color:#111}.stage{background:#e9e8e5}.book{box-shadow:0 6px 24px #00000012!important;border-radius:0!important}.book #page-left,.book #page-right{border-radius:0!important;box-shadow:none!important}.spine{background:#d6d3cc!important;box-shadow:none!important;width:3px!important}.nav-arrow{background:#fff!important;color:#111!important;border:1px solid #ccc!important;box-shadow:none!important;border-radius:50%!important}.nav-arrow:hover{background:#eee!important}
 @media(max-width:640px){.rd-type-masthead{font-size:clamp(30px,10vw,62px)}}
 </style>
+<style id="rd-celestial-edit">
+.mono-horoscope{background:#fff;border-radius:0}.mh-top{height:1px;background:#111}.mh-head{padding:20px 28px 16px;border-bottom:1px solid #111;gap:12px;flex-wrap:wrap}.mh-title{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(24px,3vw,38px);font-weight:400;letter-spacing:-.04em}.mh-issue{font:500 10px var(--S,Arial);letter-spacing:.1em;color:#626262}.mh-sign{padding:clamp(18px,2.4vh,30px) 28px;gap:18px;border-color:#e4e4e4}.mh-icon{width:clamp(44px,5vw,68px);height:auto;aspect-ratio:1}.mh-icon svg{display:block;width:100%;height:auto}.mh-sign-name{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(22px,2.3vw,32px);font-weight:400;letter-spacing:-.025em;margin-bottom:8px}.mh-sign-text{font-family:var(--H,Georgia),Georgia,serif;font-size:clamp(13px,1.15vw,16px);line-height:1.65;color:#333}.rd-reader-bottom{background:#fff!important;border-top:1px solid #ddd!important;backdrop-filter:none!important}.rd-reader-bottom #text-prev{color:#111!important;border:1px solid #ccc!important;border-radius:0!important}.rd-reader-bottom #text-next{background:#111!important;color:#fff!important;border-color:#111!important;border-radius:0!important}.rd-reader-bottom #text-page-label{color:#626262!important}.rd-reader-bottom button{font-family:var(--S,Arial)!important;font-weight:500!important}
+@media(max-width:640px){.mh-head{padding:16px}.mh-sign{padding:20px 16px;gap:12px}.mh-sign-text{font-size:15px}.mh-icon{width:44px}}
+</style>
 </head>
 <body>
 
@@ -600,7 +604,7 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 </div>
 
 <!-- CLEAR TEXT PAGE CONTROLS -->
-<div style="position:fixed;bottom:0;left:0;right:0;background:rgba(28,32,42,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.5);padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:24px;z-index:250;touch-action:manipulation">
+<div class="rd-reader-bottom" style="position:fixed;bottom:0;left:0;right:0;background:rgba(28,32,42,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.5);padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:24px;z-index:250;touch-action:manipulation">
   <button id="text-prev" onclick="prevPage()" disabled style="display:flex;align-items:center;gap:10px;background:none;border:1px solid rgba(255,255,255,.65);color:rgba(255,255,255,.6);font-family:'Libre Baskerville',Georgia,serif;font-size:14px;font-weight:700;padding:11px 22px;border-radius:6px;cursor:pointer;transition:all .2s;touch-action:manipulation" data-i18n="mr.previous">
     ← Previous
   </button>
@@ -765,7 +769,7 @@ async function loadHoroscopes() {
 
 const HOROSCOPE_PAGE = [
   { id:'m-horoscope-1', labelKey:'mr.label_horoscope', left:'horoscope-1', right:'horoscope-2', mobile:'horoscope-mobile-1' },
-  { id:'m-horoscope-2', labelKey:'mr.label_horoscope', left:'horoscope-3', right:'ad-mono', mobile:'horoscope-mobile-2' },
+  { id:'m-horoscope-2', labelKey:'mr.label_horoscope', left:'horoscope-3', right:'horoscope-4', mobile:'horoscope-mobile-2' },
 ];
 
 // Closing spread: this issue's crossword, loaded for the active site
@@ -954,10 +958,11 @@ function buildPage(id){
   if(id.startsWith('contents-')) return monoContents();
   if(id.startsWith('img-')){ const i=parseInt(id.split('-')[1]); return monoImg(i); }
   if(id.startsWith('article-')){ const i=parseInt(id.split('-').pop()); return monoArticle(i); }
-  if(id==='horoscope-1') return monoHoroscope(0, 4);
-  if(id==='horoscope-2') return monoHoroscope(4, 8);
-  if(id==='horoscope-3') return monoHoroscope(8, 12);
-  if(id==='horoscope-mobile-1') return monoHoroscope(0, 8);
+  if(id==='horoscope-1') return monoHoroscope(0, 3);
+  if(id==='horoscope-2') return monoHoroscope(3, 6);
+  if(id==='horoscope-3') return monoHoroscope(6, 9);
+  if(id==='horoscope-4') return monoHoroscope(9, 12);
+  if(id==='horoscope-mobile-1') return monoHoroscope(0, 6);
   if(id==='horoscope-mobile-2') return monoHoroscope(8, 12);
   if(id==='puzzle-grid') return monoPuzzleGrid();
   if(id==='puzzle-clues') return monoPuzzleClues();
@@ -1988,11 +1993,9 @@ const ZODIAC_GLYPHS = {
   leo:'♌', virgo:'♍', libra:'♎', scorpio:'♏',
   sagittarius:'♐', capricorn:'♑', aquarius:'♒', pisces:'♓',
 };
-function zodiacSVG(sign, color='#4A7C3F'){
-  const glyph = ZODIAC_GLYPHS[sign] || '?';
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-size="58" font-family="'Libre Baskerville',Georgia,serif" fill="none" stroke="${color}" stroke-width="1.4">${glyph}</text>
-  </svg>`;
+function zodiacSVG(sign){
+ const paths={"aries":"M50 76V39C50 13 17 12 17 34C17 46 27 49 34 44 M50 39C50 13 83 12 83 34C83 46 73 49 66 44","taurus":"M25 15Q25 37 50 37Q75 37 75 15 M50 37a23 23 0 1 0 0 46a23 23 0 1 0 0-46","gemini":"M24 20Q50 32 76 20 M24 80Q50 68 76 80 M37 26V74 M63 26V74","cancer":"M20 40Q50 12 78 37 M80 60Q50 88 22 63 M30 42a10 10 0 1 0 0-20a10 10 0 1 0 0 20 M70 78a10 10 0 1 0 0-20a10 10 0 1 0 0 20","leo":"M31 65a13 13 0 1 1 0-26a13 13 0 1 1 0 26 M44 52C20 8 85 10 66 48S53 86 79 73","virgo":"M18 70V30Q32 17 39 34V70 M39 34Q53 17 60 34V70 M60 34Q75 20 78 40Q80 66 51 82 M60 58L80 80","libra":"M16 73H84 M16 57H36Q25 30 50 25Q75 30 64 57H84","scorpio":"M16 69V30Q30 18 37 34V69 M37 34Q51 18 58 34V69 M58 34Q72 18 76 34V69Q76 82 88 73 M79 65L88 73L79 82","sagittarius":"M22 78L79 21 M50 21H79V50 M29 43L57 71","capricorn":"M16 32Q28 17 36 38L46 72L58 29Q69 17 72 38L61 65Q51 88 77 80Q90 73 76 61L63 57","aquarius":"M12 40L28 27L43 40L58 27L73 40L88 27 M12 66L28 53L43 66L58 53L73 66L88 53","pisces":"M27 18Q57 50 27 82 M73 18Q43 50 73 82 M17 50H83"};
+ return `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="none" stroke="#dedbd5" stroke-width="1"/><path d="${paths[sign]||''}" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 // ════════════════════════════════════════════
