@@ -62,10 +62,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);-webkit-font-smo
 @media(max-width:680px){.wrap{padding:36px 20px}.opts{grid-template-columns:1fr;gap:16px}.opt{padding:26px;min-height:230px}.sub{margin-bottom:28px}.topbar{padding-inline:20px}}
 @media(prefers-reduced-motion:reduce){.opt,.opt-arrow{transition:none}.opt:hover .opt-arrow,.opt:focus-visible .opt-arrow{transform:none}}
 </style>
+<link rel="icon" href="brand-icon.svg" type="image/svg+xml">
 </head>
 <body>
 
-<div class="topbar" style="justify-content:space-between"><div class="tb-logo" onclick="location.href='index.html'" style="cursor:pointer">Reedefined</div><div style="display:flex;align-items:center;gap:16px">
+<div class="topbar" style="justify-content:space-between"><div class="tb-logo" onclick="location.href='index.html'" style="cursor:pointer"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><div style="display:flex;align-items:center;gap:16px">
     <div style="display:flex;gap:6px;align-items:center">
       <button class="lang-btn" data-lang="en" onclick="setLang('en')" style="background:none;border:none;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;cursor:pointer;padding:0;color:var(--muted)">EN</button>
       <span style="color:var(--rule)">/</span>
