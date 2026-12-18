@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Reedefined — My Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="session-storage.js"></script>
 <style>
@@ -13,8 +13,8 @@
   --rule:#E2E2E2;--bg:#F8F7F4;--white:#FFF;
   --teal:#4A7C3F;--teal-l:#D4DBCA;--red:#C8251A;
   --H:'Libre Baskerville',Georgia,serif;
-  --C:'Barlow Condensed',sans-serif;
-  --S:'Barlow',sans-serif;
+  --C:'Inter',sans-serif;
+  --S:'Inter',sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 10%,rgba(74,124,63,.025) 0%,transparent 45%),radial-gradient(circle at 85% 70%,rgba(12,12,12,.02) 0%,transparent 50%);color:var(--ink);font-family:var(--S);min-height:100vh;-webkit-font-smoothing:antialiased}
@@ -482,7 +482,7 @@ async function loadNotifications(){
     const name = n.profiles?.name || 'Someone';
     const initial = name.charAt(0).toUpperCase();
     const avatarHtml = n.profiles?.avatar
-      ? `<img src="${safeUrl(n.profiles.avatar)}" alt="${esc(name)}" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.outerHTML='<div style=&quot;width:32px;height:32px;border-radius:50%;background:#D4DBCA;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:12px;color:#4A7C3F&quot;>${initial}</div>'">`
+      ? `<img src="${safeUrl(n.profiles.avatar)}" alt="${esc(name)}" style="width:32px;height:32px;border-radius:50%;object-fit:cover" onerror="this.outerHTML='<div style=&quot;width:32px;height:32px;border-radius:50%;background:#D4DBCA;display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:12px;color:#4A7C3F&quot;>${initial}</div>'">`
       : `<div style="width:32px;height:32px;border-radius:50%;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:12px;color:var(--teal)">${initial}</div>`;
     const actionText = n.type === 'like'
       ? `liked your column "${esc(n.contributions?.title || '')}"`
