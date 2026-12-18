@@ -166,8 +166,24 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);min-height:100vh
 <script src="native-bridge.js"></script>
 <link rel="stylesheet" href="editorial-design.css">
 <link rel="icon" href="brand-icon.svg" type="image/svg+xml">
+<style id="rd-cinematic-article">
+.wrap{max-width:1060px;width:100%;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.a-tag,.a-title,.a-tagline,.a-byline,.a-share-top,.a-translate-cta,.a-body,.a-share-end,.engage-row,.comments-section,.shop-box{max-width:720px;margin-inline:auto}
+.a-tag{font:500 12px/1.5 var(--S);letter-spacing:.13em;text-transform:uppercase;color:#626262;margin-top:clamp(24px,5vw,64px)}
+.a-title{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(36px,6vw,78px);font-weight:400;line-height:1.06;letter-spacing:-.045em;overflow-wrap:anywhere;margin-bottom:24px}
+.a-tagline{font-size:clamp(19px,2.4vw,27px);line-height:1.5;color:#555}
+.a-byline{border-top:1px solid #ddd;border-bottom:1px solid #ddd;padding:18px 0}
+.a-byname{font:500 14px var(--S)}.a-bydate{font:400 12px var(--S);text-transform:none}
+.a-body{font-family:var(--H),Georgia,serif;font-size:clamp(17px,2vw,20px);line-height:1.85;white-space:normal}.a-body p{white-space:pre-wrap;margin-bottom:1.5em}
+.a-body p:first-of-type::first-letter{font-size:3.5em;line-height:.85;float:left;margin:.1em .12em 0 0;font-weight:400;color:#111}
+.rd-article-photo{margin:40px auto;max-width:900px}.rd-article-photo img{width:100%;height:auto;border-radius:0;max-height:85vh;object-fit:contain;background:#f7f7f5}.rd-article-photo figcaption{font-size:12px!important;line-height:1.6;border-bottom:1px solid #ddd;padding:10px 0}.rd-lead-photo{margin:32px auto 48px}
+.rd-reading-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1000;pointer-events:none}.rd-reading-progress span{display:block;width:100%;height:100%;background:#111;transform:scaleX(0);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){.rd-lead-photo{animation:rdEditorialEnter .7s both}}
+@media(max-width:640px){.a-title{font-size:clamp(32px,8vw,48px)}.a-body{line-height:1.75}.rd-lead-photo{margin:24px auto 32px}.topbar{flex-wrap:wrap}.tb-actions{flex-wrap:wrap}}
+</style>
 </head>
 <body>
+<div class="rd-reading-progress" aria-hidden="true"><span id="rd-reading-bar"></span></div>
 
 <div class="topbar">
   <div class="tb-logo" onclick="goHome()"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div>
@@ -449,11 +465,14 @@ async function loadArticle(){
   try{ videoArr = JSON.parse(a.videos||'[]'); }catch(e){}
   try{ productArr = JSON.parse(a.products||'[]'); }catch(e){}
 
-  const photosHtml = photoArr.map(p => `
-    <figure style="margin:28px 0">
-      <img src="${safeUrl(p.url)}" alt="${esc(p.caption || 'Article photo')}" style="width:100%;border-radius:8px;display:block">
+  photoArr = Array.isArray(photoArr) ? photoArr.filter(p => p && typeof p.url === "string" && safeUrl(p.url)) : [];
+  const renderPhoto = (p, lead=false) => `
+    <figure class="rd-article-photo${lead ? ' rd-lead-photo' : ''}">
+      <img src="${safeUrl(p.url)}" alt="${esc(p.caption || 'Article photo')}" loading="${lead ? 'eager' : 'lazy'}" decoding="async" style="width:100%;display:block">
       ${p.caption ? `<figcaption style="font-family:var(--S);font-size:13px;color:var(--muted);margin-top:8px">${esc(p.caption)}</figcaption>` : ''}
-    </figure>`).join('');
+    </figure>`;
+  const leadPhotoHtml = photoArr.length ? renderPhoto(photoArr[0],true) : '';
+  const photosHtml = photoArr.slice(1).map(p=>renderPhoto(p)).join('');
 
   const videosHtml = videoArr.map(v => `
     <div style="position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000;margin:28px 0">
@@ -483,7 +502,7 @@ async function loadArticle(){
 
   wrap.innerHTML = `
     <div class="a-tag" id="a-tag">${esc(tCat(a.category) || 'Column')}</div>
-    <div class="a-title" id="a-title">${esc(a.title || 'Untitled')}</div>
+    <h1 class="a-title" id="a-title">${esc(a.title || 'Untitled')}</h1>
     <div class="a-tagline" id="a-tagline" style="${a.tagline ? '' : 'display:none'}">"${esc(a.tagline||'')}"</div>
     <div class="a-byline" onclick="location.href='profile.html?id=${a.user_id}'">
       ${avatarHtml}
@@ -494,6 +513,7 @@ async function loadArticle(){
     </div>
     ${isPreview ? '' : `<div class="a-share-top">${shareHtml('top')}</div>`}
     <div id="a-translate-cta" class="a-translate-cta"></div>
+    ${leadPhotoHtml}
     <div class="a-body" id="a-body">${paragraphs}</div>
     ${photosHtml}
     ${videosHtml}
@@ -909,5 +929,8 @@ document.addEventListener('click', e=>{
 });
 </script>
 
+<script>
+(()=>{const bar=document.getElementById('rd-reading-bar');let queued=false;function update(){queued=false;const body=document.getElementById('a-body');if(!body){bar.style.transform='scaleX(0)';return;}const rect=body.getBoundingClientRect();const start=rect.top+window.scrollY-window.innerHeight*.25;const end=rect.bottom+window.scrollY-window.innerHeight*.75;const progress=Math.max(0,Math.min(1,(window.scrollY-start)/Math.max(1,end-start)));bar.style.transform='scaleX('+progress+')';}function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.getElementById('wrap'));schedule();})();
+</script>
 </body>
 </html>
