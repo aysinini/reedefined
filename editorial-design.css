@@ -87,3 +87,25 @@ body{background-color:var(--bg)}
  @keyframes rdBrandReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
  .nav-logo .rd-brand-wordmark,.tb-logo .rd-brand-wordmark{animation:rdBrandReveal .65s cubic-bezier(.2,.8,.2,1) both}
 }
+
+/* Reedefined 2.0: responsive navigation, typography and motion tokens */
+:root{--rd-display:var(--P,Georgia);--rd-reading:var(--H,Georgia);--rd-interface:var(--S,system-ui);--rd-ease:cubic-bezier(.2,.8,.2,1);--rd-fast:180ms;--rd-medium:350ms;--rd-slow:650ms}
+:where(.rd-story-image,.rd-article-photo,.cc-top .cc-av,.rd-cover-art){isolation:isolate}
+:where(.rd-story-image img,.rd-article-photo img,.cc-top img){max-width:100%}
+.rd-bottom-nav{display:none}
+@media(max-width:640px){
+ body.rd-has-bottom-nav{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .rd-bottom-nav{position:fixed;inset:auto 0 0;z-index:190;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-top:1px solid #ddd;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #00000008}
+ .rd-bottom-nav a{min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#626262;font:500 11px/1.2 var(--rd-interface);text-align:center}
+ .rd-bottom-nav a[aria-current=page]{color:#111;font-weight:700}.rd-bottom-nav a[aria-current=page] svg{stroke-width:2.4}
+ .rd-bottom-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .rd-has-bottom-nav .rd-mobile-nav{display:none}
+ :where(input:not([type=checkbox]):not([type=radio]),textarea,select){font-size:16px}
+ :where(.nav-inner,.hero-inner,.page-body,.search-bar){padding-inline:clamp(16px,4vw,24px)}
+ :where(.nav-right,.tb-actions,.tb-right){min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rd-bottom-nav a,.cc-follow,.like-btn,.rd-cover-stage{transition:color var(--rd-fast) var(--rd-ease),background-color var(--rd-fast) var(--rd-ease)}
+ @media(pointer:fine){.rd-bottom-nav a:hover{color:#111}}
+ .rd-bottom-nav a:active,.cc-follow:active,.like-btn:active{transform:translateY(1px)}
+}
