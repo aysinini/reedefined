@@ -64,6 +64,42 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 1
 <script src="i18n.js"></script>
 <script src="native-bridge.js"></script>
 <link rel="stylesheet" href="editorial-design.css">
+<style id="dashboard-editorial-v2">
+:root{--ink:#111;--mid:#333;--muted:#626262;--light:#737373;--bg:#fff;--bg2:#f7f7f5;--rule:#e4e4e4;--white:#fff;--S:Inter,system-ui,-apple-system,sans-serif;--C:var(--S)}
+body{background:#fff;font-family:var(--S)}
+.topbar{min-height:72px;padding:12px clamp(20px,4vw,64px);border-bottom:1px solid var(--rule);gap:20px}
+.tb-logo{font-size:25px;letter-spacing:-.055em}
+.tb-links{gap:24px}.tb-link{font:500 13px var(--S);text-transform:none;letter-spacing:0}
+.wrap{max-width:1180px;padding:72px 40px 100px;margin:auto}
+.eyebrow{font:500 12px var(--S);letter-spacing:.13em;color:var(--muted)}
+.desk-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:12px 0 42px}
+.h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.055em;line-height:1.13;margin:0;font-weight:400}
+.desk-new{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:#111;color:#fff;text-decoration:none;font:500 14px var(--S);white-space:nowrap}
+.desk-new:hover{background:#333}
+.stats-row{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid #111;border-bottom:1px solid var(--rule);margin-bottom:48px}
+.stat-card,.stat-card.on,.stat-card:hover{flex:1 1 120px;background:#fff;border:0;border-radius:0;padding:24px 18px 22px;position:relative;text-align:left;color:var(--ink);font:inherit}
+.stat-card+.stat-card{border-left:1px solid var(--rule)}
+.stat-card.on:after{content:"";position:absolute;bottom:0;left:18px;right:18px;height:2px;background:#111}
+.stat-card:hover{background:#f7f7f5}
+.stat-n{font:400 36px/1.2 var(--H);letter-spacing:-.05em}
+.stat-l,.stat-card.on .stat-l{font:500 13px var(--S);text-transform:none;letter-spacing:0;color:var(--muted);margin-top:8px}
+.tab-panel-wrap{border:0;border-radius:0;padding:0;margin:0}
+.section-block,.section-block:first-child{padding:32px 0}
+.section-block:first-child{padding-top:0}
+.section-h{font:400 28px/1.3 var(--H);letter-spacing:-.035em;margin-bottom:12px}
+.section-sub{font:500 12px var(--S);letter-spacing:.1em;color:var(--muted)}
+.current-edition{display:grid;grid-template-columns:150px minmax(0,1fr);gap:32px;align-items:start;background:#f7f7f5;padding:28px!important;margin-bottom:32px}
+.edition-mark{aspect-ratio:3/4;background:#111;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:15px;overflow:hidden}
+.edition-mark strong{font:400 19px var(--H);letter-spacing:-.07em}
+.edition-mark span{font:400 48px var(--H);letter-spacing:-.07em}
+.edition-mark small{font:500 10px var(--S);letter-spacing:.13em}
+.current-edition .empty{text-align:left;padding:16px 0;font:400 14px/1.6 var(--S)}
+.filter-select{font:500 13px var(--S);min-height:44px;border-radius:0}
+.art-row{flex-wrap:wrap}.art-status{font:500 12px var(--S);text-transform:none;letter-spacing:0;border-radius:0}
+.profile-menu-item{font:500 13px var(--S);text-transform:none;letter-spacing:0}
+:focus-visible{outline:2px solid #344b38;outline-offset:3px}
+@media(max-width:700px){.wrap{padding:36px 20px 70px}.topbar{flex-wrap:wrap;gap:12px}.tb-links{gap:12px;flex-wrap:wrap}.desk-heading{align-items:flex-start;flex-direction:column;margin-bottom:28px}.stats-row{margin-bottom:28px}.stat-card,.stat-card.on,.stat-card:hover{flex-basis:33%;padding:16px 12px}.stat-n{font-size:28px}.current-edition{grid-template-columns:1fr;padding:20px!important;gap:20px}.edition-mark{width:112px}.section-h{font-size:24px}}
+</style>
 </head>
 <body>
 
@@ -102,14 +138,14 @@ body{background-color:var(--bg);background-image:radial-gradient(circle at 15% 1
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.4" style="flex-shrink:0"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
     <div class="eyebrow" data-i18n="dash.eyebrow" style="margin-bottom:0">— My Dashboard</div>
   </div>
-  <div class="h1" data-i18n="dash.h1">Your writer's desk</div>
+  <div class="desk-heading"><h1 class="h1" data-i18n="dash.h1">Your writer's desk</h1><a class="desk-new" href="editor-portal.html" data-i18n="gl.cta">Start writing →</a></div>
 
   <div class="stats-row" id="stats-row">
-    <div class="stat-card on" id="tab-published" onclick="showTab('articles')"><div class="stat-n" id="stat-published">—</div><div class="stat-l" data-i18n="dash.published">Published</div></div>
-    <div class="stat-card" id="tab-drafts" onclick="showTab('articles')"><div class="stat-n" id="stat-drafts">—</div><div class="stat-l" data-i18n="dash.drafts">Drafts</div></div>
-    <div class="stat-card" id="tab-followers" onclick="showTab('followers')"><div class="stat-n" id="stat-followers">—</div><div class="stat-l" data-i18n="dash.followers">Followers</div></div>
-    <div class="stat-card" id="tab-following" onclick="showTab('following')"><div class="stat-n" id="stat-following">—</div><div class="stat-l" data-i18n="dash.following">Following</div></div>
-    <div class="stat-card" id="tab-reported" onclick="showTab('reported')" style="display:none"><div class="stat-n" id="stat-reported">—</div><div class="stat-l" style="color:var(--red)" data-i18n="dash.reported">Reported</div></div>
+    <button type="button" class="stat-card on" id="tab-published" onclick="showTab('articles')"><div class="stat-n" id="stat-published">—</div><div class="stat-l" data-i18n="dash.published">Published</div></button>
+    <button type="button" class="stat-card" id="tab-drafts" onclick="showTab('articles')"><div class="stat-n" id="stat-drafts">—</div><div class="stat-l" data-i18n="dash.drafts">Drafts</div></button>
+    <button type="button" class="stat-card" id="tab-followers" onclick="showTab('followers')"><div class="stat-n" id="stat-followers">—</div><div class="stat-l" data-i18n="dash.followers">Followers</div></button>
+    <button type="button" class="stat-card" id="tab-following" onclick="showTab('following')"><div class="stat-n" id="stat-following">—</div><div class="stat-l" data-i18n="dash.following">Following</div></button>
+    <button type="button" class="stat-card" id="tab-reported" onclick="showTab('reported')" style="display:none"><div class="stat-n" id="stat-reported">—</div><div class="stat-l" style="color:var(--red)" data-i18n="dash.reported">Reported</div></button>
   </div>
   <div class="tab-panel-wrap">
     <div id="tab-content"><div class="empty" data-i18n="dash.loading">Loading…</div></div>
@@ -241,12 +277,12 @@ function renderCurrentIssueSection(){
   }
 
   return `
-    <div class="section-block">
+    <div class="section-block current-edition"><div class="edition-mark" aria-hidden="true"><strong>Reedefined</strong><span>01</span><small>FEB 2027</small></div><div>
       <div class="section-h">${t('dash.current_issue')}</div>
       <div class="section-sub">${t('idx.hero_eyebrow')}</div>
       <div style="font-family:var(--S);font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:16px">${t('dash.submit_deadline_notice')}</div>
       ${body}
-    </div>`;
+    </div></div>`;
 }
 
 let pastCatFilter = 'all', pastDateFilter = 'all';
