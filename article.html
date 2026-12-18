@@ -181,6 +181,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);min-height:100vh
 @media(prefers-reduced-motion:no-preference){.rd-lead-photo{animation:rdEditorialEnter .7s both}}
 @media(max-width:640px){.a-title{font-size:clamp(32px,8vw,48px)}.a-body{line-height:1.75}.rd-lead-photo{margin:24px auto 32px}.topbar{flex-wrap:wrap}.tb-actions{flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="journal-art.css">
 </head>
 <body>
 <div class="rd-reading-progress" aria-hidden="true"><span id="rd-reading-bar"></span></div>
@@ -210,7 +211,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--S);min-height:100vh
   </div>
 </div>
 
-<div class="wrap" id="wrap">
+<div class="wrap rd-article" id="wrap">
   <div class="empty" data-i18n="art.loading">Loading article…</div>
 </div>
 
@@ -523,6 +524,7 @@ async function loadArticle(){
     ${photosHtml}
     ${videosHtml}
     ${shopHtml}
+    <img class="rd-art rd-endpiece" src="images/haze-olive.webp" width="480" height="320" alt="" loading="lazy">
     ${isPreview ? '' : `<div class="a-share-end">${shareHtml('end')}</div>`}
 
     <div class="engage-row">

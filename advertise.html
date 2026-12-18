@@ -190,6 +190,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 }
 </style>
 <link rel="stylesheet" href="editorial-design.css">
+<link rel="stylesheet" href="journal-art.css">
 </head>
 <body>
 
@@ -216,7 +217,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-inner">
+  <div class="hero-inner rd-advertise">
     <div>
       <div class="hero-eyebrow" data-i18n="adv.hero_eyebrow">Advertising</div>
       <h1 class="hero-h1">Reach the people<br>who pay attention.</h1>
@@ -226,21 +227,24 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         <button class="btn-out" onclick="document.getElementById('formats').scrollIntoView({behavior:'smooth'})" data-i18n="adv.view_formats">View Formats</button>
       </div>
     </div>
-    <div class="hero-side">
-      <div class="hs-label" data-i18n="adv.current_opps">Current opportunities</div>
-      <div class="hs-item">
-        <div>
-          <div class="hs-name" data-i18n="ns.issue_h1">Issue No. 1</div>
-          <div class="hs-desc" data-i18n="adv.issue1_desc">February 2027 · Launch issue</div>
+    <div>
+      <img class="rd-art" src="images/winter-cafe.webp" width="1400" height="700" alt="">
+      <div class="hero-side">
+        <div class="hs-label" data-i18n="adv.current_opps">Current opportunities</div>
+        <div class="hs-item">
+          <div>
+            <div class="hs-name" data-i18n="ns.issue_h1">Issue No. 1</div>
+            <div class="hs-desc" data-i18n="adv.issue1_desc">February 2027 · Launch issue</div>
+          </div>
+          <span class="hs-badge" data-i18n="adv.badge_open">Open</span>
         </div>
-        <span class="hs-badge" data-i18n="adv.badge_open">Open</span>
-      </div>
-      <div class="hs-item">
-        <div>
-          <div class="hs-name" data-i18n="adv.issue2_name">Issue No. 2</div>
-          <div class="hs-desc" data-i18n="adv.issue2_desc">March 2027 — booking open</div>
+        <div class="hs-item">
+          <div>
+            <div class="hs-name" data-i18n="adv.issue2_name">Issue No. 2</div>
+            <div class="hs-desc" data-i18n="adv.issue2_desc">March 2027 — booking open</div>
+          </div>
+          <span class="hs-badge" data-i18n="adv.badge_open">Open</span>
         </div>
-        <span class="hs-badge" data-i18n="adv.badge_open">Open</span>
       </div>
     </div>
   </div>
