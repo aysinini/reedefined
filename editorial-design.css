@@ -50,3 +50,15 @@
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Dashboard-inspired visual identity, shared across public and member pages. */
+:root{--ink:#141414;--bg:#F5F3EF;--bg2:#ECE9E2;--white:#fff;--teal:#344B38;--teal-l:#D4DDD2;--teal-ll:#EDF0E3;--rule:#D9D6CF}
+body{background-color:var(--bg)}
+:where(.topbar,.nav,.tb){background-color:var(--white);box-shadow:none}
+:where(.tb-logo,.nav-logo,.logo){color:var(--ink)}
+:where(.tb-link,.nav-link,.lang-btn){color:var(--mid)}
+:where(.btn-p,.btn-o,.btn-submit,.btn-google,.fc-btn,.filter-btn,.btn-si,.btn-su,.btn-hero-p,.btn-hero-s){border-radius:8px}
+:where(.stat-card,.contrib-card,.tab-panel-wrap,.filter-select,.profile-card,.fc-card){border-radius:9px}
+:where(.eyebrow,.section-sub,.stat-l){color:var(--teal)}
+:where(.btn-p,.btn-submit,.btn-hero-p){background:var(--teal);color:white}
+@media(max-width:640px){:where(.tb-links,.tb-right){gap:10px;flex-wrap:wrap}}
