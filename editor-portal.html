@@ -554,6 +554,11 @@ body{background:#fff}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:0;max-width:760px;padding:0 20px}.studio-panel{grid-row:1;margin-top:20px}.editor-area{padding-top:28px}.tb-center{display:none}.topbar{flex-wrap:wrap}.tb-right{flex-wrap:wrap}.tb-av{display:flex}}
 @media(max-width:640px){.topbar{padding:10px 14px}.tb-btn{padding:8px 10px;font-size:12px}.title-input{font-size:34px}.body-area{font-size:18px}.studio-panel{padding:16px}}
 </style>
+<style id="rd-publishing-studio">
+body{background:#f7f7f5}.topbar{position:sticky;top:0;z-index:100;background:#fff}.layout{max-width:1320px;grid-template-columns:minmax(0,1fr) 280px;gap:32px;padding:32px clamp(16px,4vw,48px) 64px}.editor-area{background:#fff;border:1px solid #e4e4e4;padding:clamp(24px,5vw,64px);min-width:0}.title-input{font-size:clamp(32px,4vw,54px);font-weight:400;line-height:1.15}.tagline-input{font-family:var(--H);font-style:italic;font-size:20px}.body-area{min-height:440px;line-height:1.85;overflow-wrap:anywhere}.studio-panel{position:sticky;top:100px;margin:0;background:#fff;border-radius:0;padding:24px}.studio-panel h2{font:500 19px var(--S);letter-spacing:-.02em}.studio-panel #col-category{border-radius:0}.studio-tools{gap:6px;border-bottom:1px solid #e4e4e4}.studio-tools button,.body-plus,.tb-btn{border-radius:0;background:#fff;border-color:#ddd}.studio-tools button:hover,.body-plus:hover{background:#f7f7f5}.tb-submit,.tb-submit:hover{background:#111;border-color:#111;color:#fff}.body-plus-wrap{margin-bottom:20px}.body-area:focus-visible{outline:2px solid #344b38;outline-offset:6px}.modal,.submit-card,.mod-card{border-radius:0}.studio-count{font-variant-numeric:tabular-nums}.editor-area .editor-rule{margin-bottom:20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:16px;padding-top:16px}.studio-panel{position:static;grid-row:auto;margin:0}.editor-area{padding:24px}.topbar{position:relative}.tb-center{display:flex;flex-wrap:wrap;order:3;width:100%}.body-area{min-height:300px}}
+@media(max-width:480px){.layout{padding-inline:10px}.editor-area{padding:18px}.tb-right{gap:6px}.tb-btn{font-size:12px;padding:8px}.studio-tools button{padding:8px 12px}}
+</style>
 </head>
 <body>
 
@@ -601,7 +606,7 @@ body{background:#fff}
     <!-- Tagline -->
     <textarea class="tagline-input" id="col-tagline" placeholder="A single line that earns the read…" rows="1" oninput="autoResize(this)" data-i18n-placeholder="ep.tagline_ph"></textarea>
 
-    <div class="studio-tools"><button type="button" onclick="openModal('photo')" data-i18n="ep.add_photo">Photo/GIF</button><button type="button" onclick="openModal('video')" data-i18n="ep.add_video">Video</button><button type="button" onclick="openModal('link')" data-i18n="ep.add_link">Link</button></div><div class="editor-rule"></div>
+    <div class="studio-tools" role="group" aria-label="Media tools"><button type="button" onclick="openModal('photo')" data-i18n="ep.add_photo">Photo/GIF</button><button type="button" onclick="openModal('video')" data-i18n="ep.add_video">Video</button><button type="button" onclick="openModal('link')" data-i18n="ep.add_link">Link</button></div><div class="editor-rule"></div>
 
     <!-- Body -->
     <div class="body-wrap">
@@ -617,7 +622,7 @@ body{background:#fff}
           <button onclick="openModal('link')" data-i18n="ep.add_link">Link</button>
         </div>
       </div>
-      <div class="body-area" id="col-body" contenteditable="true" data-placeholder="Start writing. This is your column, your voice is the whole point." data-i18n-placeholder="ep.body_ph"></div>
+      <div class="body-area" id="col-body" role="textbox" aria-multiline="true" aria-label="Article body" contenteditable="true" data-placeholder="Start writing. This is your column, your voice is the whole point." data-i18n-placeholder="ep.body_ph"></div>
       <button class="link-selection-btn" id="link-selection-btn" onmousedown="event.preventDefault()" onclick="linkSelectedText()" data-i18n="ep.link_selected">🔗 Link</button>
     </div>
 
@@ -657,7 +662,8 @@ body{background:#fff}
       Mark as Editor's Letter
     </label>
 
-<div class="studio-count" id="studio-count" aria-live="polite">0</div></aside>
+<div class="studio-count" id="studio-count">0</div></aside>
+</div><!-- end layout -->
 <!-- MODAL -->
 <div class="modal-bg" id="modal">
   <div class="modal">
