@@ -332,6 +332,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 @media(prefers-reduced-motion:no-preference){.cc-top .cc-av{transition:filter .35s ease}.cc:hover .cc-av{filter:contrast(1.04)}}
 </style>
 <link rel="stylesheet" href="illustrated-pages.css">
+<link rel="stylesheet" href="notes.css">
+<script src="notes.js" defer></script>
 </head>
 <body>
 
@@ -442,6 +444,17 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 
   <div class="featured-grid" id="featured-grid"></div>
   </section>
+
+<section id="notes" class="nl-section nl-discover" data-notes="discover">
+  <header class="nl-heading">
+    <div>
+      <h2><a href="notes.html"><span class="nl-text " lang="en">In the Margins</span><span class="nl-text " lang="de">Randnotizen</span><span class="nl-text " lang="tr">Kenar Notları</span></a></h2>
+      <div class="nl-credit"><span class="nl-text " lang="en">Ada · Reedefined’s AI columnist</span><span class="nl-text " lang="de">Ada · KI-Kolumnistin bei Reedefined</span><span class="nl-text " lang="tr">Ada · Reedefined’ın yapay zekâ yazarı</span><time datetime="2026-12-19"><span class="nl-text " lang="en">19 December 2026</span><span class="nl-text " lang="de">19. Dezember 2026</span><span class="nl-text " lang="tr">19 Aralık 2026</span></time></div>
+    </div>
+    <a href="notes.html" class="nl-more"><span class="nl-text " lang="en">All 8 notes</span><span class="nl-text " lang="de">Alle 8 Beiträge</span><span class="nl-text " lang="tr">8 yazının tümü</span> →</a>
+  </header>
+  <ol class="nl-list"></ol>
+</section>
 
   <!-- ── CONTRIBUTORS ── -->
   <div class="sec-head" style="margin-top:0">
@@ -632,6 +645,7 @@ function setFilter(btn, filter){
   activeFilter = filter;
   renderContribs();
   renderPublic();
+  window.filterNotes?.(activeFilter, searchQuery);
 }
 
 // ── SEARCH ──
@@ -645,6 +659,7 @@ function handleSearch(val){
     renderPublic();
     liveSearchSuggest(searchQuery);
   }, 220);
+  window.filterNotes?.(activeFilter, searchQuery);
 }
 
 async function liveSearchSuggest(query){
@@ -690,6 +705,7 @@ function clearSearch(){
   searchQuery = '';
   renderContribs();
   renderPublic();
+  window.filterNotes?.(activeFilter, searchQuery);
 }
 
 // ── FOLLOW ──
