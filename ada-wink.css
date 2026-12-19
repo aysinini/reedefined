@@ -1,0 +1,6 @@
+[data-ada-wink]{display:inline-grid;flex:none;position:relative;vertical-align:middle}
+[data-ada-wink]>img{display:block;border-radius:50%}
+[data-ada-wink]>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){[data-ada-wink]>svg{display:none}}
+.nl-home .nl-heading h2>a{display:inline-flex;align-items:center;gap:clamp(10px,1.4vw,18px)}
+.nl-home [data-ada-wink] img{width:clamp(44px,5vw,60px);height:auto}

@@ -546,6 +546,8 @@ body{background:#fff}
 <link rel="stylesheet" href="writing-desk.css">
 <link rel="stylesheet" href="ada.css">
 <script src="ada.js" defer></script>
+<link rel="stylesheet" href="ada-wink.css">
+<script src="ada-wink.js" defer></script>
 </head>
 <body>
 
@@ -589,7 +591,7 @@ body{background:#fff}
     <div class="sheet-heading">
       <span class="tb-issue" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</span>
       <span class="sheet-rule" aria-hidden="true"></span>
-      <button class="ada-mobile" type="button" data-ada-open aria-expanded="false" aria-controls="ada" hidden><img src="images/ada-editor.webp" width="36" height="36" alt="">Ada</button>
+      <button class="ada-mobile" type="button" data-ada-open aria-expanded="false" aria-controls="ada" hidden><span data-ada-wink aria-hidden="true"><img src="images/ada-editor.webp" width="36" height="36" alt=""></span>Ada</button>
     </div>
     <!-- Title -->
     <textarea class="title-input" id="col-title" placeholder="Your column title…" rows="1" oninput="autoResize(this)" data-i18n-placeholder="ep.title_ph"></textarea>
@@ -633,14 +635,14 @@ body{background:#fff}
 
   <aside class="desk-rail" aria-labelledby="studio-settings">
     <button type="button" class="ada-intro" data-ada-open aria-controls="ada" aria-expanded="false" hidden>
-      <img src="images/ada-editor.webp" width="70" height="70" alt="">
+      <span data-ada-wink aria-hidden="true"><img src="images/ada-editor.webp" width="70" height="70" alt=""></span>
       <span><strong>Ada</strong><small data-ada="role"></small></span>
       <span class="ada-hello" data-ada="welcome"></span>
       <span class="ada-link" data-ada="open"></span>
     </button>
     <dialog id="ada" aria-labelledby="ada-heading">
       <header>
-        <img src="images/ada-editor.webp" alt="" width="58" height="58">
+        <span data-ada-wink aria-hidden="true"><img src="images/ada-editor.webp" alt="" width="58" height="58"></span>
         <div><h2 id="ada-heading">Ada</h2><p data-ada="role"></p></div>
         <button type="button" id="ada-close" data-ada-label="close">×</button>
       </header>
