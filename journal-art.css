@@ -1,91 +1,43 @@
-/* Watercolors sit outside translated labels and editable content. */
-.rd-art {
+/* Editorial headings and account screens */
+.rd-brief {padding-block:clamp(36px,5vw,64px)}
+.rd-brief h1 {font-size:clamp(44px,6vw,78px);letter-spacing:-.045em;line-height:1.04}
+.rd-brief .hero-meta {gap:20px 28px}
+.rd-brief .hm-val {overflow-wrap:anywhere}
+.rd-brief .eyebrow {letter-spacing:.08em}
+.rd-advertise {
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:clamp(28px,5vw,70px);
+}
+.rd-advertise .hero-h1 {font-size:clamp(36px,4.05vw,58px)}
+.rd-advertise .hero-cta {flex-wrap:wrap}
+.rd-connections .hero-h1 {font-size:clamp(36px,4.3vw,60px)}
+.rd-legal h1, .rd-document h1 {letter-spacing:-.04em}
+.rd-document {grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,3vw,40px)}
+@media(max-width:850px) {
+  .rd-document {grid-template-columns:minmax(0,1fr)}
+  .rd-document .hero-meta {text-align:left;justify-self:start}
+}
+@media(max-width:760px) {
+  .rd-advertise {grid-template-columns:minmax(0,1fr)}
+  .rd-brief {padding-inline:20px}
+  .rd-brief .hero-sub {font-size:17px}
+}
+@media(max-width:640px) {
+  .rd-document {padding-inline:16px;gap:14px}
+  .rd-document h1 {font-size:clamp(30px,8vw,40px);overflow-wrap:anywhere}
+  .rd-document .eyebrow {letter-spacing:.08em}
+}
+.rd-dashboard {padding-top:clamp(28px,4vw,48px)}
+.rd-missing {padding-block:36px 56px}
+.rd-missing .code {font-size:clamp(48px,10vw,76px)}
+
+.rd-thumbnail .rd-art {
   display:block;
   width:100%;
   height:auto;
   min-width:0;
   object-fit:cover;
 }
-
-/* Open call, advertising and contributor introductions */
-.rd-brief, .rd-connections, .rd-legal, .rd-advertise {
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  gap:clamp(28px,5vw,70px);
-  align-items:center;
-}
-.rd-brief {max-width:1120px;padding-block:clamp(36px,5vw,64px)}
-.rd-brief h1 {font-size:clamp(44px,6vw,78px);letter-spacing:-.045em;line-height:1.04}
-.rd-brief .hero-meta {gap:20px 28px}
-.rd-brief .hm-val {overflow-wrap:anywhere}
-.rd-brief .eyebrow {letter-spacing:.08em}
-.rd-advertise .hero-h1 {font-size:clamp(36px,4.05vw,58px)}
-.rd-advertise .hero-cta {flex-wrap:wrap}
-.rd-advertise .hero-side {border-top:0}
-.rd-connections .hero-h1 {font-size:clamp(36px,4.3vw,60px)}
-.rd-connections .rd-art {aspect-ratio:3/2}
-.rd-legal {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-.rd-legal h1, .rd-document h1 {letter-spacing:-.04em}
-.rd-document {
-  grid-template-columns:minmax(0,1fr) minmax(110px,22%) auto;
-  align-items:center;
-  gap:clamp(12px,3vw,40px);
-}
-@media(max-width:850px) {
-  .rd-document {grid-template-columns:minmax(0,1fr) 24%}
-  .rd-document .hero-meta {grid-column:1/-1;text-align:left;justify-self:start}
-}
-@media(max-width:760px) {
-  .rd-brief, .rd-advertise, .rd-connections {grid-template-columns:minmax(0,1fr)}
-  .rd-brief {padding-inline:20px}
-  .rd-brief .hero-sub {font-size:17px}
-  .rd-brief .rd-art {width:min(100%,360px);justify-self:center}
-  .rd-connections .rd-art {aspect-ratio:2}
-  .rd-legal {display:block}
-  .rd-legal .rd-art {width:clamp(120px,40vw,216px);margin-top:24px}
-}
-@media(max-width:640px) {
-  .rd-document {padding:0 16px;gap:14px;grid-template-columns:minmax(0,1fr) 28%}
-  .rd-document h1 {font-size:clamp(30px,8vw,40px);overflow-wrap:anywhere}
-  .rd-document .eyebrow {letter-spacing:.08em}
-}
-
-/* Contributor surfaces */
-.rd-choices .opt {min-width:0;padding:0 0 24px;overflow:hidden}
-.rd-choices .opt .rd-art {aspect-ratio:1.75;object-position:50% 20%;margin-bottom:22px}
-.rd-choices .opt:first-child .rd-art {object-position:50% 42%}
-.rd-choices .opt > div {margin-inline:clamp(18px,3vw,30px)}
-.rd-profile-landscape {
-  max-width:1080px;
-  margin:clamp(24px,4vw,48px) auto 0;
-  padding-inline:clamp(20px,5vw,64px);
-}
-.rd-profile-landscape + .wrap {padding-top:clamp(24px,4vw,44px)}
-.rd-dashboard {padding-top:clamp(24px,4vw,48px)}
-.rd-dashboard .rd-art, .rd-profile-landscape .rd-art {
-  aspect-ratio:4.7;
-  object-position:50% 60%;
-}
-.rd-dashboard .rd-art {margin-bottom:28px}
-.rd-profile-form .rd-art, .rd-designs .rd-art {
-  float:right;
-  width:clamp(64px,18vw,112px);
-  margin-left:12px;
-}
-.rd-profile-form .avatar-row {clear:both}
-.rd-studio-sprig {float:right;width:54px;margin:-7px 0 0 6px}
-.studio-panel .issue-label {clear:both}
-.rd-connect-art {aspect-ratio:3.8;object-position:50% 60%}
-.rd-connect-art + .card-body {padding-top:22px}
-.rd-connect-art + .card-body .logo {margin-bottom:20px}
-.rd-missing {padding-block:36px 56px}
-.rd-missing .rd-art {margin-bottom:24px}
-.rd-missing .code {font-size:clamp(48px,10vw,76px)}
-@media(max-width:680px) {
-  .rd-dashboard .rd-art, .rd-profile-landscape .rd-art {aspect-ratio:3}
-  .rd-choices .opt .rd-art {margin-bottom:16px;aspect-ratio:2}
-}
-
 /* Newsstand thumbnail, using live issue number and month */
 .ns-edition .rd-thumbnail {
   display:block;
@@ -109,37 +61,20 @@
   .ns-edition {grid-template-columns:154px minmax(0,1fr) auto}
 }
 
-/* The reader's flexible art area leaves room for the current edition's
-   headlines, including the personalized empty-issue notice. */
+/* The reader uses a typographic cover with live issue titles. */
 .rd-type-cover {
-  padding:clamp(14px,2.4vw,32px);
-  background:#fffaf4;
+  padding:clamp(20px,3.5vw,46px);
+  background:#faf9f5;
 }
 .rd-type-cover > * {flex-shrink:0}
 .rd-cover-edition {text-align:center;letter-spacing:.1em}
 .rd-issue-logo {
   display:block;
-  width:min(86%,390px);
+  width:min(94%,480px);
   height:auto;
-  margin:12px auto;
+  margin:auto;
+  padding-block:clamp(22px,6vh,64px);
 }
-.rd-type-cover .rd-issue-art {
-  flex:1 0 0;
-  height:0;
-  min-height:clamp(148px,23vh,220px);
-  object-position:50% 54%;
-}
-.rd-cover-lines {padding-top:12px}
-.rd-cover-line {font-size:clamp(15px,1.38vw,20px);padding:9px 0;overflow-wrap:anywhere}
-.rd-cover-url {margin-top:12px}
-.rd-opening-sprig {width:clamp(84px,11vw,144px);margin:18px 0;flex-shrink:0}
-.rd-endpiece, .rd-article > .empty::before {
-  width:clamp(82px,10vw,128px);
-  margin:30px auto;
-}
-.rd-article > .empty::before {
-  content:"";
-  display:block;
-  aspect-ratio:3/2;
-  background:url(images/haze-olive.webp) center/contain no-repeat;
-}
+.rd-cover-lines {margin-top:0;padding-top:0}
+.rd-cover-line {font-size:clamp(16px,1.6vw,23px);padding:12px 0;overflow-wrap:anywhere}
+.rd-cover-url {margin-top:16px}
