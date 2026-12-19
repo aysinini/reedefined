@@ -20,3 +20,11 @@ jobs:
           code=$(curl -sS -o /dev/null --max-time 15 -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{}' 'https://gseuejqqwkdjkhxfxxwy.supabase.co/functions/v1/ada-editor')
           echo "Anonymous request returned $code"
           test "$code" = 401
+      - name: Confirm production is serving the tested writer assets
+        run: |
+          set -euo pipefail
+          for asset in editor-portal.html dashboard.html ada.js ada.css i18n.js images/ada-editor.webp privacy.html; do
+            curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "https://reedefined.app/$asset" -o "$RUNNER_TEMP/live"
+            cmp "$asset" "$RUNNER_TEMP/live"
+            echo "Production matches $asset"
+          done
