@@ -419,7 +419,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
           <button class="fol c-f${isFollowing ? ' on' : ''}" onclick="event.stopPropagation();toggleFollowNewsstand('${uid}',this)">${isFollowing ? t('disc.following') : t('disc.follow')}</button>
           <div class="c-n">${esc(u.name)}</div>
           ${u.bio ? `<div class="c-bio">"${esc(u.bio)}"</div>` : ''}
-          <div class="c-m">${u.count} article${u.count>1?'s':''}</div>
+          <div class="c-m">${u.count} <span data-i18n="${u.count===1?'ns.article_one':'ns.article_many'}">${t(u.count===1?'ns.article_one':'ns.article_many')}</span></div>
         </div>`;
     }).join('');
   }
