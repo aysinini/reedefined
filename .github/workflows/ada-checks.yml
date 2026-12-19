@@ -23,8 +23,17 @@ jobs:
       - name: Confirm production is serving the tested writer assets
         run: |
           set -euo pipefail
+          failed=0
           for asset in editor-portal.html dashboard.html ada.js ada.css i18n.js images/ada-editor.webp privacy.html; do
-            curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "https://reedefined.app/$asset" -o "$RUNNER_TEMP/live"
-            cmp "$asset" "$RUNNER_TEMP/live"
+            curl -fsSL --max-time 25 -H 'Cache-Control: no-cache' "https://reedefined.app/$asset?rd_release=736edd56" -o "$RUNNER_TEMP/live"
+            if ! cmp "$asset" "$RUNNER_TEMP/live"; then
+              echo "Mismatch on $asset"
+              if [[ "$asset" = *.html ]]; then
+                diff -U0 "$asset" "$RUNNER_TEMP/live" | head -n 10 | cut -c1-400 || true
+              fi
+              failed=1
+              continue
+            fi
             echo "Production matches $asset"
           done
+          exit "$failed"
