@@ -1,0 +1,74 @@
+/* In the Margins · archive, standalone articles and front-page listings */
+html[lang=de] .nl-text:not([lang=de]),
+html[lang=tr] .nl-text:not([lang=tr]),
+html:not([lang=tr]):not([lang=de]) .nl-text:not([lang=en]),
+.nl-section[hidden],.nl-section [hidden]{display:none!important}
+.nl-page,.nl-section{--line:#d8d8d0;--accent:#2f4d40;--soft:#565952;color:#171815;text-align:left;overflow-wrap:anywhere}
+.nl-page *,.nl-section *{box-sizing:border-box}
+.nl-page{margin:0;background:#fff;font:400 16px/1.6 var(--rd-sans)}
+.nl-width,.nl-home{max-width:1220px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
+.nl-page a,.nl-section a{color:inherit;text-decoration:none}
+.nl-page a:focus-visible,.nl-page button:focus-visible,.nl-section a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.nl-page a:hover,.nl-heading a:hover,.nl-list a:hover .nl-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.nl-top{border-bottom:1px solid var(--line)}
+.nl-top .nl-width,.nl-bottom,.nl-heading,.nl-after{display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap}
+.nl-top .nl-width{min-height:74px}
+.nl-logo img{display:block;width:clamp(112px,17vw,160px);height:auto}
+.nl-switch{display:flex}
+.nl-switch button{cursor:pointer;background:none;padding:0;border:0;min-width:40px;min-height:44px;font:500 13px var(--rd-sans);color:var(--soft)}
+.nl-switch [aria-pressed=true]{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.nl-bottom{margin-block:clamp(50px,7vw,94px) 24px;padding-top:20px;border-top:1px solid var(--line)}
+.nl-bottom a,.nl-more,.nl-back,.nl-after a{display:inline-flex;align-items:center;min-height:44px;gap:6px;font:500 14px/1.45 var(--rd-sans)}
+.nl-heading{align-items:flex-end;padding-bottom:22px;border-bottom:1px solid currentColor}
+.nl-heading h2{margin:0;font:400 clamp(32px,3.8vw,50px)/1.14 var(--rd-serif);letter-spacing:-.05em}
+.nl-home{padding-block:clamp(42px,5vw,76px)}
+.nl-discover,.nl-stand{margin-block:32px 54px}
+.nl-section .nl-more,.nl-page .nl-back,.nl-page .nl-after a{color:var(--accent)}
+.nl-credit{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:12px;color:var(--soft);font:400 13px/1.6 var(--rd-sans)}
+.nl-label{display:block;margin:0;color:var(--accent);font:600 11px/1.55 var(--rd-sans);letter-spacing:.115em;text-transform:uppercase}
+.nl-label [aria-hidden]{color:#938060;margin-inline:4px}
+.nl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(26px,4vw,64px);list-style:none;padding:0;margin:0}
+.nl-list li{position:relative;min-width:0;border-bottom:1px solid var(--line)}
+.nl-list a{display:block;height:100%;padding:28px 32px 30px 0}
+.nl-title{display:block;margin-top:12px;font:400 clamp(23px,2.4vw,32px)/1.25 var(--rd-serif);letter-spacing:-.035em;text-wrap:balance}
+.nl-deck{display:block;margin-top:12px;color:#434640;font:400 15px/1.65 var(--rd-sans);max-width:54ch}
+.nl-arrow{position:absolute;top:24px;right:2px;font:400 19px/1.4 var(--rd-sans);color:var(--accent)}
+.nl-home .nl-list,.nl-stand .nl-list{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+:is(.nl-home,.nl-stand) li:first-child{grid-row:span 2}
+:is(.nl-home,.nl-stand) li:first-child a{display:flex;flex-direction:column;justify-content:center}
+:is(.nl-home,.nl-stand) li:first-child .nl-title{font:italic 400 clamp(34px,3.7vw,50px)/1.17 var(--rd-serif);letter-spacing:-.05em;color:var(--accent);margin-top:20px}
+:is(.nl-home,.nl-stand) li:first-child .nl-deck{font-size:17px;margin-top:18px}
+:is(.nl-home,.nl-stand) li:not(:first-child) .nl-title,.nl-discover .nl-title{font-size:clamp(22px,2.1vw,28px)}
+.nl-archive .nl-front{text-align:center;padding:clamp(48px,6.5vw,92px) 0 42px;border-bottom:1px solid}
+.nl-front h1{max-width:22ch;margin:16px auto 18px;font:400 clamp(36px,5vw,64px)/1.13 var(--rd-serif);text-wrap:balance;letter-spacing:-.055em}
+.nl-archive .nl-front h1{margin-top:0;font-style:italic;font-size:clamp(42px,6vw,78px);color:var(--accent)}
+.nl-front p{margin:0 auto;max-width:54ch;color:#434640;font:400 clamp(17px,1.6vw,21px)/1.55 var(--rd-sans);text-wrap:balance}
+.nl-front .nl-credit{justify-content:center;margin-top:26px}
+.nl-story,.nl-after{max-width:900px;margin-inline:auto}
+.nl-story{padding-top:22px}
+.nl-story .nl-front{text-align:center;padding-block:clamp(28px,4vw,60px) 28px}
+.nl-body,.nl-sources{max-width:670px;margin-inline:auto;border-top:1px solid var(--line)}
+.nl-body{font:400 clamp(17px,1.5vw,19px)/1.85 var(--rd-serif);padding-block:14px 28px}
+.nl-body p{margin:1.15em 0}
+.nl-body aside{border-left:2px solid var(--accent);padding-left:clamp(18px,2.8vw,32px);margin-top:34px}
+.nl-body aside p{margin:8px 0 0;font-style:italic;color:var(--accent);line-height:1.7}
+.nl-body aside cite{font-style:normal}
+.nl-sources{padding-block:22px 40px}
+.nl-sources div{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px}
+.nl-sources a{padding:5px 0;font:500 14px/1.6 var(--rd-sans);text-decoration:underline;text-underline-offset:4px}
+.nl-after{border-top:1px solid;padding-block:28px;align-items:flex-start}
+.nl-after a:last-child{display:block;text-align:right;max-width:60%}
+.nl-after .nl-title{font-size:clamp(21px,2.2vw,29px);margin-top:8px}
+@media(min-width:1060px){.nl-discover .nl-list{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}.nl-discover .nl-list a{padding-right:8px}.nl-discover .nl-arrow{display:none}.nl-discover .nl-title{font-size:23px}}
+@media(max-width:720px){
+ .nl-list,.nl-home .nl-list,.nl-stand .nl-list{grid-template-columns:minmax(0,1fr)}
+ .nl-heading{display:block;padding-bottom:6px}.nl-credit{display:grid;gap:2px}
+ .nl-list a{padding:23px 20px 24px 0}.nl-arrow{top:18px}
+ :is(.nl-home,.nl-stand) li:first-child{grid-row:auto}
+ :is(.nl-home,.nl-stand) li:first-child .nl-title{font-size:30px}
+ :is(.nl-home,.nl-stand) li:first-child .nl-deck{font-size:15px}
+ .nl-after{display:grid;gap:24px}.nl-after a:last-child{text-align:left;max-width:100%}
+ .nl-top .nl-width{gap:4px;min-height:64px}.nl-switch button{min-width:36px}
+ .nl-body{line-height:1.78}.nl-story{padding-top:8px}
+ .nl-front h1{font-size:clamp(32px,8.5vw,44px)}
+}
