@@ -381,7 +381,7 @@ function safeUrl(u){ const s=(u||'').toString().trim(); return /^https?:\/\//i.t
   if(role!=='contrib'){ location.href='newsstand.html'; return; }
 
   function applyEditorUI(){
-    window.initAda?.(sb, session.user.id);
+
     loadPublicationCalendar(sb, true).then(edition => {
       if(!edition) document.querySelector('.il-text').textContent = t('pub.unavailable');
     });
@@ -391,6 +391,9 @@ function safeUrl(u){ const s=(u||'').toString().trim(); return /^https?:\/\//i.t
     const avName=document.getElementById('av-menu-name');
     if(avName) avName.textContent=name||session.user?.email||'';
     window.__sbSignOut=async()=>{await sb.auth.signOut();location.href='index.html';};
+    const mountAda = () => window.initAda?.(sb, session.user.id);
+    if (window.initAda) mountAda();
+    else window.addEventListener('load', mountAda, {once:true});
   }
 
   async function applyAdminUI(){
@@ -635,7 +638,7 @@ body{background:#fff}
       <span class="ada-hello" data-ada="welcome"></span>
       <span class="ada-link" data-ada="open"></span>
     </button>
-    <dialog id="ada" aria-labelledby="ada-heading" autocomplete="off">
+    <dialog id="ada" aria-labelledby="ada-heading">
       <header>
         <img src="images/ada-editor.webp" alt="" width="58" height="58">
         <div><h2 id="ada-heading">Ada</h2><p data-ada="role"></p></div>
@@ -927,7 +930,7 @@ function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'
   document.fonts?.ready.then(fit);
   new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
-document.querySelectorAll('textarea:not(#ada textarea)').forEach(t=>{autoResize(t);t.addEventListener('input',()=>autoResize(t))});
+document.querySelectorAll('textarea:not([id^="ada-"])').forEach(t=>{autoResize(t);t.addEventListener('input',()=>autoResize(t))});
 
 // ── AUTO CAPITALIZE ──
 // Capitalize first letter of text and after . ! ?

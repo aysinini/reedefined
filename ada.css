@@ -12,6 +12,15 @@
   margin-bottom:22px; align-items:center; cursor:pointer;
 }
 .ada-intro:hover{border-color:#a78673}
+.ada-intro>span{min-width:0}
+#ada-form, #ada-fields, #ada-scroll, #ada select{min-width:0;max-width:100%}
+#ada #ada-scroll{scroll-behavior:auto}
+#ada button:focus-visible{outline-offset:1px}
+#ada-form textarea{box-sizing:border-box}
+@media(min-width:951px) and (max-width:1120px){
+  .topbar{flex-wrap:wrap}
+  .tb-right{flex-wrap:wrap;flex-shrink:1}
+}
 .ada-intro img, .ada-mobile img, #ada header img{border-radius:50%;display:block}
 .ada-intro strong, #ada h2{display:block;font:italic 30px/1.1 var(--rd-serif);letter-spacing:-.04em}
 .ada-intro small, #ada header p{display:block;font-size:12px;margin-top:3px;color:#565650}

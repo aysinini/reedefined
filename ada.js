@@ -231,6 +231,7 @@
       $('selection').hidden = !part;
       $('selection').querySelector('blockquote').textContent = part?.text || '';
       if (part && $('task').value === 'ideas') $('task').value = 'review';
+      if (part && !busy()) inform('');
       refresh();
     }
     $('forget-selection').onclick = () => attach(null);
@@ -351,7 +352,18 @@
       if (event === 'SIGNED_OUT' || (session && session.user.id !== writer)) leave();
     });
     window.addEventListener('pagehide', leave);
-    window.addEventListener('pageshow', event => {if (event.persisted) location.reload();});
+    window.addEventListener('pageshow', async event => {
+      if (!event.persisted) return;
+      const {data:{session}} = await client.auth.getSession();
+      if (session?.user.id !== writer) { location.replace('portal.html'); return; }
+      active = true;
+      $('remember').checked = false;
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) { $('preference').value = saved.slice(0,400); $('remember').checked = true; }
+      } catch { inform('storage'); }
+      hint(); openers.forEach(b => b.hidden = false);
+    });
 
 
     function add(parent,tag,text) {
@@ -367,7 +379,7 @@
       add(turn,'strong','Ada');
       add(turn,'p',answer.reply).lang = language;
       const proposed = answer.replacement;
-      if (proposed?.trim() && proposed !== part?.text) {
+      if (part && proposed?.trim() && proposed !== part.text) {
         const card = add(turn,'div','');
         card.className = 'ada-suggestion';
         label(add(card,'b',''),'proposal');
@@ -406,7 +418,9 @@
       const custom = $('question').value.trim(), note = $('note').value.trim();
       const last = $('include').checked ? previous : '';
       const part = selection;
-      if (!custom && (['chat','adapt'].includes(task) || (!note && !part && !images.length && !last))) return inform('empty');
+      if (!custom && (['chat','adapt'].includes(task) || (!note && !part && !images.length && !last))) {
+        revoke(); inform('empty'); $('question').focus(); return;
+      }
       if (['copy','review','adapt','evidence'].includes(task) && !part && !note && !custom) return inform('need');
       const message = custom || t('prompts')[task];
       const id = ++generation;
