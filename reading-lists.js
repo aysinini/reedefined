@@ -148,6 +148,30 @@
   const grid = make('div','rl-grid');
   grid.append(library.box,music.box);
   section.replaceChildren(grid);
+  // The notes preview above us arrives asynchronously. Preserve direct links
+  // through that layout change unless the reader has already taken control.
+  const hash = window.location?.hash;
+  const preview = document.querySelector('#notes .nl-list');
+  if (preview && !preview.childElementCount && ['#lists','#literature','#music'].includes(hash)) {
+    const stop = new AbortController();
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      requestAnimationFrame(() => {
+        if (!stop.signal.aborted && window.location.hash === hash) {
+          document.getElementById(hash.slice(1))?.scrollIntoView({block:'start',behavior:'instant'});
+        }
+        stop.abort();
+      });
+    });
+    observer.observe(preview,{childList:true,attributes:true,attributeFilter:['hidden']});
+    for (const event of ['pointerdown','wheel','keydown','touchstart','pagehide']) {
+      window.addEventListener(event,() => {
+        observer.disconnect();
+        stop.abort();
+      },{signal:stop.signal,passive:true});
+    }
+  }
+
   window.filterReadingLists = category => {
     const all = category === 'all' || category === 'culture';
     library.box.hidden = !all && category !== 'literature';
