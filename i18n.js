@@ -152,6 +152,7 @@ const TRANSLATIONS = {
 
     // Dashboard
     'dash.eyebrow': 'My Dashboard',
+    'dash.ada': 'Ask Ada',
     'dash.h1': "Your writer's desk",
     'dash.published': 'Published',
     'pub.none': "No columns in this issue yet.",
@@ -949,6 +950,7 @@ const TRANSLATIONS = {
 
     // Dashboard
     'dash.eyebrow': 'Mein Dashboard',
+    'dash.ada': 'Ada fragen',
     'dash.h1': 'Dein Schreibtisch',
     'dash.published': 'Veröffentlicht',
     'pub.none': "Noch keine Beiträge in dieser Ausgabe.",
@@ -1736,6 +1738,7 @@ const TRANSLATIONS = {
     'adv.formats': 'Reklam seçeneklerini inceleyin',
     'adv.send': 'Bilgi isteyin →',
     'dash.eyebrow': 'Yazar paneli',
+    'dash.ada': 'Ada’ya danış',
     'dash.h1': 'Yazılarım',
     'dash.published': 'Yayımlananlar',
     'pub.none': "Bu sayıda henüz yazı yok.",

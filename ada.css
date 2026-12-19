@@ -1,0 +1,113 @@
+/* Ada shares the desk rail on wide screens and becomes a dialog on phones. */
+#ada [hidden], [data-ada-open][hidden], #ada-pick[hidden]{display:none!important}
+.ada-intro, #ada {
+  --wine:#81362c; --pale:#f8f2e7;
+  font:14px/1.5 var(--desk-sans); color:#21354a;
+  background:var(--sheet); border:1px solid #dcd5c6;
+  box-shadow:1px 3px 4px #73591b12,2px 8px 18px #73591b0f;
+  text-align:left; width:100%; overflow-wrap:anywhere;
+}
+.ada-intro{
+  display:grid; grid-template-columns:70px 1fr; gap:13px 15px; padding:20px;
+  margin-bottom:22px; align-items:center; cursor:pointer;
+}
+.ada-intro:hover{border-color:#a78673}
+.ada-intro>span{min-width:0}
+#ada-form, #ada-fields, #ada-scroll, #ada select{min-width:0;max-width:100%}
+#ada #ada-scroll{scroll-behavior:auto}
+#ada button:focus-visible{outline-offset:1px}
+#ada-form textarea{box-sizing:border-box}
+@media(min-width:951px) and (max-width:1120px){
+  .topbar{flex-wrap:wrap}
+  .tb-right{flex-wrap:wrap;flex-shrink:1}
+}
+.ada-intro img, .ada-mobile img, #ada header img{border-radius:50%;display:block}
+.ada-intro strong, #ada h2{display:block;font:italic 30px/1.1 var(--rd-serif);letter-spacing:-.04em}
+.ada-intro small, #ada header p{display:block;font-size:12px;margin-top:3px;color:#565650}
+.ada-hello, .ada-link{grid-column:1/-1}
+.ada-hello, #ada h3{font:400 22px/1.3 var(--rd-serif);letter-spacing:-.035em;text-wrap:balance}
+.ada-link{font-weight:600;color:var(--wine);font-size:13px}
+.ada-link::after{content:" →"}
+.ada-mobile{display:none}
+#ada-pick{background:#81362c;text-transform:none;font-size:13px;letter-spacing:0}
+#ada-pick:not([hidden]){display:block}
+#ada[open]{scroll-margin-top:118px;display:flex;flex-direction:column;position:sticky;inset:auto;top:98px;margin:0;
+  max-width:100%;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow:hidden}
+.ada-on .studio-panel,.ada-on .ada-intro{display:none}
+@media(min-width:951px){
+  .layout.ada-on{grid-template-columns:minmax(0,1fr) clamp(350px,32vw,420px);gap:clamp(24px,3vw,48px)}
+}
+#ada header{display:flex;align-items:center;gap:14px;padding:14px 20px;
+  border-bottom:1px solid #dcd5c6;background:#fbf6e9}
+#ada-scroll{min-height:0;overscroll-behavior:contain;overflow:auto;padding:20px;scroll-padding:18px}
+#ada h3{font-size:25px;margin-bottom:9px}
+#ada-start p{font-size:14px;line-height:1.55;color:#404b51}
+#ada-start, #ada-log:not(:empty){border-bottom:1px solid #dcd5c6;margin-bottom:16px;padding-bottom:16px}
+#ada fieldset{border:none;min-width:0}
+#ada label, #ada summary{display:block;font-weight:600;font-size:13px}
+#ada button, #ada summary{cursor:pointer;color:var(--wine)}
+#ada button{border:none;background:none;min-height:36px;font:600 13px var(--desk-sans);text-align:left}
+#ada button:hover:not(:disabled), #ada summary:hover{text-decoration:underline;text-underline-offset:3px}
+#ada button:disabled{opacity:.58;cursor:default}
+#ada #ada-close{margin-left:auto;font:26px/1 var(--desk-sans);text-align:center;min-width:40px;color:var(--ink)}
+#ada textarea,#ada select{display:block;background:white;width:100%;border:1px solid #cdc9bf;
+  border-radius:4px;padding:10px;font:14px/1.5 var(--desk-sans);color:var(--ink);
+  margin:7px 0;resize:vertical}
+#ada select{min-height:44px}
+#ada textarea::placeholder{color:#656865;opacity:1}
+#ada .ada-fine,#ada #ada-state{font-size:12px;line-height:1.6;color:#525854}
+#ada .ada-tools{display:flex;flex-wrap:wrap;gap:6px;margin-block:12px}
+#ada .ada-tools button,.ada-suggestion button:first-of-type{border:1px solid #d7cebe;
+  background:#fbf6e9;border-radius:4px;padding:8px 10px;color:#64362c}
+#ada-photos{display:flex;flex-wrap:wrap;gap:8px}
+#ada-photos img{display:block;max-width:84px;height:68px;object-fit:contain;background:#f3f3f0}
+#ada-reference,#ada-selection, .ada-suggestion{margin:10px 0;padding:12px;background:#f4f2e9;border-left:2px solid #af765d}
+#ada blockquote{margin:7px 0;white-space:pre-wrap;max-height:145px;overflow:auto}
+#ada-reference button+input+button,.ada-suggestion button+button{margin-left:14px}
+#ada summary{display:list-item;padding:9px 0}
+#ada details{border-block:1px solid #e1dbcc;margin:14px 0}
+#ada label.ada-check{display:flex;align-items:flex-start;gap:9px;font-weight:400;cursor:pointer;margin-block:12px}
+#ada input[type=checkbox]{accent-color:#213956;flex-shrink:0;width:17px;height:17px;margin-top:1px}
+#ada #ada-send{background:#213956;border-radius:4px;color:#fff;text-align:center;width:100%;min-height:44px;font-size:14px}
+#ada #ada-send:not(:disabled):hover{background:#122c48;text-decoration:none}
+#ada #ada-state:not(:empty){font-size:14px;color:#803529;margin-top:14px}
+#ada #ada-clear{font-size:12px;font-weight:500;display:block;margin:7px auto 0}
+#ada-log article+article{border-top:1px solid var(--rule);padding-top:16px;margin-top:16px}
+#ada-log p{white-space:pre-wrap;line-height:1.65}
+#ada-log .ada-user{color:#53606b;font-size:13px;margin:0 0 12px;border-left:2px solid #c7bca9;padding-left:10px}
+#ada-log strong{font:italic 20px var(--rd-serif);color:var(--wine)}
+#ada :focus-visible,[data-ada-open]:focus-visible{outline:2px solid #325b71;outline-offset:2px}
+@media(max-width:950px){
+  .ada-intro{display:none}
+  .ada-mobile{display:flex;gap:6px;align-items:center;cursor:pointer;color:#81362c;
+    background:transparent;border:none;font:italic 20px var(--rd-serif);min-height:44px;margin-left:auto;padding-left:12px}
+  .layout.ada-on{gap:0}
+  #ada[open]{position:fixed;inset:0;margin:auto;max-width:min(100vw,490px);
+    height:min(850px,100vh);max-height:100vh;height:min(850px,100dvh);max-height:100dvh;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  #ada::backdrop{background:#172d4155}
+  body:has(#ada[open]){overflow:hidden}
+  #ada select,#ada textarea{font-size:16px}
+  #ada button,#ada summary{min-height:44px}
+  #ada header{padding:10px 16px}
+  #ada-scroll{padding:18px 20px}
+}
+@media(max-height:500px) and (min-width:951px){
+  #ada[open]{position:relative;top:0;max-height:none}
+}
+
+@media(min-width:951px) and (min-height:755px){
+  .layout:not(.ada-on) .desk-rail{align-self:start;position:sticky;top:104px}
+  .layout:not(.ada-on) .studio-panel{position:static}
+}
+@media(min-width:951px) and (max-width:1120px){
+  .layout:not(.ada-on) .desk-rail,#ada[open]{top:128px}
+  #ada[open]{max-height:calc(100dvh - 144px)}
+}
+@media(max-width:540px){
+  #ada-scroll{padding:14px 18px}
+  #ada h3{font-size:23px}
+  #ada-start{margin-bottom:12px;padding-bottom:12px}
+  #ada .ada-tools{margin:8px 0}
+  #ada details{margin:10px 0}
+}
