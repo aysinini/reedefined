@@ -222,14 +222,6 @@ a{color:inherit;text-decoration:none}
 .dl-bar{height:2px;background:var(--teal-l);margin-top:10px}
 .dl-fill{height:100%;background:var(--teal);width:55%}
 
-/* AI hint */
-.ai-hint{background:var(--bg2);border-left:2px solid var(--teal);padding:12px 14px}
-.ai-badge{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:6px;display:flex;align-items:center;gap:5px}
-.ai-dot{width:4px;height:4px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite}
-.ai-text{font-family:var(--H);font-size:13px;color:var(--mid);line-height:1.55;margin-bottom:8px}
-.ai-btn{font-family:var(--H);font-size:12px;font-weight:700;color:var(--teal);background:none;border:1px solid rgba(74,102,112,.35);padding:5px 11px;border-radius:20px;cursor:pointer;transition:all .15s}
-.ai-btn:hover{background:var(--teal);color:#fff}
-
 /* Preview strip */
 .preview-strip{margin-top:auto;padding-top:24px}
 .prev-card{border:1px solid var(--rule);overflow:hidden}
@@ -389,6 +381,7 @@ function safeUrl(u){ const s=(u||'').toString().trim(); return /^https?:\/\//i.t
   if(role!=='contrib'){ location.href='newsstand.html'; return; }
 
   function applyEditorUI(){
+    window.initAda?.(sb, session.user.id);
     loadPublicationCalendar(sb, true).then(edition => {
       if(!edition) document.querySelector('.il-text').textContent = t('pub.unavailable');
     });
@@ -548,6 +541,8 @@ body{background:#fff}
 @media(max-width:640px){.topbar{padding:10px 14px}.tb-btn{padding:8px 10px;font-size:12px}.title-input{font-size:34px}.body-area{font-size:18px}.studio-panel{padding:16px}}
 </style>
 <link rel="stylesheet" href="writing-desk.css">
+<link rel="stylesheet" href="ada.css">
+<script src="ada.js" defer></script>
 </head>
 <body>
 
@@ -591,6 +586,7 @@ body{background:#fff}
     <div class="sheet-heading">
       <span class="tb-issue" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</span>
       <span class="sheet-rule" aria-hidden="true"></span>
+      <button class="ada-mobile" type="button" data-ada-open aria-expanded="false" aria-controls="ada" hidden><img src="images/ada-editor.webp" width="36" height="36" alt="">Ada</button>
     </div>
     <!-- Title -->
     <textarea class="title-input" id="col-title" placeholder="Your column title…" rows="1" oninput="autoResize(this)" data-i18n-placeholder="ep.title_ph"></textarea>
@@ -621,6 +617,7 @@ body{background:#fff}
     <!-- Body -->
     <div class="body-wrap">
       <div class="body-area" id="col-body" role="textbox" aria-multiline="true" aria-label="Article body" contenteditable="true" data-placeholder="Start writing. This is your column, your voice is the whole point." data-i18n-placeholder="ep.body_ph"></div>
+      <button id="ada-pick" class="link-selection-btn" type="button" onmousedown="event.preventDefault()" hidden>Ada</button>
       <button class="link-selection-btn" id="link-selection-btn" onmousedown="event.preventDefault()" onclick="linkSelectedText()" data-i18n="ep.link_selected">🔗 Link</button>
     </div>
 
@@ -632,6 +629,74 @@ body{background:#fff}
 
 
   <aside class="desk-rail" aria-labelledby="studio-settings">
+    <button type="button" class="ada-intro" data-ada-open aria-controls="ada" aria-expanded="false" hidden>
+      <img src="images/ada-editor.webp" width="70" height="70" alt="">
+      <span><strong>Ada</strong><small data-ada="role"></small></span>
+      <span class="ada-hello" data-ada="welcome"></span>
+      <span class="ada-link" data-ada="open"></span>
+    </button>
+    <dialog id="ada" aria-labelledby="ada-heading" autocomplete="off">
+      <header>
+        <img src="images/ada-editor.webp" alt="" width="58" height="58">
+        <div><h2 id="ada-heading">Ada</h2><p data-ada="role"></p></div>
+        <button type="button" id="ada-close" data-ada-label="close">×</button>
+      </header>
+      <div id="ada-scroll" tabindex="0">
+        <section id="ada-start">
+          <h3 data-ada="welcome"></h3>
+          <p data-ada="intro"></p>
+        </section>
+        <div id="ada-log" role="log" aria-live="polite"></div>
+        <form id="ada-form" autocomplete="off">
+          <fieldset id="ada-fields">
+            <label for="ada-task" data-ada="task"></label>
+            <select id="ada-task">
+              <option value="ideas" data-ada="ideas"></option>
+              <option value="chat" data-ada="chat"></option>
+              <option value="review" data-ada="review"></option>
+              <option value="copy" data-ada="copy"></option>
+              <option value="titles" data-ada="titles"></option>
+              <option value="adapt" data-ada="adapt"></option>
+              <option value="evidence" data-ada="evidence"></option>
+            </select>
+            <textarea id="ada-question" rows="3" maxlength="2400" data-ada-label="question"></textarea>
+            <p class="ada-fine" id="ada-tip" data-ada="tip"></p>
+            <div class="ada-tools">
+              <button type="button" id="ada-photo" data-ada="photo"></button>
+              <input id="ada-files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              <button type="button" id="ada-notes" data-ada="notes" aria-expanded="false" aria-controls="ada-reference"></button>
+              <button type="button" id="ada-body" data-ada="body"></button>
+            </div>
+            <div id="ada-photos"></div>
+            <div id="ada-reference" hidden>
+              <label for="ada-note" data-ada="noteLabel"></label>
+              <textarea rows="4" id="ada-note" maxlength="4000"></textarea>
+              <button type="button" id="ada-txt" data-ada="txt"></button>
+              <input id="ada-file" type="file" accept=".txt,text/plain" hidden>
+              <button type="button" id="ada-forget-note" data-ada="remove"></button>
+            </div>
+            <div id="ada-selection" hidden>
+              <label data-ada="excerpt"></label>
+              <blockquote></blockquote>
+              <button id="ada-forget-selection" type="button" data-ada="remove"></button>
+            </div>
+            <details id="ada-settings">
+              <summary data-ada="settings"></summary>
+              <label for="ada-preference" data-ada="preference"></label>
+              <textarea rows="2" id="ada-preference" maxlength="400"></textarea>
+              <label class="ada-check"><input id="ada-remember" type="checkbox"><span data-ada="remember"></span></label>
+              <button type="button" id="ada-erase" data-ada="erase"></button>
+            </details>
+            <label class="ada-check" id="ada-follow" hidden><input type="checkbox" id="ada-include"><span data-ada="include"></span></label>
+            <p class="ada-fine" id="ada-notice" data-ada="notice"></p>
+            <label class="ada-check"><input id="ada-consent" type="checkbox" required><span data-ada="consent"></span></label>
+            <button type="submit" id="ada-send" data-ada="send" disabled></button>
+          </fieldset>
+        </form>
+        <p id="ada-state" role="status" aria-live="polite"></p>
+        <button type="button" id="ada-clear" data-ada="clear"></button>
+      </div>
+    </dialog>
     <div class="studio-panel">
       <h2 id="studio-settings">Publication</h2>
     <div class="issue-label">
@@ -862,7 +927,7 @@ function autoResize(el){el.style.height='auto';el.style.height=el.scrollHeight+'
   document.fonts?.ready.then(fit);
   new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
-document.querySelectorAll('textarea').forEach(t=>{autoResize(t);t.addEventListener('input',()=>autoResize(t))});
+document.querySelectorAll('textarea:not(#ada textarea)').forEach(t=>{autoResize(t);t.addEventListener('input',()=>autoResize(t))});
 
 // ── AUTO CAPITALIZE ──
 // Capitalize first letter of text and after . ! ?
@@ -1581,17 +1646,6 @@ function previewLink(url){
 
 // Spotify import placeholder
 function importSpotify(){alert('Spotify connected. In production this pulls your recent playlists.')}
-
-// AI hints
-const hints=[
-  '"Your column has strong voice. Add a pull quote to anchor the cinema section."',
-  
-  '"Your readers loved your music section last issue — add a playlist this month."',
-  '"A photo block would make your food writing more vivid."',
-  '"Ready to submit? You\'re at 40% — add one more block and you\'re there."'
-];
-let hi=0;
-function nextHint(){hi=(hi+1)%hints.length;document.getElementById('ai-text').textContent=hints[hi]}
 
 // Modal backdrop
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});

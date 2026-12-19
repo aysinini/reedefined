@@ -11,7 +11,7 @@ rm -rf www
 mkdir -p www
 
 cp ./*.html www/
-cp ./*.js www/
+cp ./*.js ./*.css ./*.svg www/
 cp manifest.json www/
 cp -R images www/images
 
