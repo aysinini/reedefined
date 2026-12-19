@@ -1,31 +1,8 @@
-/* Haze watercolors. Keep artwork separate from the translated text. */
-.rd-watercolor {
-  display:block;
-  width:100%;
-  min-width:0;
-  height:auto;
-  object-fit:cover;
-  background:#fff6e9;
-}
-
-/* The editor's letter and the invitation to writers. */
+/* Single-column editorials keep long paragraphs at reading width. */
 .rd-letter {
-  display:grid;
-  grid-template-areas:"heading art" "copy art";
-  grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);
-  grid-template-rows:auto 1fr;
-  align-items:start;
-  column-gap:clamp(36px,6vw,88px);
-  max-width:1260px;
-  padding:clamp(36px,5vw,72px) clamp(24px,5vw,64px) 96px;
+  max-width:740px;
+  padding:clamp(36px,5vw,68px) clamp(24px,5vw,44px) 96px;
 }
-.rd-letter--writer {
-  grid-template-areas:"art heading" "art copy";
-  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
-}
-.rd-letter header {grid-area:heading}
-.rd-letter .rd-watercolor {grid-area:art}
-.rd-letter-copy {grid-area:copy}
 .rd-letter h1 {
   font-size:clamp(34px,3.8vw,52px);
   line-height:1.13;
@@ -42,69 +19,34 @@
   background:#fbf6ed;
   border-left:2px solid #d6aa8b;
 }
-@media(min-width:821px) and (min-height:830px) {
-  .rd-letter .rd-watercolor {
-    position:sticky;
-    top:calc(88px + env(safe-area-inset-top));
-  }
-}
 @media(max-width:820px) {
-  .rd-letter {
-    grid-template-areas:"heading" "art" "copy";
-    grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto;
-    max-width:640px;
-    padding:32px clamp(20px,5vw,36px) 64px;
-  }
+  .rd-letter {padding:32px clamp(20px,5vw,36px) 64px}
   .rd-letter h1 {margin-bottom:22px}
-  .rd-letter .rd-watercolor {
-    aspect-ratio:9 / 10;
-    margin-bottom:26px;
-  }
 }
 
-/* Discover keeps the search and filters immediately below its opening spread. */
-.hero.rd-directory {padding-top:clamp(24px,3.5vw,52px)}
-.rd-directory .hero-top {
-  grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
-  align-items:center;
-  gap:clamp(24px,4vw,60px);
-  margin-bottom:clamp(24px,3.5vw,52px);
+/* Discover */
+.hero.rd-directory {padding-top:clamp(28px,4vw,60px)}
+.rd-directory .hero-top {display:block;margin-bottom:clamp(24px,3.5vw,52px)}
+.rd-directory .hero-top > div {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  align-items:end;
+  column-gap:clamp(24px,4vw,60px);
 }
-.rd-directory .hero-h1 {
-  font-size:clamp(38px,4.7vw,68px);
-  text-wrap:balance;
-}
+.rd-directory .hero-eyebrow {grid-column:1/-1}
+.rd-directory .hero-h1 {font-size:clamp(38px,4.7vw,68px);text-wrap:balance;margin:0}
 @media(max-width:760px) {
-  .rd-directory .hero-top {grid-template-columns:minmax(0,1fr);gap:20px}
-  .rd-directory .rd-watercolor {
-    aspect-ratio:2 / 1;
-    object-position:50% 40%;
-  }
+  .rd-directory .hero-top > div {display:block}
+  .rd-directory .hero-h1 {margin-bottom:16px}
   .rd-directory .hero-sub {font-size:15px;line-height:1.55}
 }
 
-/* Sign-in and registration share a single illustration in every form state. */
-.rd-entry {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(320px,392px);
-  align-items:start;
-  gap:clamp(36px,6vw,88px);
-  max-width:1080px;
-  margin:auto;
-  padding:clamp(36px,4vw,64px) clamp(24px,5vw,64px) 72px;
-}
-.rd-entry .main {min-width:0;margin:0;padding:0}
+/* Sign-in, registration and account recovery */
+.rd-entry .main {padding-block:clamp(32px,5vw,64px) 64px}
 .rd-entry .main-sub {overflow-wrap:anywhere;line-height:1.5}
 @media(max-width:820px) {
-  .rd-entry {display:block;max-width:448px;padding:32px 20px 56px}
-  .rd-entry .rd-watercolor {
-    float:right;
-    width:24%;
-    margin:0 0 20px 16px;
-  }
   .rd-entry .main-sub {margin-bottom:22px}
-  .rd-entry .rule {clear:both;margin-bottom:20px}
+  .rd-entry .rule {margin-bottom:20px}
 }
 @media(max-width:560px) {
   .topbar {padding-inline:14px;column-gap:10px}

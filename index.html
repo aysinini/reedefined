@@ -252,47 +252,33 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <link rel="stylesheet" href="editorial-design.css">
 <style id="rd-home-v2">
 .hero{padding:clamp(36px,6vw,88px) 0;background:#f7f7f5}
-.hero-inner{max-width:1440px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,90px);align-items:center}
-.hero-h1{font-size:clamp(38px,5.5vw,86px);letter-spacing:-.055em;line-height:1.04;overflow-wrap:break-word}
+.hero-inner{
+  max-width:1376px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+  align-items:center;gap:clamp(32px,5.5vw,86px)
+}
+.hero-h1{font-size:clamp(38px,5.15vw,76px);letter-spacing:-.055em;line-height:1.04;overflow-wrap:break-word}
 .hero-h1 span{color:#111!important}.hero-h1 span:last-child{font-style:italic}
 .hero-eyebrow,.hero-cta-label{font:500 12px/1.5 var(--S);letter-spacing:.1em;color:#626262}
-.hero-bottom{display:block;margin-top:30px;padding-top:24px}.hero-sub{border:0;padding:0;max-width:560px;font-size:16px;line-height:1.75}.hero-cta-side{padding:24px 0 0}.hero-cta-btns{flex-wrap:wrap}
+.hero-bottom{display:block;margin:0;padding:0;border:0;min-width:0}.hero-sub{border:0;padding:0;max-width:560px;font-size:16px;line-height:1.75}.hero-cta-side{padding:24px 0 0}.hero-cta-btns{flex-wrap:wrap}
 .rd-cover-stage{
-  display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;
-  min-width:0;width:100%;max-width:480px;max-width:clamp(380px,54svh,480px);
-  justify-self:center;text-decoration:none;color:var(--ink)
+  display:flex;align-items:center;gap:14px;min-height:44px;
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);
+  font:500 14px/1.5 var(--S);text-decoration:none;color:var(--ink)
 }
-.rd-cover-art{
-  grid-column:1/-1;position:relative;aspect-ratio:3/4;overflow:hidden;
-  background:#fff6e9;color:#372e25;container-type:inline-size;
-  box-shadow:0 1px 3px #5239180c,0 12px 30px -14px #52391838
-}
-.rd-cover-painting{display:block;width:100%;height:100%;object-fit:cover}
-.rd-cover-masthead{position:absolute;inset:2.9% 5.2% auto}
-.rd-cover-masthead img{display:block;width:100%;height:auto;margin-top:3.4%;opacity:.91}
-.rd-cover-folio{
-  display:flex;align-items:center;gap:4%;padding:0 1.8%;
-  font:500 10px/1.2 var(--S);font-size:clamp(9px,2.4cqi,12px);
-  text-transform:uppercase;letter-spacing:.15em;white-space:nowrap
-}
-.rd-cover-rule{flex:1;height:1px;background:currentColor;opacity:.32}
-.rd-cover-caption,.rd-cover-arrow{font:400 14px/1.4 var(--S);color:var(--mid)}
+.rd-cover-stage:hover .rd-cover-caption{text-decoration:underline;text-underline-offset:4px}
+.rd-cover-folio{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;color:var(--mid);font-size:13px}
+.rd-cover-caption{margin-left:auto}
 .rd-cover-arrow{font-size:18px}
 .rd-cover-stage:focus-visible{outline:2px solid currentColor;outline-offset:6px}
 .manifesto{background:#111;color:#fff;padding:clamp(60px,9vw,120px) 0}.manifesto .m-label,.manifesto .m-text{color:#fff}.m-text{font-size:clamp(24px,3vw,40px);line-height:1.5}.how-n{font-weight:400;color:#111;font-style:italic}.how-t{font-weight:400;font-size:24px}.contrib-card{border:0;border-top:1px solid #111;background:#f7f7f5}.cc-quote{border:0;padding:0;font-style:italic}.cta{background:#f7f7f5}.footer-logo img{filter:invert(1)}
 .fade{opacity:1;transform:none}.fade.in{opacity:1;transform:none}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .rd-cover-art{transition:transform .35s ease}
-  .rd-cover-stage:hover .rd-cover-art{transform:translateY(-3px)}
-}
-@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.rd-cover-stage{max-width:480px;width:100%;margin:auto}.hero-h1 br{display:none}.hero-h1 span{display:inline}.hero-h1 span:not(:last-child)::after{content:" "}}
+@media(max-width:850px){.hero-inner{grid-template-columns:minmax(0,1fr);max-width:720px;gap:24px}.hero-sub{max-width:none}.hero-h1 br{display:none}.hero-h1 span{display:inline}.hero-h1 span:not(:last-child)::after{content:" "}}
 @media(max-width:640px){.hero-cta-btns{align-items:stretch}.nav-logo .rd-brand-wordmark{width:112px!important}.nav-inner{gap:6px}.nav-right>div{margin-right:0!important}.hero-h1{font-size:clamp(36px,9vw,56px)}}
 @media(max-width:850px){
   .hero{padding-block:24px}
-  .hero-inner{row-gap:22px;grid-template-columns:minmax(0,1fr)}
-  .rd-cover-stage{grid-row:1;width:246px;width:clamp(196px,31svh,288px);max-width:90%;row-gap:8px}
   .hero-eyebrow{margin-bottom:14px}
-  .hero-bottom{margin-top:20px;padding-top:18px}
+  .hero-h1{margin-bottom:0;text-wrap:balance}
+  .rd-cover-folio{column-gap:8px;font-size:12px}
 }
 </style>
 </head>
@@ -331,8 +317,9 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <section class="hero">
   <div class="hero-inner">
     <div class="rd-hero-copy">
-    <div class="hero-eyebrow" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</div>
-    <h1 class="hero-h1"><span data-i18n="idx.hero_h1_1">The magazine</span><br><span data-i18n="idx.hero_h1_2">shaped by the</span><br><span style="color:var(--teal)" data-i18n="idx.hero_h1_3">people you follow.</span></h1>
+      <div class="hero-eyebrow" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</div>
+      <h1 class="hero-h1"><span data-i18n="idx.hero_h1_1">The magazine</span><br><span data-i18n="idx.hero_h1_2">shaped by the</span><br><span style="color:var(--teal)" data-i18n="idx.hero_h1_3">people you follow.</span></h1>
+    </div>
     <div class="hero-bottom">
       <p class="hero-sub" data-i18n="idx.hero_sub">Every month, a personalised issue assembled from the writers, critics and creators you choose to follow. No algorithm. No feed. Just the people whose taste you trust, in one place, once a month.</p>
       <div class="hero-cta-side">
@@ -343,22 +330,15 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         </div>
         <div class="hero-free" data-i18n="idx.free_line">Free to read. Free to follow.</div>
       </div>
+      <a class="rd-cover-stage" href="newsstand.html">
+        <span class="rd-cover-folio">
+          <span>Nº <span data-issue-date="cover">01</span></span>
+          <span data-issue-date="month">February 2027</span>
+        </span>
+        <span class="rd-cover-caption" data-i18n="idx.footer_newsstand">The Newsstand</span>
+        <span class="rd-cover-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
-    </div>
-    <a class="rd-cover-stage" href="newsstand.html">
-      <div class="rd-cover-art">
-        <img class="rd-cover-painting" src="images/winter-reading.webp" width="1086" height="1448" fetchpriority="high" alt="">
-        <div class="rd-cover-masthead">
-          <div class="rd-cover-folio">
-            <span>Nº <span data-issue-date="cover">01</span></span>
-            <span class="rd-cover-rule" aria-hidden="true"></span>
-            <span data-issue-date="month">February 2027</span>
-          </div>
-          <img src="brand-wordmark.svg" width="1240" height="282" alt="Reedefined">
-        </div>
-      </div>
-      <span class="rd-cover-caption" data-i18n="idx.footer_newsstand">The Newsstand</span><span class="rd-cover-arrow" aria-hidden="true">↗</span>
-    </a>
   </div>
 </section>
 
