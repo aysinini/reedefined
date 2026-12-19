@@ -9,7 +9,7 @@
       review:'Metnin akışına bakalım', copy:'Yazım ve anlatımı düzeltelim', titles:'Başlık ve spot bulalım',
       adapt:'Başka bir dile uyarlayalım', evidence:'İddiaları kaynaklarla karşılaştıralım',
       prompts:{
-        ideas:'Paylaştıklarımdan yola çıkarak bana üç yazı fikri öner.',
+        ideas:'Bana üç yazı fikri öner. Eklediğim bir şey varsa ondan ilham al.',
         chat:'Aklından ne geçiyor?', review:'Yazımın neresi merak uyandırıyor, nerede ritmi düşüyor?',
         copy:'Sesimi koruyarak bu bölümü düzelt ve nedenini açıkla.',
         titles:'Bu yazıya üç farklı başlık ve spot öner.',
@@ -44,7 +44,7 @@
       copy:'Proofread a passage',titles:'Find a headline and deck',adapt:'Adapt to another language',
       evidence:'Compare claims with sources',
       prompts:{
-        ideas:'Suggest three story ideas inspired by what I shared.',chat:'What’s on your mind?',
+        ideas:'Suggest three story ideas, drawing on any material I’ve shared.',chat:'What’s on your mind?',
         review:'Where does this piece draw you in, and where does it lose momentum?',
         copy:'Edit this passage in my voice and explain your changes.',titles:'Suggest three headline and deck pairs.',
         adapt:'Which language should we adapt this for?',evidence:'Which claims does the supplied source support? What still needs checking?'
@@ -76,7 +76,7 @@
       copy:'Eine Passage korrigieren',titles:'Titel und Vorspann finden',adapt:'In eine andere Sprache übertragen',
       evidence:'Aussagen mit Quellen abgleichen',
       prompts:{
-        ideas:'Schlag mir anhand meines Materials drei Schreibideen vor.',chat:'Was geht dir durch den Kopf?',
+        ideas:'Schlag mir drei Schreibideen vor. Lass dich von meinen Anhängen inspirieren, falls es welche gibt.',chat:'Was geht dir durch den Kopf?',
         review:'Was weckt Interesse, wo stockt der Text?',copy:'Korrigiere diese Passage in meinem Stil und begründe deine Änderungen.',
         titles:'Schlag drei Titel mit jeweils einem Vorspann vor.',adapt:'In welche Sprache soll ich die Passage übertragen?',
         evidence:'Welche Aussagen belegt die beigefügte Quelle? Welche Fragen bleiben offen?'
@@ -418,7 +418,7 @@
       const custom = $('question').value.trim(), note = $('note').value.trim();
       const last = $('include').checked ? previous : '';
       const part = selection;
-      if (!custom && (['chat','adapt'].includes(task) || (!note && !part && !images.length && !last))) {
+      if (!custom && (['chat','adapt'].includes(task) || (task !== 'ideas' && !note && !part && !images.length && !last))) {
         revoke(); inform('empty'); $('question').focus(); return;
       }
       if (['copy','review','adapt','evidence'].includes(task) && !part && !note && !custom) return inform('need');
@@ -450,7 +450,7 @@
       finally { if (id === generation) $('fields').disabled = false; }
     };
     refresh();
-    if (location.hash === '#ada') open();
+    if (location.hash === '#ada' || new URLSearchParams(location.search).get('ada') === '1') open();
   };
 })();
 

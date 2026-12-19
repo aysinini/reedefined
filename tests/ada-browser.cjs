@@ -62,6 +62,8 @@ function mockClient() {
     await l('#ada[open]').waitFor();
     await snap('ada-open');
     await click('#ada-close');
+    await page.waitForFunction(()=>document.querySelector('.ada-intro img').getBoundingClientRect().top >=
+      document.querySelector('.topbar').getBoundingClientRect().bottom);
     await snap('ada-closed');
     await click('.ada-intro');
     const welcomes={en:'What would you like to write about today?',de:'Worüber möchtest du heute schreiben?',tr:'Bugün ne yazmak istersin?'};

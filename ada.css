@@ -31,7 +31,7 @@
 .ada-mobile{display:none}
 #ada-pick{background:#81362c;text-transform:none;font-size:13px;letter-spacing:0}
 #ada-pick:not([hidden]){display:block}
-#ada[open]{display:flex;flex-direction:column;position:sticky;inset:auto;top:98px;margin:0;
+#ada[open]{scroll-margin-top:118px;display:flex;flex-direction:column;position:sticky;inset:auto;top:98px;margin:0;
   max-width:100%;max-height:calc(100vh - 120px);max-height:calc(100dvh - 120px);overflow:hidden}
 .ada-on .studio-panel,.ada-on .ada-intro{display:none}
 @media(min-width:951px){
@@ -94,4 +94,20 @@
 }
 @media(max-height:500px) and (min-width:951px){
   #ada[open]{position:relative;top:0;max-height:none}
+}
+
+@media(min-width:951px) and (min-height:755px){
+  .layout:not(.ada-on) .desk-rail{align-self:start;position:sticky;top:104px}
+  .layout:not(.ada-on) .studio-panel{position:static}
+}
+@media(min-width:951px) and (max-width:1120px){
+  .layout:not(.ada-on) .desk-rail,#ada[open]{top:128px}
+  #ada[open]{max-height:calc(100dvh - 144px)}
+}
+@media(max-width:540px){
+  #ada-scroll{padding:14px 18px}
+  #ada h3{font-size:23px}
+  #ada-start{margin-bottom:12px;padding-bottom:12px}
+  #ada .ada-tools{margin:8px 0}
+  #ada details{margin:10px 0}
 }
