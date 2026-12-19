@@ -2435,9 +2435,14 @@ function t(key) {
 // that's always displayed through CSS text-transform:uppercase — unlike
 // data-i18n content, applyLang() never sees this text, so its Turkish
 // i→İ pre-uppercase fix doesn't apply here. Same fix, applied manually.
+// The wordmark keeps its English spelling inside Turkish headings.
+function upperTrLabel(value) {
+  return value.replace(/Reedefined/g, 'REEDEFINED').toLocaleUpperCase('tr-TR');
+}
+
 function tUp(key) {
   const val = t(key);
-  return getLang() === 'tr' ? val.toLocaleUpperCase('tr-TR') : val;
+  return getLang() === 'tr' ? upperTrLabel(val) : val;
 }
 
 function tCat(cat) {
@@ -2446,9 +2451,6 @@ function tCat(cat) {
   const val = t(key);
   return val === key ? cat : val;
 }
-
-// Preserve the spelling of Reedefined in the uppercase copyright line.
-const TR_CASE_NEUTRAL_KEYS = new Set(['footer.rights']);
 
 function applyLang(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2462,10 +2464,10 @@ function applyLang(lang) {
       // Pre-uppercase with the correct Turkish rule in that case so the
       // browser's transform has nothing left to get wrong (uppercasing
       // an already-uppercase İ is a no-op, so this is safe either way).
-      // Use neutral casing for untranslated labels and the copyright line.
-      const isPassThrough = TRANSLATIONS.tr?.[key] === TRANSLATIONS.en?.[key] || TR_CASE_NEUTRAL_KEYS.has(key);
+      // Untranslated labels keep their original casing rules.
+      const isPassThrough = TRANSLATIONS.tr?.[key] === TRANSLATIONS.en?.[key];
       const needsTrUppercase = lang === 'tr' && getComputedStyle(el).textTransform === 'uppercase';
-      el.innerHTML = needsTrUppercase ? val.toLocaleUpperCase(isPassThrough ? 'en-US' : 'tr-TR') : val;
+      el.innerHTML = needsTrUppercase ? (isPassThrough ? val.toUpperCase() : upperTrLabel(val)) : val;
     }
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
