@@ -14,10 +14,9 @@ jobs:
           persist-credentials: false
       - run: node --test tests/ada-server.test.mjs
       - run: npm install --prefix "$RUNNER_TEMP/ada" --ignore-scripts --no-audit --no-fund playwright@1.56.1
-      - run: NODE_PATH="$RUNNER_TEMP/ada/node_modules" ADA_SCREENSHOTS=1 CHROMIUM="$(command -v google-chrome)" node tests/ada-browser.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: desk-fixtures
-          path: ada-*.png
-          retention-days: 1
+      - run: NODE_PATH="$RUNNER_TEMP/ada/node_modules" CHROMIUM="$(command -v google-chrome)" node tests/ada-browser.cjs
+      - name: Check anonymous rejection on the deployed function
+        run: |
+          code=$(curl -sS -o /dev/null --max-time 15 -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{}' 'https://gseuejqqwkdjkhxfxxwy.supabase.co/functions/v1/ada-editor')
+          echo "Anonymous request returned $code"
+          test "$code" = 401
