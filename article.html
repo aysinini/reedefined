@@ -430,7 +430,7 @@ async function loadArticle(){
 
   if(!id){ wrap.innerHTML = '<div class="empty">No article specified.</div>'; return; }
 
-  const fields = isPreview ? 'review_revision,profiles:user_id(name,avatar)' : 'issue_launch,profiles,issue,is_editors_letter';
+  const fields = isPreview ? 'review_revision,is_editors_letter,profiles:user_id(name,avatar)' : 'issue_launch,profiles,issue,is_editors_letter';
   let query = sb.from(isPreview ? 'contributions' : 'published_contributions')
     .select(fields + ',id,title,tagline,category,body,photos,videos,products,translations,updated_at,user_id')
     .eq('id', id);
@@ -465,7 +465,7 @@ async function loadArticle(){
   activeTranslationLang = null;
   try{ translationsCache = JSON.parse(a.translations || '{}'); }catch(e){ translationsCache = {}; }
 
-  const name = a.profiles?.name || 'Contributor';
+  const name = (a.is_editors_letter ? editorByline(a.profiles?.name) : a.profiles?.name) || t('mr.contributor_fallback');
   const initial = name.charAt(0).toUpperCase();
   const avatarHtml = a.profiles?.avatar
     ? `<img class="a-avatar" src="${safeUrl(a.profiles.avatar)}" alt="${esc(name)}">`

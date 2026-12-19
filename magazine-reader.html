@@ -738,8 +738,8 @@ const ARTICLES = [
     cat:"Editor's Letter",
     title:'A magazine made of everyone who makes it',
     dek:'"On culture, taste and everything in between."',
-    by:'Ayşegül Sinmaz',
-    byLang:'tr', // lets CSS uppercase render "SİNMAZ", not "SINMAZ"
+    by:'Ayşegül S.',
+    byLang:'tr',
     byColor:'#4A7C3F',
     isEditor:true,
     body:'<p>Reedefined was founded to bring a more selective, more considered, more contributive perspective to magazine publishing. With a boutique editorial approach, we wanted to elevate personalised magazine-making to a level everyone could reach and contribute to, to leave behind a digital legacy.</p><p>I am a devoted magazine reader. I love collecting them, returning to them, reading them again. The magazines in my archive are, in a way, a printed record of what I love, what I value, what brings me joy. A small archive of what makes me who I am.</p><p>In recent years, I\'ve noticed something. Reading blogs, articles and newsletters is growing again. So is buying physical magazines. With Reedefined, let\'s take part in magazine publishing with a different angle. Let\'s slow down. Let\'s read, write, take pleasure in it. Let\'s be writers, editors, illustrators and readers all at once.</p>',
@@ -1236,7 +1236,7 @@ function monoEditorPhoto(){
 function monoEditorCol(){
   if(EDITORS_LETTER_ARTICLE){
     const e = EDITORS_LETTER_ARTICLE;
-    const authorName = escMR((e.profiles && e.profiles.name) ? e.profiles.name : 'Editor');
+    const authorName = escMR(editorByline(e.profiles?.name) || t('mr.label_editor'));
     const initial = authorName.charAt(0).toUpperCase();
     const avatarUrl = safeUrlMR((e.profiles && e.profiles.avatar) ? e.profiles.avatar : '');
     const headerAvatarHtml = avatarUrl
@@ -1264,7 +1264,7 @@ function monoEditorCol(){
     <div style="padding:12px 22px 14px;border-top:1px solid #E0E0E0;display:flex;align-items:center;gap:10px;background:#EAE6DD;flex-shrink:0">
       ${footerAvatarHtml}
       <div>
-        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0C0C0C">${authorName}</div>
+        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;color:#0C0C0C">${authorName}</div>
         <div style="font-family:var(--H);font-size:12px;color:#4A4A4A">Reedefined · ${escMR(dateLabel)}</div>
       </div>
     </div>
@@ -1417,7 +1417,7 @@ function contentsEntry(page,index){
   if(article){
     title = article.title || label || t('dash.untitled');
     category = isLetter ? label : tCat(article.category);
-    byline = article.profiles?.name || t('mr.contributor_fallback');
+    byline = (isLetter ? editorByline(article.profiles?.name) : article.profiles?.name) || t('mr.contributor_fallback');
   } else if(page.signs){
     category = label;
     const signs = page.signs;

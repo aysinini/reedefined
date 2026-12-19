@@ -352,6 +352,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
 
   window.setNewsstandCategory = function(cat){
     activeCategory = cat;
+    window.filterReadingLists?.(cat);
     renderContributorsGrid();
     loadIssueArticles(cat);
   };
@@ -462,7 +463,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
       document.getElementById('issue-articles-list').replaceChildren(message);
       return;
     }
-    let query = issueColumns(sb, 'id,title,tagline,category,photos,translations,updated_at,profiles');
+    let query = issueColumns(sb, 'id,title,tagline,category,photos,translations,updated_at,profiles,is_editors_letter');
     if(category && category!=='all') query = query.eq('category', category);
     const listEl = document.getElementById('issue-articles-list');
     if(listEl) listEl.innerHTML = `<div class="rd-loading" role="status" data-i18n="common.loading">${t('common.loading')}</div>`;
@@ -497,7 +498,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
       NS_ARTS_CACHE[a.id] = { title: a.title, tagline: a.tagline, translations };
     });
     list.innerHTML = arts.map(a => {
-      const authorName = a.profiles?.name || 'Contributor';
+      const authorName = (a.is_editors_letter ? editorByline(a.profiles?.name) : a.profiles?.name) || t('mr.contributor_fallback');
       const initial = authorName.charAt(0).toUpperCase();
       const avatarHtml = a.profiles?.avatar
         ? `<img src="${safeUrl(a.profiles.avatar)}" alt="${esc(authorName)}" loading="lazy" style="width:28px;height:28px;border-radius:50%;object-fit:cover" onerror="this.outerHTML='<div style=&quot;width:28px;height:28px;border-radius:50%;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:11px;color:var(--teal)&quot;>${initial}</div>'">`
@@ -515,7 +516,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
         <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
           <div style="display:flex;align-items:center;gap:8px">
             ${avatarHtml}
-            <span style="font-family:var(--C);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mid)">${esc(authorName)}</span>
+            <span style="font-family:var(--C);font-size:11px;letter-spacing:1px;text-transform:${a.is_editors_letter ? 'none' : 'uppercase'};color:var(--mid)">${esc(authorName)}</span>
           </div>
           <div style="display:flex;align-items:center;gap:14px">
             <span onclick="event.stopPropagation();toggleNewsstandLike(${a.id}, this)" data-liked="${liked}" style="display:flex;align-items:center;gap:5px;cursor:pointer;font-family:var(--C);font-size:12px;color:${liked ? '#C8251A' : 'var(--muted)'}">
@@ -764,6 +765,8 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden]{display:none!impor
 </style>
 <link rel="stylesheet" href="journal-art.css">
 <link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="reading-lists.css">
+<script src="reading-lists.js" defer></script>
 <script src="notes.js" defer></script>
 </head>
 <body><div class="util"><div class="util-l"><div class="live"><div class="ldot"></div><span data-i18n="ticker.live">Issue No. 1 — February 2027 — In the Making</span></div></div><div class="util-r"><a href="newsstand.html" data-i18n="nav.magazine">The Magazine</a><div class="util-sep"></div><a href="portal.html" id="util-signin" data-i18n="nav.signin">Sign In</a><div class="util-sep"></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">EN</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">DE</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">TR</button></div><div class="util-sep"></div><span id="util-date">Loading…</span></div></div><nav class="nav"><div class="nav-inner"><div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><div class="nav-links"><button class="nl " onclick="location.href='index.html'" data-i18n="disc.footer_home">Home</button><button class="nl on" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</button><button class="nl  red" id="write-btn" style="display:none" onclick="location.href='editor-portal.html'" data-i18n="ns.write_cta">Write →</button><button class="nl  red" id="become-contrib-btn" style="display:none" onclick="becomeContributor()" data-i18n="ns.become_contributor">Become a Contributor →</button></div><div class="nav-r" id="nav-r-logged-out"><button class="btn-o" onclick="location.href='portal.html'" data-i18n="nav.signin">Sign In</button><button class="btn-p" onclick="location.href='portal.html'" data-i18n="nav.join">Sign Up →</button></div><div class="nav-r" id="nav-r-logged-in" style="display:none;position:relative">
@@ -842,6 +845,11 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden]{display:none!impor
     <a href="notes.html" class="nl-more"><span class="nl-text " lang="en">All 8 notes</span><span class="nl-text " lang="de">Alle 8 Beiträge</span><span class="nl-text " lang="tr">8 yazının tümü</span> →</a>
   </header>
   <ol class="nl-list"></ol>
+</section>
+
+<section id="lists" class="rl-stand">
+  <a href="https://thebookerprizes.com/the-booker-library/prize-years/2026" rel="noreferrer">Booker Prize 2026 ↗</a>
+  <a href="https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF" rel="noreferrer">Spotify Global Top 50 ↗</a>
 </section>
 
   <div style="margin:48px 0 0">

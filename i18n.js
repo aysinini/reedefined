@@ -75,6 +75,17 @@ const TRANSLATIONS = {
     'flip.more': "New articles by writers you follow will appear in this issue as they are published.",
     'flip.explore': "In the meantime, explore the Newsstand.",
     'flip.error': "We couldn’t check your issue. You can still browse the Newsstand.",
+    'lists.notes': "In the Margins",
+    'lists.awards': "Four award-winning books from 2026",
+    'lists.translated': "English translation by",
+    'lists.bestsellers': "Bestseller lists",
+    'lists.music': "Music · Spotify Global",
+    'lists.snapshot': "Top four from the Global Top 50 on",
+    'lists.load': "Load Spotify player",
+    'lists.close': "Close Spotify player",
+    'lists.open': "Open Top 50 on Spotify",
+    'lists.notice': "Loading the player sends your IP address and browser information to Spotify. Spotify may use cookies. This choice applies only to this page.",
+    'lists.privacy': "Privacy and cookies",
     'newsstand.open': 'Open Flip Reader',
     'newsstand.contributors': 'Your contributors',
     'newsstand.discover': 'Discover more →',
@@ -790,7 +801,7 @@ const TRANSLATIONS = {
     'meta.ns_title': 'Reedefined — The Magazine',
     'meta.ns_desc': 'This month’s Reedefined: essays, reviews, playlists and more from the contributors you follow, plus the horoscope and the monthly puzzle.',
     'meta.about_title': 'Reedefined — About',
-    'meta.about_desc': 'Why Reedefined exists: a letter from Ayşegül Sinmaz about a magazine shaped by the people you follow.',
+    'meta.about_desc': 'Why Reedefined exists: a letter from Ayşegül S. about a magazine shaped by the people you follow.',
     'meta.adv_title': 'Reedefined — Advertise',
     'meta.adv_desc': 'Advertise in Reedefined and reach readers who choose what they read. Advertising options, upcoming issues and an enquiry form.',
     'meta.brief_title': 'Reedefined — Cover Brief · Issue No. 1',
@@ -887,6 +898,17 @@ const TRANSLATIONS = {
     'flip.more': "Neue Beiträge von Autorinnen und Autoren, denen du folgst, erscheinen automatisch in dieser Ausgabe.",
     'flip.explore': "Stöbere in der Zwischenzeit im Kiosk.",
     'flip.error': "Wir konnten den Stand deiner Ausgabe nicht prüfen. Du kannst weiterhin im Kiosk stöbern.",
+    'lists.notes': "Randnotizen",
+    'lists.awards': "Vier preisgekrönte Bücher aus dem Jahr 2026",
+    'lists.translated': "Ins Englische übersetzt von",
+    'lists.bestsellers': "Bestsellerlisten",
+    'lists.music': "Musik · Spotify Global",
+    'lists.snapshot': "Die ersten vier der Global Top 50 am",
+    'lists.load': "Spotify-Player laden",
+    'lists.close': "Spotify-Player schließen",
+    'lists.open': "Top 50 auf Spotify öffnen",
+    'lists.notice': "Beim Laden des Players erhält Spotify deine IP-Adresse und Browserdaten und kann Cookies setzen. Deine Auswahl gilt nur für diese Seite.",
+    'lists.privacy': "Datenschutz und Cookies",
     'newsstand.open': 'Flip-Reader öffnen',
     'newsstand.contributors': 'Deine Autoren',
     'newsstand.discover': 'Mehr entdecken →',
@@ -1597,7 +1619,7 @@ const TRANSLATIONS = {
     'meta.ns_title': 'Reedefined — Das Magazin',
     'meta.ns_desc': 'Die aktuelle Ausgabe von Reedefined: Essays, Kritiken, Playlists und mehr von den Menschen, denen du folgst, dazu Horoskop und Monatsrätsel.',
     'meta.about_title': 'Reedefined — Über uns',
-    'meta.about_desc': 'Warum es Reedefined gibt: ein Brief von Ayşegül Sinmaz über ein Magazin, geprägt von den Menschen, denen du folgst.',
+    'meta.about_desc': 'Warum es Reedefined gibt: ein Brief von Ayşegül S. über ein Magazin, geprägt von den Menschen, denen du folgst.',
     'meta.adv_title': 'Reedefined — Werbung',
     'meta.adv_desc': 'Werben in Reedefined: Erreiche Leser, die selbst wählen, was sie lesen. Werbemöglichkeiten, kommende Ausgaben und ein Anfrageformular.',
     'meta.brief_title': 'Reedefined — Cover-Brief · Ausgabe Nr. 1',
@@ -1691,6 +1713,17 @@ const TRANSLATIONS = {
     'flip.more': "Takip ettiğin yazarların yeni yazıları yayımlandıkça bu sayıya eklenecek.",
     'flip.explore': "Bu sırada buradaki yazıları keşfedebilirsin.",
     'flip.error': "Derginin durumunu kontrol edemedik. Buradaki yazıları okumaya devam edebilirsin.",
+    'lists.notes': "Kenar Notları",
+    'lists.awards': "2026’da ödül alan dört kitap",
+    'lists.translated': "İngilizceye çeviren",
+    'lists.bestsellers': "Çok satanlar listeleri",
+    'lists.music': "Müzik · Spotify Global",
+    'lists.snapshot': "Global Top 50’de ilk dört ·",
+    'lists.load': "Spotify oynatıcısını yükle",
+    'lists.close': "Oynatıcıyı kapat",
+    'lists.open': "Top 50’yi Spotify’da aç",
+    'lists.notice': "Oynatıcıyı yüklersen Spotify, IP adresini ve tarayıcı bilgilerini alır ve çerez kullanabilir. Bu seçim yalnızca bu sayfa için geçerli.",
+    'lists.privacy': "Gizlilik ve çerezler",
     'newsstand.open': 'Dergiyi aç',
     'newsstand.contributors': 'Takip ettiğin yazarlar',
     'newsstand.discover': 'Yeni yazarlar keşfet →',
@@ -2374,7 +2407,7 @@ const TRANSLATIONS = {
     'meta.ns_title': 'Reedefined — Dergim',
     'meta.ns_desc': 'Takip ettiğin yazarların denemeleri, eleştirileri ve çalma listeleri bu ayki sayıda. Burç yorumları ve ayın bulmacası da seni bekliyor.',
     'meta.about_title': 'Reedefined — Hakkımızda',
-    'meta.about_desc': 'Reedefined nasıl doğdu? Derginin kurucusu, farklı dergilerde sevdiği köşeleri bir araya getirme fikrini anlatıyor.',
+    'meta.about_desc': 'Reedefined nasıl doğdu? Ayşegül S. farklı dergilerde sevdiği köşeleri bir araya getirme fikrini anlatıyor.',
     'meta.adv_title': 'Reedefined — Reklam ve iş birlikleri',
     'meta.adv_desc': 'Markanızı ne okuyacağını kendi seçen okurlarla buluşturun. Reklam seçeneklerini ve yayın takvimini inceleyin, bize ulaşın.',
     'meta.brief_title': 'Reedefined — İlk sayı için kapak çağrısı',
@@ -2476,6 +2509,13 @@ function upperTrLabel(value) {
 function tUp(key) {
   const val = t(key);
   return getLang() === 'tr' ? upperTrLabel(val) : val;
+}
+
+// The founder signs her editorial under a shortened byline. This only
+// affects editor's letters, not account details, comments or other authors.
+function editorByline(name) {
+  const key = String(name || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  return /^aysegul(?:\s+s[\p{L}.]*)?$/u.test(key) ? 'Ayşegül S.' : name;
 }
 
 function tCat(cat) {
