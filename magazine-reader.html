@@ -226,33 +226,6 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
 .ma-foot-l{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--light)}
 .ma-foot-r{font-family:var(--C);font-size:9px;letter-spacing:1px;color:var(--light)}
 
-/* MONOCLE CONTENTS */
-.mono-contents{
-  width:100%;height:100%;background:var(--rd-paper,#fff);
-  display:flex;flex-direction:column;overflow:hidden;border-radius:12px 0 0 12px;
-}
-.mcc-top{height:3px;background:var(--teal)}
-.mcc-head{padding:18px 28px 14px;border-bottom:2px solid var(--ink);display:flex;align-items:baseline;justify-content:space-between}
-.mcc-title{font-family:var(--H);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.5px}
-.mcc-issue{font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.mcc-body{flex:1;overflow:hidden}
-.mcc-row{
-  display:grid;grid-template-columns:44px 1fr 36px;
-  align-items:center;padding:13px 28px;
-  border-bottom:1px solid var(--rule);
-  cursor:pointer;transition:background .15s;
-}
-.mcc-row:hover{background:rgba(74,102,112,.06)}
-.mcc-n{font-family:var(--H);font-size:14px;color:var(--teal)}
-.mcc-info{}
-.mcc-cat{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
-.mcc-title2{font-family:var(--H);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.3}
-.mcc-by{font-family:var(--C);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.mcc-pg{font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:1px;color:var(--light);text-align:right}
-.mcc-foot{padding:10px 28px;border-top:2px solid var(--ink);background:var(--ink);display:flex;justify-content:space-between}
-.mcc-foot-t{font-family:var(--H);font-size:13px;color:rgba(255,255,255,.5)}
-.mcc-foot-r{font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65)}
-
 /* MONOCLE HOROSCOPE */
 .mono-horoscope{width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden;border-radius:0 12px 12px 0}
 .mh-top{height:3px;background:var(--teal);flex-shrink:0}
@@ -385,7 +358,6 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
   .book{max-width:100%}
   .mc-logo{font-size:28px}
   .mc-tease-grid{grid-template-columns:repeat(2,1fr)}
-  .mcc-title2{font-size:15px}
   .ma2-title{font-size:22px}
   .ma2-text{font-size:15px}
 }
@@ -454,15 +426,6 @@ body{font-family:var(--S);-webkit-font-smoothing:antialiased;display:flex;flex-d
   .mc-tease-grid{grid-template-columns:repeat(2,1fr)}
   .mc-tease-title{font-size:10px}
   .mc-foot{padding:6px 16px}
-  .mcc-head{padding:14px 16px 10px}
-  .mcc-title{font-size:18px}
-  .mcc-row{padding:10px 14px;grid-template-columns:32px 1fr 28px}
-  .mcc-n{font-size:12px}
-  .mcc-title2{font-size:13px;line-height:1.3}
-  .mcc-by{font-size:9px}
-  .mcc-pg{font-size:9px}
-  .mcc-foot{padding:8px 16px}
-  .mcc-foot-t{font-size:11px}
   .ma2-top{height:2px}
   .ma2-head{padding:14px 16px 12px}
   .ma2-eyebrow{font-size:9px;margin-bottom:8px}
@@ -556,16 +519,128 @@ if('serviceWorker' in navigator && !window.__IS_NATIVE_APP__){
 .mono-puzzle,.mono-puzzle-clues,.mono-puzzle-mobile{background:#fff;border-radius:0}.pz-top{height:1px;background:#111}.pz-head{padding:18px 26px 14px;border-bottom:1px solid #111;gap:12px;flex-wrap:wrap}.pz-title{font-family:var(--P,Georgia),Georgia,serif;font-size:clamp(25px,3vw,38px);font-weight:400;letter-spacing:-.04em}.pz-issue{font:500 10px var(--S,Arial);letter-spacing:.1em;color:#626262}.pz-grid-wrap{padding:24px}.pz-grid{background:#777;border-color:#777}.pz-cell.blocked{background:#242424}.pz-cell.pz-active-word{background:#efefed}.pz-cell.pz-active{background:#d6d6d2;box-shadow:inset 0 0 0 2px #111}.pz-letter{background:transparent;font-weight:400}.pz-input{outline-color:#111}.pz-kb-btn{opacity:0;pointer-events:none;background:#fff;color:#111;border:1px solid #ccc;border-radius:0}.pz-active .pz-kb-btn,.pz-kb-btn:focus-visible{opacity:1;pointer-events:auto}.pz-spinner{color:#626262}.pzc-body{padding:22px 28px}.pzc-section-h{font-size:11px;letter-spacing:.16em;color:#111;border-top:1px solid #ddd;padding-top:12px;margin:18px 0 8px}.pzc-clue{margin:0 0 5px}.pzc-clue-select{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 7px;font:400 clamp(13px,1.15vw,16px)/1.5 var(--S,Arial);color:#333;cursor:pointer}.pzc-clue-select.is-current,.pzc-clue-select:hover{background:#f1f1ef}.pzc-clue-select small{color:#626262}.pzc-answer{color:#111}.pzm-toggle{color:#626262}.pzc-clue-select:focus-visible{outline:2px solid #111;outline-offset:2px}@media(max-width:850px){.pz-head{padding:14px 16px}.pzc-clue-select{font-size:15px}}
 </style><style id="rd-unified-paper">
 :root{--rd-paper:#fff}
-#page-left,#page-right,.mr-page,.mono-contents,.mono-article,.mono-img,.mono-horoscope,.mono-puzzle,.mono-puzzle-clues,.mono-puzzle-mobile,.rd-opening{background:var(--rd-paper)!important}
+#page-left,#page-right,.mr-page,.mono-article,.mono-img,.mono-horoscope,.mono-puzzle,.mono-puzzle-clues,.mono-puzzle-mobile,.rd-opening{background:var(--rd-paper)!important}
 </style><style id="rd-reader-typography">
 :root{--rd-serif:'Libre Baskerville',Georgia,serif;--rd-sans:'Inter',Arial,sans-serif;--H:var(--rd-serif);--P:var(--rd-serif);--S:var(--rd-sans);--C:var(--rd-sans)}
 body{font-family:var(--rd-sans)}
 .rb-issue,.rb-page,.rb-btn,.rb-close,#text-page-label,#text-prev,#text-next,.mi-caption,.mi-credit,.mh-sign-text{font-family:var(--rd-sans)!important}
-.ma2-title,.mr-title,.mh-title,.pz-title,.mh-sign-name,.mcc-title,.mcc-title2{font-family:var(--rd-serif)!important;font-weight:400;letter-spacing:-.035em}
+.ma2-title,.mr-title,.mh-title,.pz-title,.mh-sign-name{font-family:var(--rd-serif)!important;font-weight:400;letter-spacing:-.035em}
 .ma2-dek{font-family:var(--rd-serif);font-style:italic}
 .ma2-text,.mh-sign-text{font-size:15px;line-height:1.75}
-.ma2-eyebrow,.ma2-byline,.mh-issue,.pz-issue,.mcc-cat,.mcc-by{font-family:var(--rd-sans);font-weight:500;letter-spacing:.1em}
+.ma2-eyebrow,.ma2-byline,.mh-issue,.pz-issue{font-family:var(--rd-sans);font-weight:500;letter-spacing:.1em}
 </style><link rel="stylesheet" href="journal-art.css">
+<style id="rd-issue-index">
+/* One logical page sequence. The opening pair sits side by side on wide screens. */
+.reader-bar{gap:16px;min-height:56px}
+.reader-bar .rb-logo{display:flex;align-items:center;min-height:42px}
+.rb-logo img{display:block;width:126px}
+.rb-info{min-width:0;white-space:nowrap;overflow:hidden}
+.rb-page,#text-page-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-controls{flex-shrink:0}
+.rb-contents{display:inline-flex;align-items:center;gap:8px;min-height:38px;border:0;background:none;color:#171614;cursor:pointer;font:550 14px/1.2 var(--rd-sans);padding:4px 10px}
+.rb-contents:hover,.rb-contents[aria-current]{color:#8e342b}
+.rb-contents[aria-current] span{border-bottom:1px solid currentColor}
+.stage{min-height:0}
+#page-left,#page-right{min-width:0}
+#page-right:focus{outline:none}
+#text-page-label{max-width:38vw}
+.rd-reader-bottom{background:#191917!important;border:0!important;padding:10px 24px!important}
+#text-next,#text-prev{border-radius:0!important;min-height:42px;font-size:13px!important}
+#text-next{background:#faf9f5!important;border-color:#faf9f5!important;color:#191917!important}
+#text-prev:not(:disabled){color:white!important}
+.rd-index,.rd-front,.rd-plate{height:100%;width:100%;display:flex;flex-direction:column;container-type:inline-size}
+.rd-index{color:#1f1d1b;background:#fffefa}
+.rd-index-head{padding:clamp(18px,3vw,40px) 7% 0}
+.rd-index-folio,.rd-front-kicker,.rd-plate-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:550 11px/1.5 var(--rd-sans);letter-spacing:.11em;text-transform:uppercase}
+.rd-index-folio{color:#783229}
+.rd-index h1{font:400 clamp(36px,10.5cqw,68px)/1.18 var(--rd-serif);letter-spacing:-.055em;padding:3.3% 0 4.5%;border-bottom:2px solid currentColor}
+.rd-index-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:0 7% 36px;list-style:none;scrollbar-width:thin;scrollbar-color:#918b80 transparent}
+.rd-entry{display:grid;grid-template-columns:2.1em minmax(0,1fr) 18px;gap:clamp(10px,2.4cqw,18px);align-items:center;width:100%;min-height:68px;padding:clamp(14px,3.3cqw,21px) 0;color:inherit;cursor:pointer;border:none;border-bottom:1px solid #d6d2c8;background:none;text-align:left;font:400 clamp(17px,3.65cqw,23px)/1.3 var(--rd-serif)}
+.rd-entry-no{font:italic 400 1.22em/1.2 var(--rd-serif);letter-spacing:-.05em;color:#85372b;font-variant-numeric:tabular-nums}
+.rd-entry-meta{display:flex;flex-wrap:wrap;gap:3px 9px;align-items:baseline;margin-bottom:5px;font:500 clamp(11px,2.18cqw,13px)/1.4 var(--rd-sans);color:#54504a}
+.rd-entry-cat{color:#85372b;text-transform:uppercase;letter-spacing:.105em;font-size:.92em;font-weight:600}
+.rd-entry-meta,.rd-entry-title{overflow-wrap:anywhere}
+.rd-entry-by{font-weight:450}
+.rd-entry-title{display:block;letter-spacing:-.024em;text-wrap:pretty}
+.rd-entry-arrow{width:16px;height:16px;color:#62584b;transition:transform .18s ease}
+.rd-entry:hover,.rd-entry:focus-visible{color:#863a30;background:#f8f3ec}
+.rd-entry:hover .rd-entry-arrow{transform:translateX(3px)}
+.rd-entry:focus-visible,.rd-front button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.rd-index:focus{outline:none}
+.rd-entry[data-resume]{box-shadow:inset 0 -2px #85372b}
+.rd-front,.rd-plate{position:relative;background:#32201e;color:#fff9ee;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.rd-front{background:#66261f;padding:5.8% 7% 5%}
+.rd-front>*{flex-shrink:0}
+.rd-front-kicker{border-bottom:1px solid #ffffff85;padding-bottom:2.4%}
+.rd-front-logo{width:100%;height:auto;display:block;margin:4% 0 6%;filter:brightness(0) invert(1)}
+.rd-lead{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;border:0;background:transparent;color:inherit;cursor:pointer;text-align:center;padding:0 0 5%}
+.rd-lead-photo{display:block;width:100%;position:relative;flex:1 0 clamp(80px,22cqw,148px);margin-bottom:4px}
+.rd-lead-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.rd-lead-title{max-width:100%;font:italic 400 clamp(24px,6.6cqw,47px)/1.22 var(--rd-serif);letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.rd-lead-by{font:400 clamp(13px,2.7cqw,17px)/1.5 var(--rd-sans);letter-spacing:.035em;overflow-wrap:anywhere;max-width:100%}
+.rd-lead-cat{font:500 11px/1.5 var(--rd-sans);letter-spacing:.18em;text-transform:uppercase;color:#f1d5bc}
+.rd-front-foot{border-top:1px solid #ffffff85;padding-top:3%;display:flex;align-items:center;justify-content:space-between;font:400 12px/1.4 var(--rd-sans)}
+.rd-front-foot button{display:none;background:none;color:inherit;border:0;font:500 14px/1.2 var(--rd-sans);min-height:44px;cursor:pointer}
+.rd-plate{background:#f2eee5;color:#2d231d;padding:7%;gap:16px}
+.rd-plate-top{border-bottom:1px solid currentColor;padding-bottom:12px;color:#783229;overflow-wrap:anywhere}
+.rd-plate-picture{min-height:120px;flex:1;position:relative}
+.rd-plate-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rd-plate-type{margin:auto 0;font:italic 400 clamp(30px,7cqw,48px)/1.22 var(--rd-serif);letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
+.book.is-index #page-right::before,.book.is-index #page-right::after{display:none}
+.mr-page{overflow-y:auto;overscroll-behavior:contain}
+.mr-page .mr-top-rule{height:1px;background:#85372b}
+.mr-header{border-bottom:1px solid #d6d2c8;overflow-wrap:anywhere}
+.mr-header>div:first-child{min-width:0}
+.mr-header>div:first-child>div:first-child{color:#783229!important;font:550 11px/1.4 var(--rd-sans)!important;letter-spacing:.11em!important}
+.mr-header>div:first-child>div:first-child span{background:#783229!important}
+.mr-header>:last-child{width:50px!important;height:50px!important;font-size:22px!important;border-color:#e9dfd6!important}
+.mr-header>div:last-child,.mr-page>div:last-child>div:first-child{background:#783229!important}
+.mr-body{min-height:145px;overflow-wrap:anywhere}
+.mr-body>div:first-child{font:400 16px/1.72 var(--rd-serif)!important;color:#242321!important}
+.mr-page>div:last-child{background:#f6f3ed!important}
+.rd-plate-caption{font:400 13px/1.55 var(--rd-sans);overflow-wrap:anywhere}
+.rd-plate-credit{font:400 16px/1.4 var(--rd-serif);border-top:1px solid #918679;padding-top:14px;overflow-wrap:anywhere}
+@media(min-width:851px){
+  .stage{padding:20px 58px 82px}
+  .nav-arrow{width:40px;height:40px}.nav-prev{left:9px}.nav-next{right:9px}
+  .page-counter{display:none}
+  .zoom-ctrl{bottom:11px;right:9px;z-index:260}
+  .rd-reader-bottom{padding-inline:140px!important;gap:16px!important}
+  #text-prev,#text-next{flex-shrink:0;padding:10px 14px!important}
+}
+@media(max-width:1100px){.rb-issue{display:none}}
+@media(max-width:850px){
+  .reader-bar{gap:6px;min-height:50px}
+  .rb-info{display:none}
+  .rb-contents{min-height:44px;padding:4px 8px;font-size:13px}
+  .rb-logo img{width:clamp(91px,29vw,122px)}
+  .rb-controls .lang-btn{min-height:40px}
+  .stage{padding:6px 6px calc(46px + env(safe-area-inset-bottom))}
+  .stage:not(.zoomed) .book{height:100%;max-height:100%}
+  .page-counter{background:none;color:#282522;font-size:12px;letter-spacing:.02em;bottom:calc(10px + env(safe-area-inset-bottom))}
+  .zoom-ctrl{bottom:calc(6px + env(safe-area-inset-bottom))}
+  .rd-front-foot button{display:inline-flex;align-items:center;gap:12px}
+  .rd-index-head{padding:24px 6% 0}
+  .rd-index-list{padding-inline:6%}
+  .rd-front{padding-bottom:2%}
+  .mr-header{gap:10px;padding:20px 18px 14px}
+  .mr-header>:last-child{width:38px!important;height:38px!important;font-size:18px!important}
+  .mr-body{padding-inline:18px}
+}
+@media(max-width:610px){
+  .reader-bar{padding-inline:9px}
+  .rb-controls .rb-btn,.rb-sep{display:none}
+  .rb-controls{gap:8px}
+  .rb-contents{gap:5px;padding-inline:4px;font-size:12px}
+}
+@media(max-width:370px){.rb-contents svg{display:none}.reader-bar .rb-controls .lang-btn{font-size:11px!important}.reader-bar .rb-logo img{width:86px}}
+@media(max-height:500px){
+  .rd-index-head{padding-top:10px}.rd-index-folio{display:none}
+  .rd-index h1{font-size:24px;padding:2px 0 8px}
+  .rd-entry{padding-block:10px}
+}
+@media(prefers-reduced-motion:reduce){.rd-entry-arrow{transition:none}}
+</style>
 <style>
 body[data-reader-pending] > :not(#reader-loading),body:not([data-reader-pending]) #reader-loading{display:none!important}
 #reader-loading{margin:auto;padding:2rem;color:#54514b;background:#fff;font:16px/1.6 var(--rd-sans,sans-serif);text-align:center}
@@ -577,13 +652,17 @@ body[data-reader-pending] > :not(#reader-loading),body:not([data-reader-pending]
 
 <!-- READER BAR -->
 <div class="reader-bar">
-  <div class="rb-logo" onclick="location.href='newsstand.html'" style="display:flex;align-items:center;gap:10px;cursor:pointer"><span class="rd-reader-type">R<em>ee</em>defined</span></div>
+  <a class="rb-logo" href="newsstand.html"><img src="brand-wordmark.svg" alt="Reedefined"></a>
   <div class="rb-info">
     <span class="rb-issue" data-i18n="idx.hero_eyebrow">Issue No. 1 · February 2027</span>
     <span class="rb-page" id="rb-page">Cover</span>
   </div>
   <div class="rb-controls">
-<div class="rb-sep"></div>
+    <button type="button" class="rb-contents" id="contents-link" onclick="showContents()">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg>
+      <span data-i18n="mr.label_contents">Contents</span>
+    </button>
+    <div class="rb-sep"></div>
     <div style="display:flex;gap:6px;align-items:center">
       <button class="lang-btn" data-lang="en" onclick="mrSwitchLang('en')" style="background:none;border:none;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0;color:rgba(255,255,255,.7)">EN</button>
       <span style="color:rgba(255,255,255,.3)">/</span>
@@ -608,11 +687,11 @@ body[data-reader-pending] > :not(#reader-loading),body:not([data-reader-pending]
   <div class="book">
     <div style="flex:1;height:100%;position:relative;border-radius:12px 0 0 12px;overflow:hidden;box-shadow:-4px 0 24px rgba(0,0,0,.18)" id="page-left"></div>
     <div class="spine"></div>
-    <div style="flex:1;height:100%;position:relative;border-radius:0 12px 12px 0;overflow:hidden;box-shadow:4px 0 24px rgba(0,0,0,.18)" id="page-right"></div>
+    <div style="flex:1;height:100%;position:relative;border-radius:0 12px 12px 0;overflow:hidden;box-shadow:4px 0 24px rgba(0,0,0,.18)" id="page-right" role="region" tabindex="-1"></div>
   </div>
 
   <button class="nav-arrow nav-next" id="nav-next" onclick="nextPage()">›</button>
-  <div class="page-counter" id="page-counter">Page 1 of 8</div>
+  <div class="page-counter" id="page-counter" aria-live="polite"></div>
 </div>
 
 <!-- ZOOM CONTROL — fixed to the viewport (not .book), so it stays put
@@ -671,9 +750,9 @@ const ARTICLES = [
 // ── DYNAMIC PAGES ──────────────────────────────────────────
 // Only include the letter spread when this edition has an approved letter.
 function basePages() { return [
-  { id:'m-cover',    labelKey:'mr.label_cover',    left:'cover-mono',   right:'ad-mono', mobile:'cover-mono' },
-  { id:'m-editor',   labelKey:'mr.label_editor',   left:'editor-photo', right:'editor-col' },
-  { id:'m-contents', labelKey:'mr.label_contents', left:'ad-mono',      right:'contents-mono' },
+  { id:'m-cover', labelKey:'mr.label_cover', left:'cover-mono', right:'contents-mono', mobile:'cover-mono' },
+  { id:'m-contents', labelKey:'mr.label_contents', left:'cover-mono', right:'contents-mono', mobile:'contents-mono' },
+  { id:'m-editor', labelKey:'mr.label_editor', left:'editor-photo', right:'editor-col' },
 ].filter(page => page.id !== 'm-editor' || EDITORS_LETTER_ARTICLE); }
 
 // Dynamic pages loaded from Supabase
@@ -694,7 +773,6 @@ const SBU_MR = 'https://gseuejqqwkdjkhxfxxwy.supabase.co';
 const SBK_MR = 'sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy';
 
 const readerClient = supabase.createClient(SBU_MR, SBK_MR, {auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
-let emptyIssueKey = 'pub.none';
 
 let readerReady = false, readerVersion, readerUser, readerGeneration = 0;
 function leaveReader(){
@@ -725,12 +803,13 @@ async function syncReader(status){
     if(ticket !== readerGeneration) return;
 
     const current = readerReady && getPages()[cur];
+    const indexScroll = document.querySelector('.rd-index-list')?.scrollTop;
     const scrollTop = document.querySelector('#page-right .mr-body')?.scrollTop;
     EDITORS_LETTER_ARTICLE = letter.data || null;
     CONTRIBUTIONS = result.articles;
     DYNAMIC_PAGES = CONTRIBUTIONS.map((article, i) => ({
       id: 'm-article-' + i, label: article.profiles?.name || t('mr.contributor_fallback'),
-      left: 'article-ad-' + i, right: 'article-full-' + i, article
+      left: 'article-plate-' + i, right: 'article-full-' + i, article
     }));
     if(current){
       // A newer story can move the open article to a different spread.
@@ -742,6 +821,8 @@ async function syncReader(status){
     readerReady = true;
     document.body.removeAttribute('data-reader-pending');
     render();
+    const list = document.querySelector('.rd-index-list');
+    if(list && indexScroll) list.scrollTop = indexScroll;
     if(scrollTop && current?.article && getPages()[cur].article?.id === current.article.id){
       const body = document.querySelector('#page-right .mr-body');
       if(body) body.scrollTop = scrollTop;
@@ -813,7 +894,10 @@ const PUZZLE_PAGE = [
 
 function getPages() {
   const pages = [...basePages(), ...DYNAMIC_PAGES];
-  if(Object.keys(HOROSCOPES).length > 0) pages.push(...HOROSCOPE_PAGE);
+  HOROSCOPE_PAGE.forEach((page,i) => {
+    const signs = ZODIAC_ORDER.slice(i*6,i*6+6).filter(sign => HOROSCOPES[sign]);
+    if(signs.length) pages.push({...page,signs});
+  });
   if(PUZZLE) pages.push(...PUZZLE_PAGE);
   return pages;
 }
@@ -846,7 +930,7 @@ function isMobileStage(){
 
 // Rebuild the cover when a rotation switches between one page and a spread.
 window.matchMedia('(max-width:850px)').addEventListener?.('change', () => {
-  if (cur === 0 && document.querySelector('.rd-type-cover')) render();
+  if (readerReady) render();
 });
 
 // Manual zoom: readers who don't want to rely on pinch-zoom can step
@@ -895,15 +979,21 @@ function render(){
   const pages = getPages();
   cur = Math.min(cur,pages.length-1);
   const pg = pages[cur];
+  const paired = openingPair(pg);
+  const atStart = paired || cur === 0;
+  const contentsVisible = paired || pg.id === 'm-contents';
+  const position = paired ? '1–2' : String(cur+1);
+  const counter = position + ' ' + t('mr.of') + ' ' + pages.length;
+  const contentsLink = document.getElementById('contents-link');
+  if(contentsVisible) contentsLink.setAttribute('aria-current','page');
+  else contentsLink.removeAttribute('aria-current');
   const L = document.getElementById('page-left');
   const R = document.getElementById('page-right');
 
-  const useMobile = pg.mobile && isMobileStage();
-  // #page-left is display:none on mobile — skip building its (identical,
-  // interactive) content there so a puzzle cell doesn't end up duplicated
-  // in the DOM with a hidden copy competing for row/col lookups.
+  const useMobile = isMobileStage();
+  // Skip the hidden page entirely on mobile, including its interactive controls.
   L.innerHTML = useMobile ? '' : buildPage(pg.left);
-  R.innerHTML = buildPage(useMobile ? pg.mobile : pg.right);
+  R.innerHTML = buildPage(useMobile && pg.mobile ? pg.mobile : pg.right);
   attachPuzzleHandlers();
 
   // Animate
@@ -914,20 +1004,22 @@ function render(){
   });
 
   // UI
-  const pgLabel = pg.labelKey ? t(pg.labelKey) : pg.label;
+  const pgLabel = contentsVisible ? t('mr.label_contents') : pg.labelKey ? t(pg.labelKey) : pg.label;
+  document.querySelector('.book').classList.toggle('is-index',contentsVisible);
+  R.setAttribute('aria-label',pgLabel + ' · ' + counter);
   document.getElementById('rb-page').textContent = pgLabel;
-  document.getElementById('page-counter').textContent = `${t('mr.spread')} ${cur+1} ${t('mr.of')} ${pages.length}`;
-  document.getElementById('nav-prev').disabled = cur===0;
+  document.getElementById('page-counter').textContent = t('mr.spread') + ' ' + counter;
+  document.getElementById('nav-prev').disabled = atStart;
   document.getElementById('nav-next').disabled = cur>=pages.length-1;
-  document.getElementById('prog-fill').style.width = ((cur+1)/pages.length*100)+'%';
-  R.classList.toggle('has-prev', cur > 0);
+  document.getElementById('prog-fill').style.width = ((paired ? 2 : cur+1)/pages.length*100)+'%';
+  R.classList.toggle('has-prev', !atStart);
 
   // Text nav controls
   const tPrev = document.getElementById('text-prev');
   const tNext = document.getElementById('text-next');
   const tLabel = document.getElementById('text-page-label');
-  if(tPrev) tPrev.disabled = cur===0;
-  if(tLabel) tLabel.textContent = `${pgLabel} — ${cur+1} ${t('mr.of')} ${pages.length}`;
+  if(tPrev) tPrev.disabled = atStart;
+  if(tLabel) tLabel.textContent = pgLabel + ' · ' + counter;
   if(tNext) tNext.innerHTML = cur>=pages.length-1 ? `${t('mr.back_to_start')} <span style="font-size:18px">↻</span>` : `${t('mr.next_page')} <span style="font-size:18px">→</span>`;
 
   syncPageInUrl();
@@ -942,6 +1034,7 @@ function render(){
 // refreshes go through the same simple mechanism.
 function syncPageInUrl(){
   const params = new URLSearchParams(location.search);
+  params.delete('contents');
   params.delete('article');
   params.delete('horoscope');
   params.delete('puzzle');
@@ -968,13 +1061,13 @@ function buildPage(id){
     </div>
   </div>`;
 
-  // Dynamic article pages from Supabase — single content page + ad page
+  // The text and its facing plate share one index entry.
   const fullMatch = id.match(/^article-full-(\d+)$/);
   if(fullMatch) return monoArticleFull(parseInt(fullMatch[1]));
-  if(id.match(/^article-ad-\d+$/)) return monoAd();
+  const plate = id.match(/^article-plate-(\d+)$/);
+  if(plate) return articlePlate(Number(plate[1]));
 
   if(id.startsWith('cover-')) return monoCover();
-  if(id.startsWith('ad-')) return monoAd();
   if(id.startsWith('contents-')) return monoContents();
   if(id.startsWith('img-')){ const i=parseInt(id.split('-')[1]); return monoImg(i); }
   if(id.startsWith('article-')){ const i=parseInt(id.split('-').pop()); return monoArticle(i); }
@@ -1085,24 +1178,58 @@ function vogImg(i){
 // ════════════════════════════════════════════
 // MONOCLE BUILDERS
 // ════════════════════════════════════════════
+// The index and the controls use the same logical page numbers on both layouts.
+function folio(index){
+  return String(index + 1).padStart(2,'0');
+}
+function readerPhoto(article){
+  try {
+    const photos = Array.isArray(article.photos) ? article.photos : JSON.parse(article.photos || '[]');
+    return Array.isArray(photos) && photos.find(photo => safeUrlMR(photo?.url));
+  } catch { return null; }
+}
+
 function monoCover(){
- const items = CONTRIBUTIONS.slice(0,3);
- const lines=items.length
-   ? items.map(it=>'<div class="rd-cover-line">'+escMR(it.title||'Untitled')+'</div>').join('')
-   : '<div class="rd-cover-line">'+escMR(t(emptyIssueKey))+'</div>';
- return `<div class="rd-type-cover"><div class="rd-cover-edition">${tUp('idx.hero_eyebrow')}</div><img class="rd-issue-logo" src="brand-wordmark.svg" width="1240" height="282" alt="Reedefined"><div class="rd-cover-lines">${lines}</div><div class="rd-cover-url">reedefined.app</div></div>`;
+  const lead = CONTRIBUTIONS[0];
+  const photo = readerPhoto(lead);
+  const number = basePages().length;
+  return `<section class="rd-front" aria-label="${escMR(t('mr.label_cover'))}">
+    <div class="rd-front-kicker"><span>${escMR(tUp('idx.hero_eyebrow'))}</span><span>01</span></div>
+    <img class="rd-front-logo" src="brand-wordmark.svg" width="1240" height="282" alt="Reedefined">
+    <button class="rd-lead" type="button" onclick="jumpToPage(${number})">
+      ${photo ? `<span class="rd-lead-photo"><img src="${safeUrlMR(photo.url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true;this.parentElement.style.display='none'"></span>` : ''}
+      <span class="rd-lead-cat">${escMR(tUp('mr.cover_story'))}</span>
+      <span class="rd-lead-title">${escMR(lead.title || t('dash.untitled'))}</span>
+      <span class="rd-lead-by">${escMR(lead.profiles?.name || t('mr.contributor_fallback'))}</span>
+    </button>
+    <div class="rd-front-foot"><span>reedefined.app</span>
+      <button type="button" onclick="showContents()">${escMR(t('mr.label_contents'))} <span aria-hidden="true">→</span></button>
+    </div>
+  </section>`;
+}
+
+// On wide screens the facing page belongs to the story, too.
+function articlePlate(index){
+  const article = CONTRIBUTIONS[index];
+  const photo = readerPhoto(article);
+  const author = article.profiles?.name || t('mr.contributor_fallback');
+  const copy = article.tagline || article.title || t('dash.untitled');
+  return `<div class="rd-plate">
+    <div class="rd-plate-top"><span>${escMR(tCat(article.category) || issueMonth())}</span><span>${folio(basePages().length+index)}</span></div>
+    ${photo ? `<div class="rd-plate-picture"><img src="${safeUrlMR(photo.url)}" alt="${escMR(photo.caption)}" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true;this.parentElement.nextElementSibling.hidden=false"></div>` : ''}
+    <div class="rd-plate-type"${photo?' hidden':''}>${escMR(copy)}</div>
+    ${photo?.caption ? `<div class="rd-plate-caption">${escMR(photo.caption)}</div>` : ''}
+    <div class="rd-plate-credit">${escMR(author)}</div>
+  </div>`;
 }
 
 function monoEditorPhoto(){
-  return `<div style="width:100%;height:100%;background:var(--rd-paper,#fff);display:flex;flex-direction:column;overflow:hidden;position:relative">
-    <div style="height:3px;background:#4A7C3F;flex-shrink:0"></div>
-    <div style="padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;flex:1;position:relative">
-      <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:24px">${tUp('idx.hero_eyebrow')}</div>
-      <div style="font-family:var(--P);font-size:clamp(48px,7vw,86px);font-weight:400;color:#0C0C0C;line-height:.95;letter-spacing:.06em;margin-bottom:20px">Reedefined.</div>
-      <div style="width:48px;height:3px;background:#4A7C3F;margin-bottom:24px"></div>
-      <div style="font-family:var(--H);font-size:17px;color:#555;line-height:1.7;max-width:280px">"The magazine shaped by the people you follow."</div>
-    </div>
-    <div style="padding:20px 24px;border-top:1px solid #E0E0E0;font-family:var(--C);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4A4A4A">reedefined.app</div>
+  const letter = EDITORS_LETTER_ARTICLE;
+  const number = getPages().findIndex(page => page.id === 'm-editor');
+  return `<div class="rd-plate">
+    <div class="rd-plate-top"><span>${escMR(tUp('mr.label_editor'))}</span><span>${folio(number)}</span></div>
+    <div class="rd-plate-type">${escMR(letter?.tagline || t('ns.footer_tagline'))}</div>
+    <div class="rd-plate-credit">Reedefined · ${escMR(issueMonth())}</div>
   </div>`;
 }
 
@@ -1125,8 +1252,8 @@ function monoEditorCol(){
     <div class="mr-top-rule"></div>
     <div class="mr-header">
       <div style="flex:1">
-        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:8px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#4A7C3F;display:inline-block"></span>Editor’s Letter</div>
-        <div class="mr-title">${escMR(e.title || 'Untitled')}</div>
+        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:8px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#4A7C3F;display:inline-block"></span>${escMR(tUp('mr.label_editor'))}</div>
+        <div class="mr-title">${escMR(e.title || t('dash.untitled'))}</div>
         ${e.tagline ? `<div style="font-family:var(--H);font-size:14px;color:#3A3A3A;line-height:1.5">"${escMR(e.tagline)}"</div>` : ''}
       </div>
       ${headerAvatarHtml}
@@ -1137,7 +1264,7 @@ function monoEditorCol(){
     <div style="padding:12px 22px 14px;border-top:1px solid #E0E0E0;display:flex;align-items:center;gap:10px;background:#EAE6DD;flex-shrink:0">
       ${footerAvatarHtml}
       <div>
-        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0C0C0C">${authorName} · Editor in Chief</div>
+        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0C0C0C">${authorName}</div>
         <div style="font-family:var(--H);font-size:12px;color:#4A4A4A">Reedefined · ${escMR(dateLabel)}</div>
       </div>
     </div>
@@ -1215,7 +1342,7 @@ function monoArticleFull(idx){
   const mrActiveLang = MR_ACTIVE_TRANSLATION[article.id];
   const mrTranslation = mrActiveLang ? mrTranslationsCache[mrActiveLang] : null;
 
-  const displayTitle = mrTranslation?.title || article.title || 'Untitled';
+  const displayTitle = mrTranslation?.title || article.title || t('dash.untitled');
   const displayTagline = mrTranslation ? (mrTranslation.tagline || '') : (article.tagline || '');
   const displayBody = mrTranslation?.body || article.body || '';
 
@@ -1260,7 +1387,7 @@ function monoArticleFull(idx){
     <div class="mr-top-rule"></div>
     <div class="mr-header">
       <div style="flex:1">
-        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:8px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#4A7C3F;display:inline-block"></span>${escMR(tCat(article.category) || 'Contributor Column')}</div>
+        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A7C3F;margin-bottom:8px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#4A7C3F;display:inline-block"></span>${escMR(tCat(article.category) || t('mr.contributor_fallback'))}</div>
         <div class="mr-title">${escMR(displayTitle)}</div>
         ${displayTagline ? `<div style="font-family:var(--H);font-size:14px;color:#3A3A3A;line-height:1.5">"${escMR(displayTagline)}"</div>` : ''}
       </div>
@@ -1274,74 +1401,54 @@ function monoArticleFull(idx){
     <div style="padding:12px 22px 14px;border-top:1px solid #E0E0E0;display:flex;align-items:center;gap:10px;background:#EAE6DD;flex-shrink:0">
       ${footerAvatarHtml}
       <div>
-        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0C0C0C">${author} · Contributor</div>
+        <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#0C0C0C">${author} · ${escMR(t('mr.contributor_fallback'))}</div>
         <div style="font-family:var(--H);font-size:12px;color:#4A4A4A">Reedefined · ${issueMonth()}</div>
       </div>
     </div>
   </div>`;
 }
 
-function monoAd(){
- const lang=(document.documentElement.lang||'en').slice(0,2);
- const copy=lang==='tr'?t('ns.footer_tagline'):lang==='de'?'Das Magazin, geprägt von den Menschen, denen du folgst.':'The magazine shaped by the people you follow.';
- return `<div class="rd-opening"><div class="rd-opening-issue">${tUp('idx.hero_eyebrow')}</div><div class="rd-opening-copy">${escMR(copy)}</div><div class="rd-opening-foot">Reedefined</div></div>`;
+function contentsEntry(page,index){
+  if(page.id === 'm-cover' || page.id === 'm-contents') return '';
+  const isLetter = page.id === 'm-editor';
+  const article = isLetter ? EDITORS_LETTER_ARTICLE : page.article;
+  const label = page.labelKey ? t(page.labelKey) : '';
+  let category = '', byline = '', title = label;
+  if(article){
+    title = article.title || label || t('dash.untitled');
+    category = isLetter ? label : tCat(article.category);
+    byline = article.profiles?.name || t('mr.contributor_fallback');
+  } else if(page.signs){
+    category = label;
+    const signs = page.signs;
+    const names = signs.length === 6 ? [signs[0],signs.at(-1)] : signs;
+    title = names.map(sign => t('zodiac.'+sign)).join(signs.length === 6 ? ' – ' : ', ');
+  }
+  const meta = `${category ? `<span class="rd-entry-cat">${escMR(category)}</span>` : ''}
+    ${byline ? `<span class="rd-entry-by">${escMR(byline)}</span>` : ''}`;
+  return `<li><button type="button" class="rd-entry" data-page="${index}" onclick="jumpToPage(${index})">
+      <span class="rd-entry-no" aria-label="${escMR(t('mr.spread'))} ${index+1}">${folio(index)}</span>
+      <span>${category || byline ? `<span class="rd-entry-meta">${meta}</span>` : ''}
+        <span class="rd-entry-title">${escMR(title)}</span>
+      </span>
+      <svg class="rd-entry-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 10h17m-7-7 7 7-7 7"/></svg>
+    </button></li>`;
 }
 
 function monoContents(){
-  const rowsHtml = (CONTRIBUTIONS && CONTRIBUTIONS.length > 0)
-    ? CONTRIBUTIONS.map((article,i) => {
-        const author = (article.profiles && article.profiles.name) ? article.profiles.name : 'Contributor';
-        const pageNum = (basePages().length + i) * 2 + 2;
-        return `<div class="mcc-row" onclick="goArticle(${i})">
-        <div class="mcc-n">0${i+1}</div>
-        <div class="mcc-info">
-          <div class="mcc-cat">${escMR(tCat(article.category) || 'Column')}</div>
-          <div class="mcc-title2">${escMR(article.title || 'Untitled')}</div>
-          <div class="mcc-by">${escMR(author)}</div>
-        </div>
-        <div class="mcc-pg">${pageNum}</div>
-      </div>`;
-      }).join('')
-    : `<div class="mcc-empty" style="padding:32px 0;font-family:var(--H);font-size:14px;color:#999;text-align:center">${escMR(t(emptyIssueKey))}${emptyIssueKey === 'pub.follow' ? ' <a href="discover.html">' + escMR(t('nav.discover')) + ' →</a>' : ''}</div>`;
-
-  const horoscopeRow = Object.keys(HOROSCOPES).length > 0 ? `
-      <div class="mcc-row" onclick="goHoroscopePage()">
-        <div class="mcc-n">✦</div>
-        <div class="mcc-info">
-          <div class="mcc-title2">${escMR(t('mr.label_horoscope'))}</div>
-        </div>
-        <div class="mcc-pg">${(basePages().length + DYNAMIC_PAGES.length) * 2 + 2}</div>
-      </div>` : '';
-
-  const puzzleRow = PUZZLE ? `
-      <div class="mcc-row" onclick="goPuzzlePage()">
-        <div class="mcc-n">✎</div>
-        <div class="mcc-info">
-          <div class="mcc-title2">${escMR(t('mr.label_puzzle'))}</div>
-        </div>
-        <div class="mcc-pg">${(getPages().length - PUZZLE_PAGE.length) * 2 + 2}</div>
-      </div>` : '';
-
-  return `<div class="mono-contents">
-    <div class="mcc-top"></div>
-    <div class="mcc-head">
-      <div class="mcc-title">Contents</div>
-      <div class="mcc-issue">${tUp('idx.hero_eyebrow')}</div>
+  const pages = getPages();
+  const number = pages.findIndex(page => page.id === 'm-contents');
+  return `<nav class="rd-index" aria-labelledby="index-title" tabindex="-1">
+    <div class="rd-index-head">
+      <div class="rd-index-folio"><span>${escMR(tUp('idx.hero_eyebrow'))}</span><span>${folio(number)}</span></div>
+      <h1 id="index-title">${escMR(t('mr.label_contents'))}</h1>
     </div>
-    <div class="mcc-body">
-      ${rowsHtml}
-      ${horoscopeRow}
-      ${puzzleRow}
-    </div>
-    <div class="mcc-foot">
-      <span class="mcc-foot-t">"The magazine shaped by the people you follow."</span>
-      <span class="mcc-foot-r">reedefined.app</span>
-    </div>
-  </div>`;
+    <ol class="rd-index-list">${pages.map(contentsEntry).join('')}</ol>
+  </nav>`;
 }
 
 function monoHoroscope(start, end){
-  const signs = ZODIAC_ORDER.slice(start, end);
+  const signs = ZODIAC_ORDER.slice(start, end).filter(sign => HOROSCOPES[sign]);
   const cardsHtml = signs.map(sign => {
     const name = (typeof t === 'function') ? t('zodiac.' + sign) : sign;
     const content = HOROSCOPES[sign] || '';
@@ -2008,33 +2115,60 @@ function zodiacSVG(sign){
 // ════════════════════════════════════════════
 // NAVIGATION
 // ════════════════════════════════════════════
+function openingPair(page) {
+  return !isMobileStage() && (page.id === 'm-cover' || page.id === 'm-contents');
+}
+
+function jumpToPage(index){
+  if(!readerReady || !Number.isInteger(index) || !getPages()[index]) return;
+  cur = index;
+  render();
+  document.getElementById('page-right').focus({preventScroll:true});
+}
+
+function showContents(){
+  if(!readerReady || flipAnimating) return;
+  const pages = getPages();
+  const previous = cur;
+  cur = pages.findIndex(page => page.id === 'm-contents');
+  render();
+  const entry = document.querySelector('.rd-entry[data-page="'+previous+'"]');
+  if(entry){
+    entry.setAttribute('data-resume','');
+    entry.focus({preventScroll:true});
+    entry.scrollIntoView({block:'nearest'});
+  } else document.querySelector('.rd-index')?.focus({preventScroll:true});
+}
+
 function nextPage(){
   const pages = getPages();
-  if(cur < pages.length-1){ cur++; render(); }
-  else { cur = 0; render(); }
+  // Page 2 is already visible next to page 1 on wide screens.
+  const next = openingPair(pages[cur]) ? pages.findIndex(page => page.id === 'm-contents') + 1 : cur + 1;
+  cur = next < pages.length ? next : 0;
+  render();
 }
 function prevPage(){
-  if(cur > 0){ cur--; render(); }
+  if(cur > 0 && !openingPair(getPages()[cur])){ cur--; render(); }
 }
 function goArticle(i){
-  cur = Math.min(basePages().length + i, getPages().length-1);
-  render();
-}
-function goHoroscopePage(){
-  // Horoscopes start after the opening spreads and articles, whether
-  // or not a puzzle section follows them — don't count from the end.
-  cur = basePages().length + DYNAMIC_PAGES.length;
-  render();
-}
-function goPuzzlePage(){
-  cur = getPages().length - PUZZLE_PAGE.length;
-  render();
+  jumpToPage(basePages().length + i);
 }
 function setStyle(s){ style=s; cur=0; render(); }
 
 // Keyboard
 document.addEventListener('keydown', e=>{
   if(!readerReady) return;
+  if(e.altKey || e.ctrlKey || e.metaKey || e.target?.closest?.('input,textarea,select,[contenteditable="true"]')) return;
+  if((e.key==='ArrowDown' || e.key==='ArrowUp') && document.querySelector('.rd-index')){
+    const entries = Array.from(document.querySelectorAll('.rd-entry'));
+    if(!entries.length) return;
+    e.preventDefault();
+    const current = entries.indexOf(document.activeElement);
+    const target = current < 0 ? (e.key==='ArrowDown' ? 0 : entries.length-1)
+      : Math.max(0,Math.min(entries.length-1,current + (e.key==='ArrowDown' ? 1 : -1)));
+    entries[target].focus();
+    return;
+  }
   if(e.key==='ArrowRight'||e.key==='ArrowDown') nextPage();
   if(e.key==='ArrowLeft'||e.key==='ArrowUp') prevPage();
   if(e.key==='Escape') location.href='newsstand.html';
@@ -2145,7 +2279,8 @@ stageEl.addEventListener('touchend', e => {
   const startedInEdgeGuard = !forward && touchStartX < EDGE_GUARD;
 
   if(Math.abs(dx) > FLIP_THRESHOLD && Math.abs(dx) > Math.abs(dy) && (forward || cur > 0) && !startedInEdgeGuard){
-    playFlipTransition(forward);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) forward ? nextPage() : prevPage();
+    else playFlipTransition(forward);
     return;
   }
 
@@ -2173,8 +2308,9 @@ document.head.appendChild(style_tag);
 function goToLinkedArticle(){
   const params = new URLSearchParams(location.search);
 
-  if(params.get('horoscope') === '1' && Object.keys(HOROSCOPES).length > 0){
-    cur = basePages().length + DYNAMIC_PAGES.length;
+  const horoscope = getPages().findIndex(page => page.signs);
+  if(params.get('horoscope') === '1' && horoscope >= 0){
+    cur = horoscope;
     return;
   }
   if(params.get('puzzle') === '1' && PUZZLE){
@@ -2185,13 +2321,17 @@ function goToLinkedArticle(){
   const targetId = parseInt(params.get('article'), 10);
   if(targetId){
     if(EDITORS_LETTER_ARTICLE && EDITORS_LETTER_ARTICLE.id === targetId){
-      cur = 1; // Approved letter follows the cover.
+      cur = getPages().findIndex(page => page.id === 'm-editor');
       return;
     }
     const idx = CONTRIBUTIONS.findIndex(a => a.id === targetId);
     if(idx !== -1){ cur = Math.min(basePages().length + idx, getPages().length - 1); return; }
   }
 
+  if(params.get('contents') === '1'){
+    cur = getPages().findIndex(page => page.id === 'm-contents');
+    return;
+  }
   const pageParam = parseInt(params.get('page'), 10);
   if(!isNaN(pageParam) && pageParam >= 0 && pageParam < getPages().length){
     cur = pageParam;
