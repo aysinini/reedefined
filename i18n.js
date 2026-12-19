@@ -68,6 +68,13 @@ const TRANSLATIONS = {
     'newsstand.eyebrow': 'Issue No. {number} · {month}',
     'newsstand.welcome': 'Good morning.',
     'newsstand.sub': 'Your personalised issue is ready.',
+    'flip.pending': "Your issue is taking shape",
+    'flip.before': "This issue comes out on {launch_short}. It opens when a writer you follow has a published article in it.",
+    'flip.waiting': "Your issue will open as soon as a writer you follow has an article in this issue.",
+    'flip.ready': "Your issue is ready",
+    'flip.more': "New articles by writers you follow will appear in this issue as they are published.",
+    'flip.explore': "In the meantime, explore the Newsstand.",
+    'flip.error': "We couldn’t check your issue. You can still browse the Newsstand.",
     'newsstand.open': 'Open Flip Reader',
     'newsstand.contributors': 'Your contributors',
     'newsstand.discover': 'Discover more →',
@@ -302,7 +309,7 @@ const TRANSLATIONS = {
     // Newsstand body
     'ns.issue_h1': 'Issue No. {number}',
     'ns.issue_sub': 'The personal magazine.',
-    'ns.issue_dek': "Every article here was written by a real person about something they genuinely love. Follow the contributors whose taste speaks to you, and your next issue will be shaped entirely by them.",
+    'ns.issue_dek': 'Follow the writers you enjoy. Their articles for this month will appear in your issue as they are published.',
     'ns.stat_contributor': 'Contributor',
     'ns.stat_readers': 'Readers',
     'ns.stat_published': 'Deadline',
@@ -870,6 +877,13 @@ const TRANSLATIONS = {
     'newsstand.eyebrow': 'Ausgabe Nr. {number} · {month}',
     'newsstand.welcome': 'Guten Morgen.',
     'newsstand.sub': 'Deine personalisierte Ausgabe ist bereit.',
+    'flip.pending': "Deine Ausgabe entsteht",
+    'flip.before': "Diese Ausgabe erscheint am {launch_short}. Du kannst sie öffnen, sobald ein Beitrag von jemandem erscheint, dem du folgst.",
+    'flip.waiting': "Du kannst die Ausgabe öffnen, sobald jemand, dem du folgst, einen Beitrag dafür veröffentlicht.",
+    'flip.ready': "Deine Ausgabe ist da",
+    'flip.more': "Neue Beiträge von Autorinnen und Autoren, denen du folgst, erscheinen automatisch in dieser Ausgabe.",
+    'flip.explore': "Stöbere in der Zwischenzeit im Kiosk.",
+    'flip.error': "Wir konnten den Stand deiner Ausgabe nicht prüfen. Du kannst weiterhin im Kiosk stöbern.",
     'newsstand.open': 'Flip-Reader öffnen',
     'newsstand.contributors': 'Deine Autoren',
     'newsstand.discover': 'Mehr entdecken →',
@@ -1099,7 +1113,7 @@ const TRANSLATIONS = {
     // Newsstand body
     'ns.issue_h1': 'Ausgabe Nr. {number}',
     'ns.issue_sub': 'Das persönliche Magazin.',
-    'ns.issue_dek': 'Jeder Artikel hier wurde von einer echten Person über etwas geschrieben, das sie wirklich liebt. Folge den Contributors, deren Geschmack dich anspricht, und deine nächste Ausgabe wird komplett von ihnen geprägt.',
+    'ns.issue_dek': 'Folge den Autorinnen und Autoren, die du gerne liest. Ihre Beiträge für diesen Monat erscheinen nach und nach in deiner Ausgabe.',
     'ns.stat_contributor': 'Autor',
     'ns.stat_readers': 'Leser',
     'ns.stat_published': 'Frist',
@@ -1664,6 +1678,13 @@ const TRANSLATIONS = {
     'newsstand.eyebrow': 'Sayı {number} · {month}',
     'newsstand.welcome': 'Günaydın!',
     'newsstand.sub': 'Bu ayki dergin hazır.',
+    'flip.pending': "Dergin hazırlanıyor",
+    'flip.before': "Yeni sayı {launch_short} günü çıkacak. Takip ettiğin yazarlardan birinin yazısı bu sayıda yayımlandığında dergin açılacak.",
+    'flip.waiting': "Takip ettiğin yazarlardan birinin yazısı bu sayıda yayımlandığında dergin açılacak.",
+    'flip.ready': "Dergin hazır",
+    'flip.more': "Takip ettiğin yazarların yeni yazıları yayımlandıkça bu sayıya eklenecek.",
+    'flip.explore': "Bu sırada buradaki yazıları keşfedebilirsin.",
+    'flip.error': "Derginin durumunu kontrol edemedik. Buradaki yazıları okumaya devam edebilirsin.",
     'newsstand.open': 'Dergiyi aç',
     'newsstand.contributors': 'Takip ettiğin yazarlar',
     'newsstand.discover': 'Yeni yazarlar keşfet →',
@@ -1869,7 +1890,7 @@ const TRANSLATIONS = {
     'cat.tech': 'Teknoloji',
     'ns.issue_h1': 'Sayı {number}',
     'ns.issue_sub': 'Senin dergin.',
-    'ns.issue_dek': 'Burada herkes sevdiği bir konuda yazıyor. Yazılarını beğendiğin isimleri takip et. Gelecek sayıda hepsini bir arada okuyabilirsin.',
+    'ns.issue_dek': 'Yazılarını sevdiğin isimleri takip et. Bu ayki yazıları yayımlandıkça dergine eklenecek.',
     'ns.stat_contributor': 'yazar',
     'ns.stat_readers': 'okurlar',
     'ns.stat_published': 'Son teslim',
@@ -2536,7 +2557,7 @@ let publicationCalendar = [];
 let calendarRequest;
 
 // Writers see the next open call. Readers see the most recent released issue
-// (or a cover-only preview before the first release). Dates are server decisions.
+// (or the launch announcement before the first release). Dates are server decisions.
 function selectEdition(rows, writing = false) {
   const upcoming = rows.find(row => !row.released);
   const latest = rows.filter(row => row.released).at(-1);

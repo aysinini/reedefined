@@ -255,6 +255,29 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
 (async()=>{
   const sb=supabase.createClient('https://gseuejqqwkdjkhxfxxwy.supabase.co','sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy',{auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
   window.__nsSb = sb; // shared client for other top-level scripts (e.g. loadHoroscopeWidget) — a second concurrent client on the same auth storage key intermittently races on first load
+  let refreshReader;
+  function showIssueStatus(result){
+    const wasReady = document.body.classList.contains('has-issue');
+    const ready = result.ready;
+    document.body.classList.toggle('has-issue', ready);
+    const message = (id,key) => {
+      const el = document.getElementById(id);
+      if(el.dataset.i18n !== key){
+        el.dataset.i18n = key;
+        el.textContent = t(key);
+      }
+    };
+    const detail = ({before:'flip.before',follow:'pub.follow',waiting:'flip.waiting',ready:'ns.flip_sub'})[result.state] || 'flip.error';
+    message('personal-status', ready ? 'flip.more' : 'flip.explore');
+    message('edition-heading', ready ? 'flip.ready' : 'flip.pending');
+    message('edition-info', detail);
+    const button = document.querySelector('.flip-cta-btn');
+    button.disabled = !ready;
+    button.hidden = !ready;
+    if(!ready) document.getElementById('ns-horoscope-widget').style.display = 'none';
+    else if(!wasReady) loadHoroscopeWidget();
+  }
+
   let activeCategory='all';
   let contribSubs=[];
   let contribFollows=new Set();
@@ -323,6 +346,8 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
     // Load real articles for "From This Issue"
     loadIssueArticles();
     loadContributorsGrid();
+    if(window.ReaderAccess) refreshReader = ReaderAccess.watch(sb,showIssueStatus,{poll:true});
+    else showIssueStatus({ready:false});
   }
 
   window.setNewsstandCategory = function(cat){
@@ -337,6 +362,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
 
     const isOn = btn.classList.contains('on');
     if(isOn){
+      document.body.classList.remove('has-issue');
       btn.classList.remove('on'); btn.textContent = t('disc.follow');
       const { error } = await sb.from('follows').delete().eq('user_id', session.user.id).eq('contributor_id', contributorId);
       if(error){ console.error('Unfollow failed:', error); btn.classList.add('on'); btn.textContent = t('disc.following'); alert('Could not unfollow: ' + error.message); }
@@ -346,6 +372,9 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
       if(error){ console.error('Follow failed:', error); btn.classList.remove('on'); btn.textContent = t('disc.follow'); alert('Could not follow: ' + error.message); }
       else { notifyFollow(contributorId, session); }
     }
+    if(btn.classList.contains('on')) contribFollows.add(contributorId);
+    else contribFollows.delete(contributorId);
+    refreshReader?.();
   };
 
   async function notifyFollow(contributorId, session){
@@ -698,6 +727,9 @@ body{background:#fff}
 .ey,.ihm,.ihm strong{font:500 12px var(--S);letter-spacing:.07em;color:var(--muted)}
 .ey::before{background:#111}
 .issue-badge.making,.issue-badge.published{font:500 12px var(--S);letter-spacing:0;text-transform:none;background:#f7f7f5;color:#525252;border-radius:0;padding:6px 10px}
+body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden]{display:none!important}
+@media(min-width:1025px){body:not(.has-issue) .ns-edition{grid-template-columns:154px minmax(0,1fr)}}
+#edition-info{line-height:1.55;max-width:60ch}
 .ns-edition{background:#f7f7f5;border:0;border-radius:0;padding:32px;display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:28px}
 .ns-edition-mark{aspect-ratio:3/4;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
 .ns-edition-mark strong{font:400 15px var(--H);letter-spacing:-.06em}.ns-edition-mark span{font:400 40px var(--H)}.ns-edition-mark small{font:500 10px var(--S)}
@@ -745,14 +777,14 @@ body{background:#fff}
 </div></div></nav>
 <!-- Language switcher for phones/tablets (the .util bar holding it is hidden there) -->
 <div class="lang-m" role="group" aria-label="Language"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">EN</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">DE</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">TR</button></div>
-<div class="sec-strip"><div class="ss  on" onclick="ssel(this,'all')" data-i18n="cat.all">All</div><div class="ss" onclick="ssel(this,'culture')" data-i18n="cat.culture">Culture</div><div class="ss" onclick="ssel(this,'sport')" data-i18n="cat.sport">Sport</div><div class="ss" onclick="ssel(this,'cinema')" data-i18n="cat.cinema">Cinema</div><div class="ss" onclick="ssel(this,'fashion')" data-i18n="cat.fashion">Fashion</div><div class="ss" onclick="ssel(this,'music')" data-i18n="cat.music">Music</div><div class="ss" onclick="ssel(this,'food')" data-i18n="cat.food">Food</div><div class="ss" onclick="ssel(this,'literature')" data-i18n="cat.literature">Literature</div><div class="ss" onclick="ssel(this,'travel')" data-i18n="cat.travel">Travel</div><div class="ss" onclick="ssel(this,'art')" data-i18n="cat.art">Art</div><div class="ss" onclick="ssel(this,'nightlife')" data-i18n="cat.nightlife">Nightlife</div><div class="ss" onclick="ssel(this,'beauty')" data-i18n="cat.beauty">Beauty</div><div class="ss" onclick="location.href='magazine-reader.html?horoscope=1'" data-i18n="cat.astrology">Astrology</div><div class="ss" onclick="ssel(this,'design')" data-i18n="cat.design">Design</div><div class="ss" onclick="ssel(this,'tech')" data-i18n="cat.tech">Tech</div></div>
+<div class="sec-strip"><div class="ss  on" onclick="ssel(this,'all')" data-i18n="cat.all">All</div><div class="ss" onclick="ssel(this,'culture')" data-i18n="cat.culture">Culture</div><div class="ss" onclick="ssel(this,'sport')" data-i18n="cat.sport">Sport</div><div class="ss" onclick="ssel(this,'cinema')" data-i18n="cat.cinema">Cinema</div><div class="ss" onclick="ssel(this,'fashion')" data-i18n="cat.fashion">Fashion</div><div class="ss" onclick="ssel(this,'music')" data-i18n="cat.music">Music</div><div class="ss" onclick="ssel(this,'food')" data-i18n="cat.food">Food</div><div class="ss" onclick="ssel(this,'literature')" data-i18n="cat.literature">Literature</div><div class="ss" onclick="ssel(this,'travel')" data-i18n="cat.travel">Travel</div><div class="ss" onclick="ssel(this,'art')" data-i18n="cat.art">Art</div><div class="ss" onclick="ssel(this,'nightlife')" data-i18n="cat.nightlife">Nightlife</div><div class="ss" onclick="ssel(this,'beauty')" data-i18n="cat.beauty">Beauty</div><div class="ss" onclick="if(document.body.classList.contains('has-issue')) location.href='magazine-reader.html?horoscope=1'; else ssel(this,'astrology')" data-i18n="cat.astrology">Astrology</div><div class="ss" onclick="ssel(this,'design')" data-i18n="cat.design">Design</div><div class="ss" onclick="ssel(this,'tech')" data-i18n="cat.tech">Tech</div></div>
 <div class="page">
   <div class="ih">
     <div class="ih-g">
       <div>
         <div class="ey" data-i18n="ns.masthead_date">Reedefined · February 2027</div>
         <h1 class="ih1"><span data-i18n="ns.issue_h1">Issue No. 1</span> <span class="issue-badge making"><span class="ib-dot"></span><span data-i18n="ns.issue_making">In the Making</span></span><br><em data-i18n="ns.issue_sub">The personal magazine.</em></h1>
-        <p class="ih-dek" data-i18n="ns.issue_dek">Every article here was written by a real person about something they genuinely love. Follow the contributors whose taste speaks to you, and your next issue will be shaped entirely by them.</p>
+        <p class="ih-dek" data-i18n="ns.issue_dek">Follow the writers you enjoy. Their articles for this month will appear in your issue as they are published.</p>
         <div class="ih-meta">
           <div class="ihm"><strong id="issue-author-count">—</strong> <span data-i18n="ns.stat_contributor">Contributor</span></div><div class="ihsep"></div>
           <div class="ihm"><strong data-i18n="ns.stat_new">New</strong> <span data-i18n="ns.stat_readers">Readers</span></div><div class="ihsep"></div>
@@ -762,7 +794,7 @@ body{background:#fff}
       </div>
       <div class="yib">
         <div class="yib-hd"><span class="yib-l" data-i18n="ns.your_issue">Your Issue</span><span class="yib-r" data-i18n="ns.current_month">February 2027</span></div>
-        <div style="padding:24px 20px;text-align:center;color:var(--light);font-family:var(--H);font-size:13px;line-height:1.6" data-i18n="ns.your_issue_empty">No articles yet, follow contributors on the Discover page and your issue will fill up here.</div>
+        <div style="padding:24px 20px;text-align:center;color:var(--light);font-family:var(--H);font-size:13px;line-height:1.6" id="personal-status" data-i18n="flip.explore">In the meantime, explore the Newsstand.</div>
       </div>
     </div>
   </div>
@@ -774,10 +806,10 @@ body{background:#fff}
       <strong>Reedefined</strong><span data-issue-date="cover">01</span><small data-issue-date="month">February 2027</small></div>
       <div>
         <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:12px" data-i18n="ns.flip_eyebrow">Digital Edition</div>
-        <div style="font-family:var(--H);font-style:italic;font-weight:400;font-size:30px;color:var(--ink);margin-bottom:6px" data-i18n="ns.flip_title">Turn every page.</div>
-        <div style="font-family:var(--H);font-size:13px;color:var(--muted)" data-i18n="ns.flip_sub">Flip through Issue No. 1 like a real magazine, spread by spread.</div>
+        <div style="font-family:var(--H);font-style:italic;font-weight:400;font-size:30px;color:var(--ink);margin-bottom:6px" id="edition-heading" data-i18n="flip.pending">Your issue is taking shape</div>
+        <div style="font-family:var(--H);font-size:13px;color:var(--muted)" id="edition-info" role="status" data-i18n="common.loading">Loading…</div>
       </div>
-      <button class="flip-cta-btn" onclick="location.href='magazine-reader.html'">
+      <button hidden disabled data-reader-only class="flip-cta-btn" onclick="location.href='magazine-reader.html'">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.1" style="transition:stroke .2s">
           <path d="M12 5.5c-2.2-1.4-5-1.9-9-1.3v14.6c4-.6 6.8-.1 9 1.3 2.2-1.4 5-1.9 9-1.3V4.2c-4-.6-6.8-.1-9 1.3z"/>
           <path d="M12 5.5v14.6"/>
@@ -785,14 +817,14 @@ body{background:#fff}
         <span data-i18n="newsstand.open">Open Flip Reader</span>
       </button>
     </div>
-    <div id="ns-horoscope-widget" class="ns-extra" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?horoscope=1'">
+    <div id="ns-horoscope-widget" data-reader-only class="ns-extra" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?horoscope=1'">
       <div style="min-width:0">
         <div style="font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px" data-i18n="ns.horoscope_widget_eyebrow">This Month's Horoscopes</div>
         <div id="ns-horoscope-preview" style="font-family:var(--S);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
       </div>
       <span style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex-shrink:0" data-i18n="ns.horoscope_widget_cta">See all signs →</span>
     </div>
-    <div class="ns-extra" style="margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?puzzle=1'">
+    <div data-reader-only class="ns-extra" style="margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?puzzle=1'">
       <div style="min-width:0">
         <div style="font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px" data-i18n="ns.puzzle_widget_eyebrow">This Issue's Puzzle</div>
         <div style="font-family:var(--S);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-i18n="ns.puzzle_widget_desc">Solve this month's crossword, right in the flip reader.</div>
@@ -852,7 +884,7 @@ document.addEventListener('DOMContentLoaded', renderUtilDate);
 // with a CTA into the full flip-book page.
 window.loadHoroscopeWidget = async function(){
   const widget = document.getElementById('ns-horoscope-widget');
-  if(!widget) return;
+  if(!widget || !document.body.classList.contains('has-issue')) return;
   const escNS = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   try {
     // Reuse the page's existing Supabase client when available — a second
@@ -876,13 +908,13 @@ window.loadHoroscopeWidget = async function(){
     }).join('&nbsp;&nbsp;·&nbsp;&nbsp;');
     const previewEl = document.getElementById('ns-horoscope-preview');
     if(previewEl) previewEl.innerHTML = preview;
-    widget.style.display = 'flex';
+    if(document.body.classList.contains('has-issue')) widget.style.display = 'flex';
   } catch(e){
     console.error('Failed to load horoscope widget:', e);
     widget.style.display = 'none';
   }
 };
-document.addEventListener('DOMContentLoaded', loadHoroscopeWidget);
+
 </script>
 <!-- PWA Install Banner -->
 <div id="pwa-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--ink);padding:14px 20px;display:none;align-items:center;justify-content:space-between;gap:16px;z-index:1000;box-shadow:0 -4px 24px rgba(0,0,0,.3)">
@@ -940,5 +972,6 @@ if(isIOS && !isInStandalone && !localStorage.getItem('pwa-dismissed') && !window
 }
 </script>
 <script src="/i18n.js"></script>
+<script src="/reader-access.js"></script>
 <script src="mobile-navigation.js" defer></script>
 </body></html>

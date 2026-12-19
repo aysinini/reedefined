@@ -508,6 +508,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 
 <!-- SESSION GUARD + SUPABASE -->
 <script src="/i18n.js"></script>
+<script src="/reader-access.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="session-storage.js"></script>
 <script>
@@ -578,11 +579,11 @@ function renderContribs(){
 }
 
 // ── RENDER PUBLIC ISSUES ──
+let readerAvailable = false;
 function renderPublic(){
   const grid = document.getElementById('public-grid');
-  // The whole section only shows once Supabase has at least one public
-  // issue; a filter/search with no match still shows "No public issues match."
-  document.getElementById('public-sec').hidden = PUBLIC_ISSUES.length === 0;
+  document.getElementById('public-sec').hidden = !readerAvailable || PUBLIC_ISSUES.length === 0;
+  if(!readerAvailable){ grid.innerHTML = ''; return; }
   const filtered = PUBLIC_ISSUES.filter(p => {
     const name = (p.name || '').toLowerCase();
     const matchFilter = activeFilter==='all' || p.beats.map(b=>b.toLowerCase()).includes(activeFilter);
@@ -742,6 +743,7 @@ async function toggleFollowById(id, btn){
       notifyFollow(id, session);
     }
   }
+  refreshReader?.();
 }
 
 async function notifyFollow(contributorId, session){
@@ -780,7 +782,7 @@ async function loadFollowedState(){
 
 // ── VIEW ISSUE ──
 function viewIssue(id){
-  location.href = 'magazine-reader.html';
+  location.href = readerAvailable ? 'magazine-reader.html' : 'newsstand.html';
 }
 // ── LOAD PUBLIC ISSUES ── readers who opted in (public_issues.opted_in;
 // RLS lets anyone read those rows). Names come from profiles.
@@ -806,7 +808,7 @@ async function loadPublicIssues(){
 }
 
 function viewPublicIssue(id){
-  location.href = 'magazine-reader.html';
+  location.href = readerAvailable ? 'magazine-reader.html' : 'newsstand.html';
 }
 
 // ── OPT IN ──
@@ -950,6 +952,12 @@ initFeatured();
 loadPublicationCalendar(sb).then(() => { applyUtilSignin(); loadRealContributors(); });
 loadPublicIssues();
 loadFollowedState();
+const refreshReader = window.ReaderAccess?.watch(sb, status => {
+  if(readerAvailable !== status.ready){
+    readerAvailable = status.ready;
+    renderPublic();
+  }
+});
 </script>
 
 <!-- PWA Install Banner -->

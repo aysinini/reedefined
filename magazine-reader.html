@@ -566,8 +566,14 @@ body{font-family:var(--rd-sans)}
 .ma2-text,.mh-sign-text{font-size:15px;line-height:1.75}
 .ma2-eyebrow,.ma2-byline,.mh-issue,.pz-issue,.mcc-cat,.mcc-by{font-family:var(--rd-sans);font-weight:500;letter-spacing:.1em}
 </style><link rel="stylesheet" href="journal-art.css">
+<style>
+body[data-reader-pending] > :not(#reader-loading),body:not([data-reader-pending]) #reader-loading{display:none!important}
+#reader-loading{margin:auto;padding:2rem;color:#54514b;background:#fff;font:16px/1.6 var(--rd-sans,sans-serif);text-align:center}
+#reader-loading a{display:block;color:inherit}
+</style>
 </head>
-<body>
+<body data-reader-pending>
+<p id="reader-loading" role="status"><span data-i18n="common.loading">Loading…</span><a href="newsstand.html" data-i18n="dash.newsstand">Newsstand</a></p>
 
 <!-- READER BAR -->
 <div class="reader-bar">
@@ -639,6 +645,7 @@ body{font-family:var(--rd-sans)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="session-storage.js"></script>
 <script src="/i18n.js"></script>
+<script src="/reader-access.js"></script>
 <script>
 // Issue dates come from the ISSUE object in i18n.js. Most labels below sit
 // under CSS text-transform:uppercase, which turns Turkish i into I instead
@@ -676,7 +683,7 @@ let CONTRIBUTIONS = []; // loaded articles
 // Per-article translation state, keyed by contribution id -- shares the
 // same server-side translations cache as article.html (translate-article
 // writes into contributions.translations, which is already included here
-// since loadContributions() requests translations).
+// since ReaderAccess requests translations).
 let MR_ACTIVE_TRANSLATION = {}; // { [contributionId]: 'tr'|'de' }
 let MR_TRANSLATING = {};        // { [contributionId]: true } while in flight
 
@@ -689,43 +696,59 @@ const SBK_MR = 'sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy';
 const readerClient = supabase.createClient(SBU_MR, SBK_MR, {auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
 let emptyIssueKey = 'pub.none';
 
-async function loadContributions(sb) {
-  CONTRIBUTIONS = [];
-  EDITORS_LETTER_ARTICLE = null;
-  DYNAMIC_PAGES = [];
-  if (!ISSUE.released) {
-    emptyIssueKey = ISSUE.released === false ? 'pub.before' : 'pub.unavailable';
+let readerReady = false, readerVersion, readerUser, readerGeneration = 0;
+function leaveReader(){
+  readerGeneration++;
+  readerReady = false;
+  document.body.setAttribute('data-reader-pending','');
+  location.replace('newsstand.html');
+}
+
+async function syncReader(status){
+  const ticket = ++readerGeneration;
+  if(!status.ready || (readerUser && readerUser !== status.uid)) return leaveReader();
+  if(readerReady && status.version === readerVersion){
+    document.body.removeAttribute('data-reader-pending');
     return;
   }
-  emptyIssueKey = 'pub.none';
   try {
-    const { data: { session }, error: sessionError } = await sb.auth.getSession();
-    if (sessionError) throw sessionError;
-    const fields = 'id,user_id,title,tagline,body,photos,products,videos,category,translations,profiles';
-    const { data: letter, error: letterError } = await issueColumns(sb, fields)
-      .eq('is_editors_letter', true).maybeSingle();
-    if (letterError) throw letterError;
-    EDITORS_LETTER_ARTICLE = letter || null;
+    // Poll only for IDs and revisions. Download full text when the issue changes.
+    const result = status.full ? status : await ReaderAccess.read(readerClient,{full:true});
+    if(ticket !== readerGeneration) return;
+    if(!result.ready || result.uid !== status.uid) return leaveReader();
 
-    // A follow lookup failure must never silently turn a personal issue into the full catalogue.
-    if (!session) { emptyIssueKey = 'pub.follow'; return; }
-    const { data: follows, error: followError } = await sb.from('follows')
-      .select('contributor_id').eq('user_id', session.user.id);
-    if (followError || !follows) throw followError || new Error('No follow data');
-    const authors = [...new Set([session.user.id, ...follows.map(f => f.contributor_id)])];
-    const { data: articles, error } = await issueColumns(sb, fields)
-      .eq('is_editors_letter', false).in('user_id', authors)
-      .order('updated_at', { ascending: false }).order('id');
-    if (error) throw error;
-    if (!articles?.length && !follows.length) emptyIssueKey = 'pub.follow';
-    CONTRIBUTIONS = articles || [];
+    const fields = 'id,user_id,title,tagline,body,photos,products,videos,category,translations,profiles';
+    const [letter] = await Promise.all([
+      issueColumns(readerClient,fields).eq('is_editors_letter',true).maybeSingle(),
+      ...(!readerReady ? [loadHoroscopes(),loadPuzzle(),applyMyPortalLink()] : [])
+    ]);
+    if(ticket !== readerGeneration) return;
+
+    const current = readerReady && getPages()[cur];
+    const scrollTop = document.querySelector('#page-right .mr-body')?.scrollTop;
+    EDITORS_LETTER_ARTICLE = letter.data || null;
+    CONTRIBUTIONS = result.articles;
     DYNAMIC_PAGES = CONTRIBUTIONS.map((article, i) => ({
       id: 'm-article-' + i, label: article.profiles?.name || t('mr.contributor_fallback'),
       left: 'article-ad-' + i, right: 'article-full-' + i, article
     }));
-  } catch (e) {
-    console.error('Failed to load contributions:', e);
-    emptyIssueKey = 'pub.unavailable';
+    if(current){
+      // A newer story can move the open article to a different spread.
+      cur = Math.max(0, getPages().findIndex(p => current.article
+        ? p.article?.id === current.article.id : p.id === current.id));
+    } else goToLinkedArticle();
+    readerUser = result.uid;
+    readerVersion = result.version;
+    readerReady = true;
+    document.body.removeAttribute('data-reader-pending');
+    render();
+    if(scrollTop && current?.article && getPages()[cur].article?.id === current.article.id){
+      const body = document.querySelector('#page-right .mr-body');
+      if(body) body.scrollTop = scrollTop;
+    }
+  } catch(e) {
+    console.error('Unable to open issue', e);
+    if(ticket === readerGeneration) leaveReader();
   }
 }
 
@@ -867,6 +890,7 @@ function zoomOut(){ if(zoomIdx > 0){ zoomIdx--; applyZoom(); } }
 function resetZoom(){ zoomIdx = 0; applyZoom(); }
 
 function render(){
+  if(!readerReady) return;
   resetZoom();
   const pages = getPages();
   cur = Math.min(cur,pages.length-1);
@@ -2010,6 +2034,7 @@ function setStyle(s){ style=s; cur=0; render(); }
 
 // Keyboard
 document.addEventListener('keydown', e=>{
+  if(!readerReady) return;
   if(e.key==='ArrowRight'||e.key==='ArrowDown') nextPage();
   if(e.key==='ArrowLeft'||e.key==='ArrowUp') prevPage();
   if(e.key==='Escape') location.href='newsstand.html';
@@ -2190,12 +2215,12 @@ async function applyMyPortalLink(){
   }
 }
 
-(async function init() {
-  await loadPublicationCalendar(readerClient);
-  await Promise.all([loadContributions(readerClient), loadHoroscopes(), loadPuzzle(), applyMyPortalLink()]);
-  goToLinkedArticle();
-  render();
-})();
+window.addEventListener('pagehide', () => {
+  readerGeneration++;
+  document.body.setAttribute('data-reader-pending','');
+});
+if(window.ReaderAccess) ReaderAccess.watch(readerClient,syncReader,{poll:true,full:true});
+else leaveReader();
 
 // ── SHARE ──
 function openShare(){
