@@ -136,10 +136,11 @@ function mockClient() {
     assert.equal(await page.evaluate(()=>localStorage.getItem('rd-ada-style-v1:writer')),null);
     console.log('PASS Note, selected social post, photo re-encoding, opt-in previous turn, preference deletion');
     await page.evaluate(()=>window.fail=true);await l('#ada-question').fill('A request');await send();
+    await page.waitForFunction(()=>!document.querySelector('#ada-fields').disabled);
     assert.match(await l('#ada-state').textContent(),/dakikada/);
     await page.evaluate(()=>{window.fail=false;window.hold=true;});
     await send();await page.waitForFunction(()=>window.release);await click('#ada-clear');
-    await page.evaluate(()=>window.release());await page.waitForTimeout(100);
+    await page.evaluate(async()=>{window.release();await new Promise(r=>requestAnimationFrame(r));});
     assert.equal(await l('#ada-log article').count(),0);
     await page.evaluate(()=>{window.hold=false;window.authEvent('SIGNED_OUT',null);});
     assert.ok(!await l('#ada').isVisible());
@@ -150,7 +151,7 @@ function mockClient() {
       if(width===320)await tr('de');if(width===390)await tr('tr');
       await click(width<=950?'.ada-mobile':'.ada-intro');
       await l('#ada[open]').waitFor();
-      await checkWidth();if(width===390)await snap('ada-mobile');
+      await snap('ada-'+width);await checkWidth();
       await page.keyboard.press('Escape');
       assert.ok(!await l('#ada').isVisible());
       assert.ok(await l('#col-category').isVisible());
