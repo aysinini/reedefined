@@ -270,7 +270,21 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 .rd-cover-caption{margin-left:auto}
 .rd-cover-arrow{font-size:18px}
 .rd-cover-stage:focus-visible{outline:2px solid currentColor;outline-offset:6px}
-.manifesto{background:#111;color:#fff;padding:clamp(60px,9vw,120px) 0}.manifesto .m-label,.manifesto .m-text{color:#fff}.m-text{font-size:clamp(24px,3vw,40px);line-height:1.5}.how-n{font-weight:400;color:#111;font-style:italic}.how-t{font-weight:400;font-size:24px}.contrib-card{border:0;border-top:1px solid #111;background:#f7f7f5}.cc-quote{border:0;padding:0;font-style:italic}.cta{background:#f7f7f5}.footer-logo img{filter:invert(1)}
+.hero-free,.m-links{display:flex;align-items:baseline;gap:4px 20px;flex-wrap:wrap;line-height:1.55;letter-spacing:0}
+.hero-free a,.m-links a{color:#263e50;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#8e9694}
+.hero-free a:hover,.m-links a:hover{text-decoration-color:currentColor}
+.manifesto{scroll-margin-top:94px;background:#faf5eb;color:#213247;padding:clamp(44px,6.2vw,86px) 0}
+.manifesto-inner{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);align-items:start;gap:clamp(28px,5vw,68px)}
+.manifesto .m-label{padding:0 0 16px;font:600 12px/1.5 var(--S);letter-spacing:.14em;color:#804629}
+.manifesto .m-text{font-size:clamp(29px,3.1vw,43px);line-height:1.22;letter-spacing:-.04em;text-wrap:balance;color:inherit}
+.m-plan{font:400 16px/1.76 var(--S);margin:22px 0 14px;max-width:66ch;color:#394552}
+.m-links{font:500 14px/1.65 var(--S);gap:0 26px}
+.m-links a{padding:10px 0}
+@media(max-width:800px){
+  .manifesto-inner{grid-template-columns:minmax(0,1fr);gap:0}
+  .m-plan{font-size:15px;margin-top:16px}
+}
+.how-n{font-weight:400;color:#111;font-style:italic}.how-t{font-weight:400;font-size:24px}.contrib-card{border:0;border-top:1px solid #111;background:#f7f7f5}.cc-quote{border:0;padding:0;font-style:italic}.cta{background:#f7f7f5}.footer-logo img{filter:invert(1)}
 .fade{opacity:1;transform:none}.fade.in{opacity:1;transform:none}
 @media(max-width:850px){.hero-inner{grid-template-columns:minmax(0,1fr);max-width:720px;gap:24px}.hero-sub{max-width:none}.hero-h1 br{display:none}.hero-h1 span{display:inline}.hero-h1 span:not(:last-child)::after{content:" "}}
 @media(max-width:640px){.hero-cta-btns{align-items:stretch}.nav-logo .rd-brand-wordmark{width:112px!important}.nav-inner{gap:6px}.nav-right>div{margin-right:0!important}.hero-h1{font-size:clamp(36px,9vw,56px)}}
@@ -321,14 +335,17 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
       <h1 class="hero-h1"><span data-i18n="idx.hero_h1_1">The magazine</span><br><span data-i18n="idx.hero_h1_2">shaped by the</span><br><span style="color:var(--teal)" data-i18n="idx.hero_h1_3">people you follow.</span></h1>
     </div>
     <div class="hero-bottom">
-      <p class="hero-sub" data-i18n="idx.hero_sub">Every month, a personalised issue assembled from the writers, critics and creators you choose to follow. No algorithm. No feed. Just the people whose taste you trust, in one place, once a month.</p>
+      <p class="hero-sub" data-i18n="idx.hero_sub">Choose the writers, critics and artists you want to follow. Every month, their work comes together in your own free issue of Reedefined. You decide what you read, without an algorithm.</p>
       <div class="hero-cta-side">
         <div class="hero-cta-label" data-i18n="idx.cta_label">Join the first issue</div>
         <div class="hero-cta-btns">
           <button class="btn-hero-p" onclick="location.href='portal.html'" data-i18n="idx.start_reading">Start Reading →</button>
           <button class="btn-hero-s" onclick="location.href='portal.html'" data-i18n="idx.become_contributor">Become a Contributor</button>
         </div>
-        <div class="hero-free" data-i18n="idx.free_line">Free to read. Free to follow.</div>
+        <div class="hero-free">
+          <span data-i18n="idx.free_line">Free to read. Free to follow.</span>
+          <a href="#our-model" data-i18n="share.link">Our profit-sharing plan ↓</a>
+        </div>
       </div>
       <a class="rd-cover-stage" href="newsstand.html">
         <span class="rd-cover-folio">
@@ -343,10 +360,17 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 </section>
 
 <!-- MANIFESTO -->
-<section class="manifesto">
+<section class="manifesto" id="our-model" aria-labelledby="model-title">
   <div class="manifesto-inner fade">
     <div class="m-label" data-i18n="idx.manifesto_label">What we believe</div>
-    <p class="m-text" data-i18n="idx.manifesto_text">The internet gave everyone a voice. Algorithms decided who would be heard. <strong>Reedefined puts that choice back in your hands.</strong> You choose who writes for your magazine. You choose whose taste shapes your monthly issue. No two readers receive the same magazine, because no two readers are the same person.</p>
+    <div>
+      <h2 class="m-text" id="model-title" data-i18n="idx.manifesto_text">The people who make Reedefined should share in its success.</h2>
+      <p class="m-plan" data-i18n="share.model">We want to keep Reedefined free for readers. As our readership grows, we plan to introduce advertising and brand partnerships. Once we cover our operating costs, we aim to share a portion of any profit with our contributors and the illustrators we select for each cover.</p>
+      <div class="m-links">
+        <a href="why-contribute.html#profit-sharing" data-i18n="share.writers">For contributors →</a>
+        <a href="cover-brief.html#cover-call" data-i18n="share.art">For cover illustrators →</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -395,7 +419,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
     <div class="contrib-right">
       <div class="contrib-card fade">
         <div class="cc-label" data-i18n="idx.editor_label">Editor in Chief</div>
-        <div class="cc-name">Ayşegül Sinmaz</div>
+        <div class="cc-name">Ayşegül S.</div>
         <div class="cc-role" data-i18n="idx.editor_role">Culture · Everything</div>
         <div class="cc-quote" data-i18n="idx.editor_quote">"A magazine made of everyone who makes it. Every month, assembled just for you."</div>
       </div>
