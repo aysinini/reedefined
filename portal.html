@@ -380,6 +380,30 @@ async function redirectSignedInUser(session){
   location.href=(p&&p.role==='contrib')?'choose.html':'newsstand.html';
 }
 
+// Keep the active step's translation keys in sync with the language switcher.
+// A verification address is always plain text, outside the translated label.
+function setPortalHeading(eyebrow, title, subtitle, email){
+  for(const [id,key] of [['eyebrow',eyebrow],['main-h',title],['main-sub',subtitle]]){
+    const el=document.getElementById(id);
+    if(id==='main-sub' && email){
+      el.removeAttribute('data-i18n');
+      const label=document.createElement('span');
+      label.dataset.i18n=key;
+      label.textContent=t(key);
+      el.replaceChildren(label, ' ('+email+')');
+    }else{
+      el.dataset.i18n=key;
+      el.textContent=t(key);
+    }
+  }
+}
+
+function showSignupHeading(){
+  const writing=suRole==='contrib';
+  setPortalHeading(writing?'p.contrib_t':'p.reader_t','p.your_details_h',
+    writing?'p.details_writer':'p.details_reader');
+}
+
 function showResetPasswordPane(){
   inPasswordRecovery=true;
   document.getElementById('pane-si').classList.remove('on');
@@ -387,15 +411,7 @@ function showResetPasswordPane(){
   document.getElementById('pane-su').classList.remove('on');
   document.getElementById('pane-su-otp').classList.remove('on');
   document.getElementById('pane-reset').classList.add('on');
-  // This can run before DOMContentLoaded (auth state resolves early), which
-  // would otherwise race with i18n.js's own DOMContentLoaded handler
-  // overwriting these via their data-i18n attributes. Drop the attributes
-  // so applyLang() leaves this custom copy alone regardless of timing.
-  const eyebrowEl=document.getElementById('eyebrow'), mainHEl=document.getElementById('main-h'), mainSubEl=document.getElementById('main-sub');
-  eyebrowEl.removeAttribute('data-i18n'); mainHEl.removeAttribute('data-i18n'); mainSubEl.removeAttribute('data-i18n');
-  eyebrowEl.textContent=t('p.reset_pw_h');
-  mainHEl.textContent=t('p.reset_pw_h');
-  mainSubEl.textContent=t('p.reset_pw_sub');
+  setPortalHeading('p.reset_label','p.reset_pw_h','p.reset_pw_sub');
 }
 
 // PASSWORD_RECOVERY fires distinctly from a normal session when the user
@@ -444,26 +460,20 @@ function switchTab(tab){
   inPasswordRecovery=false;
   clearMsgs();
   const si=tab==='si';
-  document.getElementById('eyebrow').textContent=si?t('p.welcome_back'):t('p.join');
-  document.getElementById('main-h').textContent=si?t('p.signin_h'):t('p.create_h');
-  document.getElementById('main-sub').textContent=si?t('p.signin_sub'):t('p.create_sub');
+  setPortalHeading(si?'p.welcome_back':'p.join',si?'p.signin_h':'p.create_h',si?'p.signin_sub':'p.create_sub');
 }
 
 function chooseRoleAndContinue(r){
   suRole=r;
   document.getElementById('pane-su-role').classList.remove('on');
   document.getElementById('pane-su').classList.add('on');
-  document.getElementById('eyebrow').textContent = r==='contrib' ? 'Contributor & Reader' : 'Reader';
-  document.getElementById('main-h').textContent=t('p.your_details_h');
-  document.getElementById('main-sub').textContent = r==='contrib' ? "You'll be able to write and read." : "You'll read your personalised issue.";
+  showSignupHeading();
 }
 
 function backToRoleChoice(){
   document.getElementById('pane-su').classList.remove('on');
   document.getElementById('pane-su-role').classList.add('on');
-  document.getElementById('eyebrow').textContent=t('p.join');
-  document.getElementById('main-h').textContent=t('p.create_h');
-  document.getElementById('main-sub').textContent=t('p.create_sub');
+  setPortalHeading('p.join','p.create_h','p.create_sub');
 }
 
 function togglePw(id,btn){
@@ -556,9 +566,7 @@ async function doSignUp(){
   document.getElementById('su-otp-code').value='';
   document.getElementById('pane-su').classList.remove('on');
   document.getElementById('pane-su-otp').classList.add('on');
-  document.getElementById('eyebrow').textContent=t('p.verify_email_h');
-  document.getElementById('main-h').textContent=t('p.verify_email_h');
-  document.getElementById('main-sub').textContent=`${t('p.verify_email_sub')} (${email})`;
+  setPortalHeading('p.verify_label','p.verify_email_h','p.verify_email_sub',email);
   clearMsgs();
 }
 
@@ -605,9 +613,7 @@ function backToSignupDetails(){
   pendingSignup=null;
   document.getElementById('pane-su-otp').classList.remove('on');
   document.getElementById('pane-su').classList.add('on');
-  document.getElementById('eyebrow').textContent = suRole==='contrib' ? 'Contributor & Reader' : 'Reader';
-  document.getElementById('main-h').textContent=t('p.your_details_h');
-  document.getElementById('main-sub').textContent = suRole==='contrib' ? "You'll be able to write and read." : "You'll read your personalised issue.";
+  showSignupHeading();
   clearMsgs();
 }
 

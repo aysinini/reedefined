@@ -220,7 +220,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <div class="hero-inner rd-advertise">
     <div>
       <div class="hero-eyebrow" data-i18n="adv.hero_eyebrow">Advertising</div>
-      <h1 class="hero-h1">Reach the people<br>who pay attention.</h1>
+      <h1 class="hero-h1" data-i18n="adv.h1">Reach the people<br>who pay attention.</h1>
       <p class="hero-sub" data-i18n="adv.hero_sub">Reedefined readers don't scroll past. They choose what they read, who they follow, and what lands in their issue. Your brand appears in a context people actually trust.</p>
       <div class="hero-cta">
         <button class="btn-teal" onclick="document.getElementById('enquiry').scrollIntoView({behavior:'smooth'})" data-i18n="adv.enquire_now">Enquire Now →</button>
@@ -253,7 +253,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <section class="why">
   <div class="why-inner">
     <div class="sec-eyebrow" data-i18n="adv.why_h">Why Reedefined</div>
-    <h2 class="sec-h">Editorial context.<br>Personal reach.</h2>
+    <h2 class="sec-h" data-i18n="adv.why_title">Editorial context.<br>Personal reach.</h2>
     <div class="why-grid">
       <div class="why-card">
         <div class="wc-n">01</div>
@@ -278,7 +278,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <section class="formats" id="formats">
   <div class="formats-inner">
     <div class="sec-eyebrow" data-i18n="adv.formats_h">Ad Formats</div>
-    <h2 class="sec-h">How your brand appears<br>in the magazine.</h2>
+    <h2 class="sec-h" data-i18n="adv.formats_title">How your brand appears<br>in the magazine.</h2>
     <div class="format-grid">
       <div class="fc">
         <div class="fc-eyebrow" data-i18n="adv.fmt1_eyebrow">Full Spread</div>
@@ -319,12 +319,12 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <div class="enquiry-inner">
     <div class="sec-eyebrow" data-i18n="adv.contact_h">Get in Touch</div>
     <h2 class="sec-h" style="margin-bottom:32px" data-i18n="adv.contact_sub">Start the conversation.</h2>
-    <div class="form-success" id="form-success">Thank you — we'll be in touch within 48 hours. For urgent enquiries, write directly to <a href="mailto:advertising@reedefined.app" style="color:var(--teal)">advertising@reedefined.app</a></div>
+    <div class="form-success" id="form-success"><span data-i18n="adv.thank_you">Thank you — we'll be in touch within 48 hours. For urgent enquiries, write directly to</span> <a href="mailto:advertising@reedefined.app" style="color:var(--teal)">advertising@reedefined.app</a></div>
     <form id="adform" onsubmit="submitEnquiry(event)">
       <div class="form-row">
         <div class="form-field">
-          <label class="form-label" data-i18n="brief.f_name">Your Name</label>
-          <input class="form-input" type="text" id="ad-name" placeholder="Full name" data-i18n-placeholder="p.full_name" required>
+          <label class="form-label" data-i18n="adv.name">Your Name</label>
+          <input class="form-input" type="text" id="ad-name" placeholder="Full name" data-i18n-placeholder="adv.name" required>
         </div>
         <div class="form-field">
           <label class="form-label" data-i18n="adv.brand_company">Brand / Company</label>
@@ -332,18 +332,18 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         </div>
       </div>
       <div class="form-field">
-        <label class="form-label" data-i18n="portal.waitlist.email">Email Address</label>
+        <label class="form-label" data-i18n="adv.email">Email Address</label>
         <input class="form-input" type="email" id="ad-email" placeholder="your@email.com" required>
       </div>
       <div class="form-row">
         <div class="form-field">
-          <label class="form-label" for="ad-format" data-i18n="brief.spec_format">Format</label>
+          <label class="form-label" for="ad-format" data-i18n="adv.format_label">Format</label>
           <select class="form-input form-select" id="ad-format">
             <option value="" data-i18n="adv.select_format">Select a format</option>
             <option data-i18n="adv.opt_double_spread">Double Page Spread</option>
-            <option>Full Page</option>
-            <option>Sponsored Column</option>
-            <option>Cover Partnership</option>
+            <option value="Full Page" data-i18n="adv.fmt2_name">Full Page</option>
+            <option value="Sponsored Column" data-i18n="adv.fmt3_name">Sponsored Column</option>
+            <option value="Cover Partnership" data-i18n="adv.fmt4_name">Cover Partnership</option>
             <option data-i18n="adv.opt_not_sure">Not sure yet</option>
           </select>
         </div>
