@@ -58,6 +58,7 @@
       if (photo.complete) observer.observe(portrait);
       else photo.addEventListener('load',() => observer.observe(portrait),{once:true});
     }
+    portrait.addEventListener('ada:greet',wink);
     portrait.addEventListener('pointerenter',e => {
       if (e.pointerType === 'mouse') wink();
     });

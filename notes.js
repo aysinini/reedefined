@@ -27,6 +27,18 @@
     }).then(text => {
       const doc = new DOMParser().parseFromString(text, 'text/html');
       const items = [...doc.querySelectorAll('#notes-contents > li')];
+      // Share the public archive with the reader guide. Never use a private issue.
+      if (mode==='home' || mode==='stand') {
+        const labels = (item,field) => Object.fromEntries(['tr','en','de'].map(lang =>
+          [lang,item.querySelector('.nl-'+field+'[lang="'+lang+'"]')?.textContent.trim()]));
+        window.adaReaderNotes = items.map(item=>{
+          const href=item.querySelector('a')?.getAttribute('href')||'';
+          const img=item.querySelector('img')?.getAttribute('src');
+          const titles=labels(item,'title');
+          if (!/^\/?notes-[a-z0-9-]+(?:\.html)?$/.test(href) || !Object.values(titles).every(Boolean)) return null;
+          return {href,topic:item.dataset.topic,titles,decks:labels(item,'deck'),img,news:!img};
+        }).filter(Boolean);
+      }
       const preview = mode === 'discover' ? items : items.slice(0, 3);
       list.replaceChildren(...preview.map(item => document.importNode(item, true)));
       update();

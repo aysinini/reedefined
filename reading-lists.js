@@ -45,6 +45,8 @@
       ]
     }
   };
+  // The reader guide follows the same weekly list, including translations.
+  window.adaReaderBooks = () => (editions[getLang()] || editions.en).books;
   const tracks = [
     ['Last Christmas','Wham!','2FRnf9qhLbvw8fu4IBXx78'],
     ['All I Want for Christmas Is You','Mariah Carey','0bYg9bo50gSsH3LtXe2SQn'],
