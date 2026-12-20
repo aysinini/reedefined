@@ -37,6 +37,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   // Only handle GET requests for our own pages
   if (e.request.method !== 'GET') return;
+  // Let the browser handle audio range requests (partial responses are not cacheable).
+  if (e.request.destination === 'audio' || e.request.headers.has('range')) return;
   if (!e.request.url.includes(self.location.origin)) return;
 
   e.respondWith(

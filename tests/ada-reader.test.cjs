@@ -10,7 +10,7 @@ const window = {};
 vm.runInNewContext(read('ada-weekend.js'),{window});
 const {weekly,cities} = window.AdaWeekend;
 const core = src.slice(0,src.indexOf('  const lang ='))+
-  'window.core={closest,live,intent,choose,text};})();';
+  'window.core={closest,live,intent,choose,text,lookup,films};})();';
 vm.runInNewContext(core,{window});
 const {closest,live,intent,choose,text} = window.core;
 function source(href) {
@@ -84,4 +84,28 @@ test('explicit requests for jazz, authors and artists take priority',()=>{
   assert.equal(choose('literature',0,items,books,'Calvino öner').book,books[1]);
   const art={topic:'art',source:'Anna Atkins · Photograph'};
   assert.equal(choose('art',0,[{topic:'art'},art],books,'Anna Atkins').note,art);
+});
+test('Film names in each edition, misspellings and sequel before city or generic recommendations',()=>{
+  const {lookup,films}=window.core;
+  for(const name of ['Home Alone','HomeAlone','HOME ALONE!', 'home alon', 'Home Alnoe','Evde Tek Başına','evde tek basina filmi', 'Kevin – Allein zu Haus','Home Alone soundtrack'])assert.equal(lookup(name).film,'home',name);
+  for(const name of ['Evde tek başına 2', 'Home Alone 2: Lost in New York','Kevin allein in New York'])assert.equal(lookup(name).film,'lost',name);
+  assert.equal(lookup('Home Alone 3'),null);
+  assert.equal(lookup('Paris Café').station,3);
+  assert.ok(lookup(weekly.film.title));
+  for(const f of films){
+    source(f.href);assert.ok(f.notes.length===3&&f.notes.every(Boolean));
+    for(const id of f.related)assert.ok(films.some(g=>g.id===id));
+  }
+});
+test('Both pages expose the player and a separate, optional conversation panel',()=>{
+  for(const file of ['index.html','newsstand.html']){
+    const html=read(file);
+    assert.ok(html.indexOf('ada-conversation.js')>0&&html.indexOf('ada-conversation.js')<html.indexOf('ada-reader.js'));
+    assert.match(html,/href="#jukebox"/);
+    assert.match(html,/id="jukebox" data-inline/);
+  }
+  assert.match(read('jukebox.js'),/preload="none"/);
+  assert.doesNotMatch(read('jukebox.js'),/spotify\.com|autoplay/);
+  assert.match(read('privacy.html'),/doc.readerAI/);
+  for(const code of ['A1','A2','A3','B1','B2','B3'])assert.ok(fs.statSync('audio/'+code+'.mp3').size>10000);
 });

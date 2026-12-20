@@ -284,9 +284,11 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <link rel="stylesheet" href="notes.css">
 <link rel="stylesheet" href="reading-lists.css">
 <script src="reading-lists.js" defer></script>
+<script src="jukebox.js" defer></script>
 <script src="notes.js" defer></script>
 <link rel="stylesheet" href="ada-reader.css">
 <script src="ada-weekend.js" defer></script>
+<script src="ada-conversation.js" defer></script>
 <script src="ada-reader.js" defer></script>
 <link rel="stylesheet" href="ada-wink.css">
 <script src="ada-wink.js" defer></script>
@@ -315,6 +317,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
     </div>
   </div>
 <div class="rd-mobile-nav" aria-label="Mobile navigation">
+<a href="#jukebox">Jukebox</a>
 <a href="discover.html" data-i18n="idx.nav_discover">Discover</a>
 <a href="portal.html" data-i18n="idx.signin">Sign In</a>
 <a href="advertise.html" data-i18n="idx.nav_advertise">Advertise</a>
@@ -355,6 +358,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <a href="#notes" data-i18n="lists.notes">In the Margins</a>
   <a href="#literature" data-i18n="cat.literature">Literature</a>
   <a href="#music" data-i18n="cat.music">Music</a>
+  <a href="#jukebox">Jukebox</a>
 </nav>
 <section id="notes" class="nl-section nl-home" data-notes="home">
   <header class="nl-heading">
@@ -371,6 +375,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <a href="https://thebookerprizes.com/the-booker-library/prize-years/2026" rel="noreferrer">Booker Prize 2026 ↗</a>
   <a href="https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF" rel="noreferrer">Spotify Global Top 50 ↗</a>
 </section>
+
+<section id="jukebox" data-inline aria-label="Jukebox" class="rl-home" style="display:block;scroll-margin-top:8px"><a href="jukebox.html">Jukebox →</a></section>
 
 <!-- MANIFESTO -->
 <section class="manifesto">
@@ -502,6 +508,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 // storage by this point, so portal.html just needs a flag to know to show
 // the reset pane instead of treating it as a normal signed-in visit.
 const _sb = supabase.createClient('https://gseuejqqwkdjkhxfxxwy.supabase.co','sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy',{auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
+window.__rdHomeClient = _sb;
 _sb.auth.onAuthStateChange((event)=>{
   if(event==='PASSWORD_RECOVERY'){
     location.href='portal.html?recovery=1';

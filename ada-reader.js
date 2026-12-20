@@ -1,4 +1,4 @@
-// Local reader guide. No model requests, user IDs, location services or telemetry.
+// Local catalogue stays on the device. AI chat is a separate, opt-in tab.
 (() => {
   'use strict';
   const {cities,weekly} = window.AdaWeekend;
@@ -54,6 +54,89 @@
     }
     return result;
   }
+  // Match a named work before city or mood words (e.g. Lost in New York).
+  // Only editorial data, no search text persisted or sent to external services.
+  const films = [
+    {id:'home',titles:['Evde Tek Başına','Home Alone','Kevin – Allein zu Haus'],
+      aliases:['Kevin allein zu Hause','Kevin McCallister','Macaulay Culkin','John Williams','Somewhere in My Memory','Chris Columbus','John Hughes','evde tek basina 1','home alone 1'],
+      credit:'Chris Columbus · 1990',href:'https://family.20thcenturystudios.com/movies/home-alone',
+      notes:['Kevin başta evin sessizliğine bayılıyor. Sonra aynı sessizlikte ailesini özlemeye başlıyor. Bir daha izlerken John Williams’ın müziğinin o dönüşümü nasıl anlattığına kulak ver.',
+        'Try listening to Home Alone with your eyes closed for a moment. When does the silence Kevin wanted start to sound like homesickness in John Williams’s score?',
+        'Schließ bei „Kevin – Allein zu Haus“ kurz die Augen. Wann wird aus Kevins geliebter Ruhe in John Williams’ Musik plötzlich Heimweh?'],
+      related:['lost','matilda','miracle','doubt','holiday']},
+    {id:'lost',titles:['Evde Tek Başına 2','Home Alone 2: Lost in New York','Kevin – Allein in New York'],
+      aliases:['Home Alone 2','Home Alone II','Lost in New York','Evde Tek Başına II','Kevin allein zu Haus 2'],
+      credit:'Chris Columbus · 1992',href:'https://family.20thcenturystudios.com/movies/home-alone-2',
+      notes:['İlk filmde Kevin’ın oyun alanı bir evdi. Bu kez bütün New York. Şehrin hangi köşesinde kendini ilk kez gerçekten yalnız hissediyor?',
+        'In the first film Kevin had a house to himself. Now he has all of New York. Watch for the moment the city starts to feel lonely.',
+        'Erst hatte Kevin ein Haus für sich, jetzt ganz New York. Achte auf den Moment, in dem die Stadt sich plötzlich einsam anfühlt.'],
+      related:['home','miracle','matilda','holiday']},
+    {id:'matilda',title:'Matilda',aliases:['Roald Dahl'],credit:'1996',href:'https://www.sonypictures.com/movies/matilda',
+      notes:['Kevin’ın pratik zekâsı hoşuna gittiyse Matilda’yla tanış. Onun en iyi kaçış planı bir kütüphane kartıyla başlıyor.',
+        'If you like Kevin’s resourcefulness, meet Matilda. Her best escape plan starts with a library card.',
+        'Wenn dir Kevins Einfallsreichtum gefällt, lern Matilda kennen. Ihr bester Fluchtplan beginnt mit einem Bibliotheksausweis.'],
+      related:['home','doubt','lost']},
+    {id:'doubt',title:'Mrs. Doubtfire',aliases:['Robin Williams','Müthiş Dadı'],credit:'Chris Columbus · 1993',href:'https://family.20thcenturystudios.com/movies/mrs-doubtfire',
+      notes:['Chris Columbus bu kez aileye dışarıdan bakmayı bir babaya öğretiyor. Robin Williams’ın iki rol arasında sesini nasıl değiştirdiğine kulak ver.',
+        'Chris Columbus gives a father an outsider’s view of his own family. Listen to the way Robin Williams moves between voices.',
+        'Chris Columbus lässt einen Vater die eigene Familie von außen erleben. Hör darauf, wie Robin Williams die Stimme wechselt.'],
+      related:['home','matilda','lost']},
+    {id:'holiday',title:'The Holiday',aliases:['Nancy Meyers','Liebe braucht keine Ferien','Tatil filmi'],credit:'Nancy Meyers · 2006',href:'https://www.sonypictures.com/movies/theholiday',
+      notes:['İki kadın tatilde evlerini değiştiriyor. Nancy Meyers’in odalarına dikkat et. Kimse konuşmadan ev sahipleri hakkında neler öğreniyorsun?',
+        'Two women swap homes for the holidays. Look at Nancy Meyers’s rooms. What do they tell you about the owners before anyone speaks?',
+        'Zwei Frauen tauschen über die Feiertage ihre Häuser. Was verraten die Zimmer in Nancy Meyers’ Film schon vor dem ersten Gespräch?'],
+      related:['miracle','lost','home']},
+    {id:'miracle',title:'Miracle on 34th Street',aliases:['34 Cadde Mucizesi','Das Wunder von Manhattan'],credit:'George Seaton · 1947',href:'https://family.20thcenturystudios.com/movies/miracle-on-34th-street',
+      notes:['1947’nin New York’una gidelim. Bir mağazanın Noel Baba’sı herkesi aynı soruyla baş başa bırakıyor. İnanmak için ne kadar kanıt gerekir?',
+        'Step into New York in 1947. A department store Santa poses an awkward little question. How much proof do we need to believe?',
+        'New York, 1947. Ein Kaufhausweihnachtsmann stellt eine knifflige Frage. Wie viele Beweise braucht man, um zu glauben?'],
+      related:['lost','holiday','home']}
+  ];
+  const stations=['Sunday Morning','New York After Dark','The Reading Room','Paris Café','Istanbul Evenings','Vinyl Stories'];
+  // One insertion, deletion, substitution or transposition for longer titles.
+  function closeSpelling(a,b) {
+    if(Math.min(a.length,b.length)<7 || Math.abs(a.length-b.length)>1)return false;
+    let i=0;
+    while(i<a.length&&a[i]===b[i])i++;
+    if(a.length!==b.length)return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+    return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  }
+  function lookup(value) {
+    const line=normalize(value);
+    if(!line)return null;
+    const compact=line.replaceAll(' ','');
+    let best=null,score=0;
+    function rank(names,entry) {
+      for(const field of names){
+        if(!field)continue;
+        const key=normalize(field),flat=key.replaceAll(' ','');
+        if(flat.length<3)continue;
+        const points=flat===compact?1000+flat.length:
+          (' '+line+' ').includes(' '+key+' ')?500+flat.length:
+          closeSpelling(compact,flat)?200+flat.length:0;
+        if(points>score){best=entry;score=points}
+      }
+    }
+    for(const f of films) rank([f.title,...(f.titles||[]),...f.aliases],{film:f.id});
+    stations.forEach((s,i)=>rank([s],{station:i}));
+    if(/\b(jukebox|juke box|radyo|radio|plak cal|bossa nova)\b/.test(line))rank([line],{station:Math.max(0,best?.station??0)});
+    if(/^(christmas movies?|weihnachtsfilm\w*|noel film\w*|yilbasi film\w*)$/.test(line))return {film:'home'};
+    for(const [key,item] of [['film',weekly.film],['exhibit',weekly.exhibit],['find',weekly.find],['song',weekly.song]]) {
+      if(item&&live(item))rank([item.title,item.credit?.split(' · ')[0]],{key,title:item.title,credit:item.credit,href:item.href});
+    }
+    for(const [title,artist,url] of [...songs,...jazz,...(window.adaReaderTracks?.()||[])]) {
+      rank([title, ...(!['Miles Davis'].includes(artist)?[artist]:[])],{key:'song',title,credit:artist,href:url});
+    }
+    if(best?.film==='home'&&/\b(home alone|evde tek basina) [3-9]\b/.test(line))return null;
+    if(!best&&compact.length>=5&&!cities.some(c=>normalize(c.name)===line)){
+      for(const note of window.adaReaderNotes||[]){
+        const words=[...Object.values(note.titles),note.source||''].map(normalize);
+        if(words.some(key=>(' '+key+' ').includes(' '+line+' ')))return {note};
+      }
+    }
+    return best;
+  }
+
   function intent(value) {
     const line=normalize(value);
     const city=cities.find(c=>[c.name,...c.aliases.split(' ')].some(alias=>alias && (' '+line+' ').includes(' '+normalize(alias)+' ')));
@@ -94,12 +177,14 @@
   // Strings are Turkish, English and German, in that order.
   const text = {
     label:['Ada’ya sor','Ask Ada','Frag Ada'],
-    guide:['Okuma ve kültür rehberin','Your reading and culture guide','Dein Lese- und Kulturguide'],
-    welcome:['Bugün ne okumak istersin?','What are you in the mood to read?','Worauf hast du heute Lust?'],
+    guide:['Okuma ve kültür editörün','Your reading and culture editor','Deine Kulturredakteurin'],
+    welcome:['Bugün ne keşfedelim?','What shall we explore today?','Was entdecken wir heute?'],
     greet:['Hafta sonu için planın var mı? Benim birkaç fikrim var…','Any plans for the weekend? I have a few ideas…','Schon Pläne fürs Wochenende? Ich hätte ein paar Ideen …'],
     close:['Kapat','Close','Schließen'],
     dismiss:['Öneriyi kapat','Dismiss suggestion','Hinweis schließen'],
     read:['Keşfet','Discover','Entdecken'],
+    ai:['Ada AI','Ada AI','Ada KI'],
+    askAI:['Ada AI’a sor','Ask Ada AI','Ada KI fragen'],
     city:['Şehrim','My city','Meine Stadt'],
     weekend:['Hafta sonu','Weekend','Wochenende'],
     surprise:['Beni şaşırt','Surprise me','Überrasch mich'],
@@ -108,9 +193,16 @@
     quiet:['Biraz uzaklaşalım','A quiet escape','Eine Auszeit'],
     world:['Kültür gündemi','Culture news','Kultur aktuell'],
     nearby:['Şehrimde neler var?','What’s on near me?','Was ist in meiner Nähe los?'],
-    prompt:['Sanat, caz, kısa bir yazı…','Art, jazz, a short read…','Kunst, Jazz, ein kurzer Text …'],
+    prompt:['Film, kitap, sanatçı veya bir soru…','A film, book, artist or question…','Film, Buch, Künstler oder Frage …'],
+    soundtrack:['Film müziği','Film score','Filmmusik'],
+    similar:['Benzer bir film öner','Another film like this','Ähnlicher Film'],
+    pair:['Ardından izle','Watch next','Danach ansehen'],
+    tune:['Bu kayıt Jukebox’ta. Dinlemek için oynat düğmesine dokun.','This is on the Jukebox. Press play to listen.','Dieses Stück ist in der Jukebox. Drück zum Hören auf Play.'],
+    jukebox:['Jukebox','Jukebox','Jukebox'],
+    searchOutside:['Vikipedi’de ara ↗︎','Search Wikipedia ↗︎','Auf Wikipedia suchen ↗︎'],
+    searchHint:['Tıklarsan araman Vikipedi’ye iletilir.','Clicking sends your search to Wikipedia.','Beim Klick geht dein Suchtext an Wikipedia.'],
     send:['Öneri iste','Get a suggestion','Vorschlag holen'],
-    private:['Konu ve ruh hâli sözcüklerini bu cihazda seçkilerimle eşleştiriyorum.','I match topics and moods to my picks on this device.','Ich ordne Themen und Stimmungen auf diesem Gerät meiner Auswahl zu.'],
+    private:['Önce bu cihazda seçkilerime bakıyorum.','I check my picks on this device first.','Zuerst durchsuche ich meine Auswahl auf diesem Gerät.'],
     title:['Okuma önerisi','Reading suggestion','Lesetipp'],
     book:['Kitap','Book','Buch'],
     film:['Film','Film','Film'],
@@ -120,7 +212,7 @@
     find:['Keşif','Discovery','Entdeckung'],
     again:['Bir öneri daha','Another pick','Noch ein Tipp'],
     reset:['Başa dön','Start over','Von vorn'],
-    other:['Bu konuda henüz bir önerim yok. Sanat, sinema, müzik ya da edebiyat deneyelim mi?','I don’t have a match yet. How about art, film, music or books?','Dazu habe ich noch keinen Tipp. Wie wäre es mit Kunst, Film, Musik oder Büchern?'],
+    other:['Seçkimde tam eşleşme bulamadım. Bir film, kitap ya da sanatçı mı arıyorsun?','I couldn’t match that in my picks. Is it a film, a book or an artist?','In meiner Auswahl finde ich keinen Treffer. Suchst du einen Film, ein Buch oder jemanden aus der Kunstwelt?'],
     archive:['Kenar Notları','In the Margins','Randnotizen'],
     coffeeReply:['Kahven soğumadan bir ayrıntının izini sürelim.','Let’s follow a small detail before your coffee gets cold.','Folgen wir einem kleinen Detail, bevor der Kaffee kalt wird.'],
     inspireReply:['Bir sonraki fikrin için kendine bir soru sor. Neyi daha önce fark etmemiştin?','A small exercise for your next idea. What did you miss the first time around?','Eine kleine Übung für deine nächste Idee. Was ist dir beim ersten Mal entgangen?'],
@@ -191,7 +283,7 @@
     const label=el('span','copy');
     label.append(el('small','kind',tr(key)),el('strong','name',title));
     if(detail) label.append(el('span','meta',detail));
-    const arrow=el('span','arrow',link.target?'↗':'→');
+    const arrow=el('span','arrow',link.target?'↗︎':'→');
     arrow.setAttribute('aria-hidden','true');
     link.append(label,arrow);
     return link;
@@ -247,10 +339,11 @@
   const head=el('header','head'), nav=el('div','nav'), body=el('div','body'), foot=el('div','foot');
   dialog.append(head,nav,body,foot);
   document.body.append(dock,dialog);
-  const pages=['read','city','weekend'];
+  const pages=window.AdaConversation?['read','ai','city','weekend']:['read','city','weekend'];
+  let endChat;
   let page='read', city=null, locationTicket=0, question='', theme='', step=0;
   let delay,expiry,returnToWeekend=false;
-  const hrefFor = p=>p==='read'?'#ada':p==='city'?'#ada-city':'#ada-weekend';
+  const hrefFor = p=>p==='read'?'#ada':p==='ai'?'#ada-ai':p==='city'?'#ada-city':'#ada-weekend';
   const hashPage = ()=>pages.find(p=>hrefFor(p)===location.hash);
   function dismiss() {
     clearTimeout(delay); clearTimeout(expiry);
@@ -269,6 +362,7 @@
     expiry=setTimeout(()=>{if(!prompt.contains(document.activeElement))prompt.hidden=true;},16000);
   }
   function clear() {
+    endChat?.(); endChat=null;
     ++locationTicket;
     city=null; theme=''; question=''; step=0; returnToWeekend=false;
     body.replaceChildren(); foot.replaceChildren();
@@ -280,7 +374,8 @@
     if(!dialog.open) dialog.showModal();
     change(p);
   }
-  function change(p) {
+  function change(p,initial="") {
+    endChat?.(); endChat=null;
     ++locationTicket;
     page=p;
     if(p!=='city') returnToWeekend=false;
@@ -295,6 +390,8 @@
       return b;
     }));
     body.replaceChildren(); foot.replaceChildren();
+    foot.hidden=page==='ai';
+    if(page==='ai')endChat=window.AdaConversation.mount({body,language:lang(),initial,client:window.__nsSb||window.__rdHomeClient});
     if(page==='read') discover();
     if(page==='city') guide();
     if(page==='weekend') edit();
@@ -344,8 +441,10 @@
       e.preventDefault();
       const raw=input.value.trim();
       if(!raw) { input.focus();return; }
-      const result=intent(raw);
       input.value='';
+      if(theme==='work' && /^(benzer|bir tane daha|baska|bir film daha|buna benzer|devam|siradaki|more|another|similar|like this|next|noch|weiter|mehr|ahnlich)\b/.test(normalize(raw)) && lookup(question)?.film){more();return;}
+      if(fromCatalogue(raw))return;
+      const result=intent(raw);
       if(result.city)city=result.city;
       if(pages.includes(result.kind)){change(result.kind);return;}
       if(result.kind==='again'){more();return;}
@@ -373,7 +472,63 @@
         body.append(feature);
       }
     }
+    function askAI(container,raw){
+      if(!window.AdaConversation)return;
+      const ask=action('askAI',()=>change('ai',raw));
+      ask.classList.add('ag-talk');container.prepend(ask);
+    }
+    function localResult(hit,raw,index=0) {
+      theme='work';question=raw;step=index;
+      const turn=el('div','turn');turn.setAttribute('aria-live','polite');
+      body.replaceChildren(turn);turn.append(el('div','request',raw));
+      const buttons=el('div','choices');
+      if(hit.film) {
+        const first=films.find(f=>f.id===hit.film);
+        const ids=[first.id,...first.related];
+        const film=films.find(f=>f.id===ids[index%ids.length]);
+        const label=f=>f.titles?.[['tr','en','de'].indexOf(lang())]||f.title;
+        const show=(f,k)=>card(k,label(f),f.credit,f.href);
+        turn.append(el('p','reply',film.notes[['tr','en','de'].indexOf(lang())]),show(film,'film'));
+        if(film.id==='home'){
+          turn.append(card('soundtrack','Somewhere in My Memory','John Williams · Apple Music Classical','https://classical.music.apple.com/de/album/1049526462'));
+        }
+        const next=films.find(f=>f.id===ids[(index+1)%ids.length]);
+        turn.append(show(next,'pair'));
+        buttons.append(action('similar',more));
+      }else if(hit.station!==undefined) {
+        const i=hit.station;
+        turn.append(el('p','reply',tr('tune')));
+        stationLink(turn,i);
+      }else if(hit.note){
+        const n=hit.note;
+        turn.append(card('title',n.titles[lang()],n.decks[lang()],n.href+'?lang='+lang(),n.img));
+      }else{
+        turn.append(card(hit.key,hit.title,hit.credit,hit.href));
+      }
+      askAI(buttons,raw);
+      buttons.append(action('reset',reset));body.append(buttons);body.scrollTop=0;
+    }
+    function stationLink(container,i){
+      const code=['A1','A2','A3','B1','B2','B3'][i];
+      const link=card('jukebox',stations[i],code,'jukebox.html?lang='+lang()+'&station='+code);
+      link.addEventListener('click',event=>{
+        const host=document.getElementById('jukebox');
+        if(!host?.shadowRoot||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();dialog.close();
+        host.dispatchEvent(new CustomEvent('rd:station',{detail:code}));
+        host.scrollIntoView({block:'start'});
+        host.shadowRoot.getElementById('play')?.focus({preventScroll:true});
+      });
+      container.append(link);
+    }
+    function fromCatalogue(raw,index=0){
+      const hit=lookup(raw);
+      if(!hit)return false;
+      localResult(hit,raw,index);return true;
+    }
+
     function more() {
+      if(theme==='work'&&lookup(question)?.film){fromCatalogue(question,step+1);return;}
       if(!validTopic(theme)) return reply('surprise');
       step++;
       reply(theme,question,true);
@@ -385,11 +540,16 @@
       const turn=el('div','turn');turn.setAttribute('aria-live','polite');
       body.replaceChildren(turn);
       turn.append(el('div','request',question));
+      body.scrollTop=0;
       if(!validTopic(kind)) {
         turn.append(el('p','reply',tr('other')));
         const options=el('div','choices');
         for(const topic of ['art','cinema','music','literature']) options.append(action(topic,()=>reply(topic)));
-        body.append(options,button('reset','link',reset));
+        askAI(options,question);
+        const external=el('a','link',tr('searchOutside'));
+        external.href='https://'+lang()+'.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(question);
+        external.target='_blank';external.rel='noopener noreferrer';
+        body.append(options,external,el('p','detail',tr('searchHint')),button('reset','link',reset));
         return;
       }
       turn.append(el('p','reply',tr(themes[kind]?kind+'Reply':'topicReply')));
@@ -400,8 +560,10 @@
       }else turn.append(card('title',tr('archive'),'','notes.html?lang='+lang()));
       if(book)turn.append(card('book',book.title,book.author,book.href));
       turn.append(card('song',...song));
+      if(kind==='music'||kind==='jazz')stationLink(turn,kind==='jazz'?1:0);
       const buttons=el('div','choices');
       buttons.append(action('again',more),action('reset',reset));
+      if(request&&window.AdaConversation)buttons.append(action('askAI',()=>change('ai',question)));
       body.append(buttons);
       if(kind!=='surprise') {
         const remember=button(savedTheme()===kind?'forget':'save','link',()=>{
@@ -417,6 +579,7 @@
       if(document.activeElement!==input)buttons.firstElementChild.focus({preventScroll:true});
     }
     function reset(){theme='';step=0;question='';start();input.focus();}
+    if(theme==='work'&&fromCatalogue(question,step))return;
     if(theme)reply(theme,question,true);else start();
   }
   function guide() {

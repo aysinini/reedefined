@@ -171,6 +171,7 @@
   showEdition();
   // Refresh only the literature and timestamps. Leave an open player playing.
   new MutationObserver(showEdition).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  window.adaReaderTracks = () => tracks.map(([title,artist,id])=>[title,artist,'https://open.spotify.com/track/'+id]);
   tracks.forEach(([title,artist,id],i) => {
     const {li,link} = entry('https://open.spotify.com/track/'+id,title,artist);
     const rank = make('span','rl-rank',String(i+1).padStart(2,'0'));

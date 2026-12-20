@@ -107,3 +107,26 @@ html:has(.ag-panel[open]){overflow:hidden}
 .ag-panel .ag-feature .ag-tip{font-size:14px;color:#44483e;margin:3px 0}
 @media (prefers-reduced-motion:reduce){.ag-bust svg{display:none}.ag-bust .ag-frames{animation:none}}
 @media(max-height:540px){.ag-bust{display:none}}
+
+/* The optional AI chat scrolls as one column, including consent on short screens. */
+.ag-nav .ag-tab{flex:auto;min-width:0}
+.ag-panel .ag-ai-form{display:grid;gap:12px}
+.ag-panel .ag-ai-input{display:block;box-sizing:border-box;width:100%;margin:0;resize:vertical;min-height:84px;max-height:200px;background:white;color:var(--ag-ink);padding:11px 12px;border:1px solid #9fa99e;border-radius:8px;font:400 16px/1.45 var(--rd-sans,Arial,sans-serif)}
+.ag-panel .ag-consent{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;cursor:pointer}
+.ag-consent input{flex:0 0 19px;width:19px;height:19px;appearance:auto;accent-color:var(--ag-green);margin:1px 0}
+.ag-panel .ag-ai-form .ag-chip{justify-content:center;background:var(--ag-green);color:white;min-height:44px}
+.ag-panel .ag-ai-form button:disabled{opacity:.57;cursor:default}
+.ag-ai-form .ag-link{margin:0;text-align:left;justify-self:start}
+.ag-ai-form .ag-history:empty,.ag-ai-form .ag-ai-status:empty{display:none}
+.ag-panel .ag-ai-form .ag-detail{margin:0;font:400 12px/1.45 var(--rd-sans,Arial,sans-serif)}
+.ag-ai-form .ag-reply{white-space:pre-wrap}
+.ag-panel .ag-ai-status{margin:0;font-size:14px;color:var(--ag-red)}
+@media(max-width:420px){.ag-nav{gap:4px;margin-inline:10px}.ag-nav .ag-tab{font-size:12px;padding:3px 1px}}
+@media(max-width:640px){
+ body.rd-has-bottom-nav .ag-dock{bottom:calc(84px + env(safe-area-inset-bottom))}
+ /* Give transport controls and the magazine menu space while the player is visible. */
+ body.rd-jukebox-in-view .ag-dock{top:calc(86px + env(safe-area-inset-top));bottom:auto}
+ body.rd-jukebox-in-view .ag-dock .ag-launcher{width:44px;height:44px}
+ body.rd-jukebox-in-view .ag-launcher .ag-signature{display:none}
+ body.rd-jukebox-in-view .ag-launcher img,body.rd-jukebox-in-view .ag-launcher .ag-face{width:40px;height:40px}
+}
