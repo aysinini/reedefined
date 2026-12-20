@@ -52,7 +52,11 @@
     document.title = document.querySelector('h1 ' + selected).textContent + ' — Reedefined';
     document.querySelector('meta[name="description"]').content =
       document.querySelector('.nl-front p ' + selected).textContent;
+    for (const img of document.querySelectorAll('img[data-alt-en]')) {
+      img.alt = img.getAttribute('data-alt-' + lang) || img.alt;
+    }
     for (const a of document.querySelectorAll('a[href]')) {
+      if (a.getAttribute('href').startsWith('#')) continue;
       const link = new URL(a.href);
       if (link.origin !== location.origin || !link.pathname.split('/').pop().startsWith('notes')) continue;
       link.searchParams.set('lang', lang);
@@ -65,8 +69,9 @@
       const lang = button.dataset.notesLang;
       show(lang);
       try { localStorage.setItem('rd-lang', lang); } catch {}
-      url.searchParams.set('lang', lang);
-      history.replaceState(null, '', url);
+      const current = new URL(location.href);
+      current.searchParams.set('lang', lang);
+      history.replaceState(null, '', current);
     });
   }
 })();

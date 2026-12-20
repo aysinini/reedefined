@@ -72,3 +72,20 @@ html:not([lang=tr]):not([lang=de]) .nl-text:not([lang=en]),
  .nl-body{line-height:1.78}.nl-story{padding-top:8px}
  .nl-front h1{font-size:clamp(32px,8.5vw,44px)}
 }
+
+/* Illustrated essays and the public sample. */
+.nl-entry,.nl-links{display:flex;align-items:center;gap:3px 20px;flex-wrap:wrap}
+.nl-entry .hero-free{margin:0;font-size:13px}
+.nl-entry>a,.nl-page a.nl-edition{color:var(--teal);font:600 14px/1.6 var(--rd-sans);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.nl-entry>a{padding-block:8px}
+.nl-page a.nl-edition{display:inline-block;margin-top:12px;padding:8px 0}
+.nl-plate{margin:0 auto 30px;text-align:center}
+.nl-plate a,.nl-plate img{display:block}
+.nl-plate img{margin:auto;max-height:78vh;width:auto;height:auto;max-width:100%;object-fit:contain;cursor:zoom-in}
+.nl-plate figcaption,.day-art>div{max-width:68ch;margin:14px auto 0;color:var(--soft);font:400 12px/1.65 var(--rd-sans);text-wrap:pretty}
+.nl-plate figcaption strong{font-weight:600}
+.nl-list .nl-thumb{float:right;width:clamp(72px,8vw,100px);height:auto;aspect-ratio:4/5;object-fit:cover;margin:0 0 12px 18px}
+:is(.nl-home,.nl-stand) li:first-child .nl-thumb{width:100%;height:clamp(142px,17vw,224px);object-position:50% 40%;margin:0 0 18px}
+.nl-discover .nl-thumb{width:70px;margin-left:12px}
+@media(min-width:1060px){.nl-discover .nl-thumb{float:none;width:100%;height:130px;margin:0 0 16px;object-position:50% 40%}}
+@media(max-width:440px){.nl-list .nl-thumb{width:60px;margin-left:10px}.nl-links{gap:0 16px}}
