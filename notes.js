@@ -36,7 +36,7 @@
           const img=item.querySelector('img')?.getAttribute('src');
           const titles=labels(item,'title');
           if (!/^\/?notes-[a-z0-9-]+(?:\.html)?$/.test(href) || !Object.values(titles).every(Boolean)) return null;
-          return {href,topic:item.dataset.topic,titles,decks:labels(item,'deck'),img,news:!img};
+          return {href,topic:item.dataset.topic,source:item.dataset.source,titles,decks:labels(item,'deck'),img,news:!img};
         }).filter(Boolean);
       }
       const preview = mode === 'discover' ? items : items.slice(0, 3);

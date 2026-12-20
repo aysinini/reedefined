@@ -67,11 +67,21 @@ test('city recommendations, sources, names, expiry and nearest match',()=>{
 });
 test('moods, topics and follow-ups keep the reader inside curated material',()=>{
   for (const [q,k] of [['bir kahve molası','coffee'],['Etwas Ruhiges','quiet'],['a little inspiration','inspire'],
-     ['biraz caz','music'],['im Kino','cinema'],['another one','again'],['hello','surprise'],['###','other']])assert.equal(intent(q).kind,k);
+     ['biraz caz','jazz'],['im Kino','cinema'],['another one','again'],['hello','surprise'],['###','other']])assert.equal(intent(q).kind,k);
   const items=[{topic:'music',news:true},{topic:'music',news:false}];
   const books=['a','b','c'];
   assert.equal(choose('music',0,items,books).note,items[0]);
   assert.equal(choose('music',1,items,books).note,items[1]);
   assert.ok(books.includes(choose('quiet',2,items,books).book));
   assert.equal(choose('world',3,items,books).note,items[0]);
+});
+test('explicit requests for jazz, authors and artists take priority',()=>{
+  const jazz={topic:'music',href:'/notes-sonny-clark'};
+  const items=[{topic:'music',href:'notes-piano.html'},jazz];
+  const books=[{title:'Other book',author:'Other author'},{title:'Görünmez Kentler',author:'Italo Calvino'}];
+  assert.equal(choose('jazz',0,items,books).note,jazz);
+  assert.equal(choose('jazz',0,items,books).song[1],'Miles Davis');
+  assert.equal(choose('literature',0,items,books,'Calvino öner').book,books[1]);
+  const art={topic:'art',source:'Anna Atkins · Photograph'};
+  assert.equal(choose('art',0,[{topic:'art'},art],books,'Anna Atkins').note,art);
 });

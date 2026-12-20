@@ -8,7 +8,8 @@
     city:/sehir|yakini|yakinim|etkinlik|stadt|veranstaltung|what s on|near me|nearby|city|concert|konser|konzert|sergi|ausstellung|exhibition/,
     again:/^(baska|bir tane daha|bir daha|devam|siradaki|more|another|next|noch|weiter|mehr|etwas anderes)\b/,
     world:/gundem|haber|dunyada|news|aktuell|nachricht/,
-    music:/muzik|sarki|piyano|caz|jazz|music|musik|piano|klavier|song|lied|platten|plak/,
+    jazz:/caz|jazz|sonny clark|blue note|miles davis/,
+    music:/muzik|sarki|piyano|music|musik|piano|klavier|song|lied|platten|plak/,
     cinema:/sinema|film|movie|kino|cinema|berlinale/,
     literature:/edebiyat|yazar|kitap|roman|literatur|buch|bucher|book|novel|poetry|siir|gedicht|letter|mektup|brief/,
     travel:/seyahat|gezi|kopru|travel|reis[e]|unterwegs|stroll/,
@@ -34,6 +35,11 @@
     ['Rain','The Beatles','https://www.thebeatles.com/rain'],
     ['Blackbird','The Beatles','https://www.thebeatles.com/blackbird']
   ];
+  const jazz = [songs[0],
+    ["So What","Miles Davis","https://milesdavis.com/track/so-what-feat-john-coltrane-cannonball-adderley-bill-evans/"],
+    ["All Blues","Miles Davis","https://milesdavis.com/track/all-blues-feat-john-coltrane-cannonball-adderley-bill-evans-2/"],
+    ["Freddie Freeloader","Miles Davis","https://milesdavis.com/track/freddie-freeloader-feat-john-coltrane-cannonball-adderley-wynton-kelly-paul-chambers-2/"]
+  ];
   const day = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const live = (item,today=day()) => item && (!item.until || today<=item.until);
   const weekend = () => [5,6,0].includes(new Date(day()+'T12:00Z').getUTCDay());
@@ -52,17 +58,37 @@
     const line=normalize(value);
     const city=cities.find(c=>[c.name,...c.aliases.split(' ')].some(alias=>alias && (' '+line+' ').includes(' '+normalize(alias)+' ')));
     if (city) return {kind:topics.weekend.test(line)?'weekend':'city',city};
-    return {kind:Object.keys(topics).find(key=>topics[key].test(line)) || 'other'};
+    const kind=Object.keys(topics).find(key=>topics[key].test(line));
+    if(['city','again','weekend','jazz'].includes(kind))return {kind};
+    const found=byName(line,window.adaReaderNotes||[],window.adaReaderBooks?.()||[]);
+    return {kind:found.note?.topic || (found.book?'literature':kind) || 'other'};
   }
-  function choose(topic,n,notes,books) {
+  // Prefer an explicitly named artist, work or author over the generic topic.
+  function byName(value,notes,books) {
+    const line=' '+normalize(value)+' ';
+    const named=name=>{
+      const key=normalize(name||'');
+      return key.length>3 && line.includes(' '+key+' ');
+    };
+    const note=notes.find(x=>Object.values(x.titles||{}).some(named) || named(x.source?.split(' · ')[0]));
+    const book=books.find(b=>named(b.title)||named(b.author)||named(b.author?.split(' ').at(-1)));
+    return {note,book};
+  }
+  function choose(topic,n,notes,books,value='') {
     const group=themes[topic] || [topic];
-    const focus=group[n%group.length];
+    const focus=topic==='jazz'?'music':group[n%group.length];
     const eligible=topic==='world'?notes.filter(x=>x.news):notes;
     const matches=eligible.filter(x=>x.topic===focus);
     const pool=matches.length?matches:eligible;
-    const note=pool[Math.floor(n/group.length)%pool.length];
+    const named=byName(value,notes,books);
+    if(topic==='jazz')named.note=matches.find(x=>/sonny-clark|jazz|blue note/i.test(x.href+' '+x.source));
+    const ordered=(items,first)=>first&&items.includes(first)?[first,...items.filter(x=>x!==first)]:items;
+    const ranking=ordered(pool,named.note);
+    const note=ranking[Math.floor(n/group.length)%ranking.length];
     const offset={quiet:4,coffee:2,inspire:5,world:0,surprise:1,literature:0,music:1,cinema:3,art:4,design:5,travel:2,food:0,fashion:3}[topic]||0;
-    return {note,book:books[(offset+n)%books.length],song:songs[((topic==='quiet'?0:offset+1)+n)%songs.length]};
+    const book=named.book?ordered(books,named.book)[n%books.length]:books[(offset+n)%books.length];
+    const song=topic==='jazz'?jazz[n%jazz.length]:songs[((topic==='quiet'?0:offset+1)+n)%songs.length];
+    return {note,book,song};
   }
 
   // Strings are Turkish, English and German, in that order.
@@ -106,6 +132,7 @@
     forget:['Kayıtlı temayı unut','Forget my theme','Thema vergessen'],
     saved:['Kayıtlı teman','Your saved theme','Dein gespeichertes Thema'],
     noSave:['Tarayıcı kayda izin vermedi.','Your browser blocked saving.','Speichern im Browser nicht möglich.'],
+    jazz:['Caz','Jazz','Jazz'], addCity:['Seçkime ekle →','Add to my weekend →','Fürs Wochenende →'],
     music:['Müzik','Music','Musik'], art:['Sanat','Art','Kunst'], food:['Mutfak','Food','Küche'],
     literature:['Edebiyat','Literature','Literatur'], cinema:['Sinema','Film','Kino'], fashion:['Moda','Fashion','Mode'],
     travel:['Seyahat','Travel','Reisen'], design:['Tasarım','Design','Design'],
@@ -349,7 +376,7 @@
     function more() {
       if(!validTopic(theme)) return reply('surprise');
       step++;
-      reply(theme,tr('again'),true);
+      reply(theme,question,true);
     }
     function reply(kind,request,continueTurn=false) {
       if(!continueTurn)step=kind==='surprise'?Math.floor(Math.random()*themes.surprise.length):0;
@@ -366,7 +393,7 @@
         return;
       }
       turn.append(el('p','reply',tr(themes[kind]?kind+'Reply':'topicReply')));
-      const {note,book,song}=choose(kind,step,window.adaReaderNotes||[],window.adaReaderBooks?.()||[]);
+      const {note,book,song}=choose(kind,step,window.adaReaderNotes||[],window.adaReaderBooks?.()||[],question);
       if(note) {
         const noteUrl=note.href+'?lang='+lang();
         turn.append(card('title',note.titles[lang()],note.decks[lang()],noteUrl,note.img));
@@ -415,7 +442,7 @@
       if(notice)results.append(el('p','reply',tr(notice)));
       if(!city)return;
       const row=el('div','row');
-      row.append(el('h3','city',city.name),button('weekend','link',()=>change('weekend')));
+      row.append(el('h3','city',city.name),button('addCity','link',()=>change('weekend')));
       results.append(row);
       if(live(city.pick)) {
         const pick=city.pick;
