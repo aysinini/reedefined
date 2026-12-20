@@ -144,3 +144,16 @@ h2{font:400 30px/1.3 var(--type);letter-spacing:-.045em}
 @media(max-width:370px){.inline .others{gap:0}.inline .vol{width:69px}.inline .transport button:not(#play){width:38px}.inline .mast a{font-size:11px}.inline .brand span{margin-left:4px}}
 @media(max-width:340px){.inline .vol{width:35px}.inline .vol input{display:none}}
 @media(max-width:640px){.inline .mast{padding-right:52px}}
+
+/* Liner notes for the selected composition */
+.radio .grid{margin-bottom:0}
+.liner{margin:8px 0 42px;color:var(--green)}
+.inline .liner{margin-bottom:0}
+.liner summary{cursor:pointer;min-height:44px;padding:13px 0;font:550 14px/1.45 var(--sans)}
+.liner summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.essay{max-width:680px;margin:12px auto 24px;color:var(--ink)}
+.essay strong{color:var(--red);font:600 12px/1.5 var(--sans);letter-spacing:.045em}
+.essay p{font:400 18px/1.6 var(--type);letter-spacing:-.02em;margin-top:8px}
+.essay button{color:var(--green);font:600 14px/1.5 var(--sans);min-height:44px;margin:6px 0;text-underline-offset:4px;text-decoration:underline}
+.credits{border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font:400 12px/1.6 var(--sans)}
+.credits span{display:block}.credits a{display:inline-block;margin:4px 12px 0 0;color:var(--green);text-underline-offset:3px}

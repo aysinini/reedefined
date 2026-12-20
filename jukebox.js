@@ -39,7 +39,7 @@ root.innerHTML=`
    <div aria-live="polite" aria-atomic="true"><h1 id="name" lang="en">Sunday Morning</h1><p id="note"></p></div>
    <div id="tuner" role="group"></div>
    <div class="timeline">
-    <span id="elapsed">0:00</span><input id="seek" type="range" min="0" step="0.05" value="0" max="29"><span id="length">0:29</span>
+    <span id="elapsed">0:00</span><input id="seek" type="range" min="0" step="0.05" value="0" max="195"><span id="length">3:15</span>
    </div>
    <div class="transport">
     <div class="main-controls">
@@ -63,6 +63,20 @@ root.innerHTML=`
  <section aria-labelledby="stations">
   <div class="stations-head"><h2 id="stations"></h2><p id="description"></p></div>
   <div class="grid" id="choices"></div>
+  <details class="liner">
+   <summary id="linerTitle"></summary>
+   <div class="essay">
+    <strong id="linerName"></strong>
+    <p id="linerCopy"></p>
+    <button id="listenAt" type="button"></button>
+   </div>
+   <div class="credits">
+    <span id="production"></span>
+    <a href="https://www.schristiancollins.com/generaluser.php" target="_blank" rel="noopener noreferrer">GeneralUser GS · S. Christian Collins</a>
+    <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener noreferrer">Salamander Grand Piano V3 · Alexander Holm</a>
+    <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>
+   </div>
+  </details>
  </section>
 </div>
 </div>
@@ -70,16 +84,55 @@ root.innerHTML=`
 shadow.append(style,root);
 if(inline){$('name').setAttribute('role','heading');$('name').setAttribute('aria-level','3')}
 const tracks=[
- ['A1','Sunday Morning','#d34b2b',28.86],
- ['A2','New York After Dark','#395160',25.99],
- ['A3','The Reading Room','#687650',26.23],
- ['B1','Paris Café','#a44343',19.38],
- ['B2','Istanbul Evenings','#247171',22.46],
- ['B3','Vinyl Stories','#ae6b25',18.83]
+ ['A1','Sunday Morning','#d34b2b',195.109],
+ ['A2','New York After Dark','#395160',209.763],
+ ['A3','The Reading Room','#687650',210.286],
+ ['B1','Paris Café','#a44343',200.751],
+ ['B2','Istanbul Evenings','#247171',202.684],
+ ['B3','Vinyl Stories','#ae6b25',220.865]
+];
+const notes=[
+ [
+  36,
+  "Vibrafonun ilk cümlesini aklında tut. Gitar aynı akorların üzerinde cümleyi başka türlü bitiriyor, sanki masanın karşısından cevap veriyor.",
+  "Hold on to the opening vibraphone phrase. The guitar takes it up and changes the ending, like someone answering across a café table.",
+  "Merke dir die erste Phrase des Vibrafons. Die Gitarre greift sie auf und ändert den Schluss, wie eine Antwort von der anderen Seite des Tisches."
+ ],
+ [
+  87,
+  "Trompet sustuğunda bası takip et. Piyano kısa cümlelerle öne çıkarken o hâlâ aynı sokakta, adım adım yürüyor.",
+  "Follow the bass as the muted trumpet falls silent. The piano takes the lead in short phrases while the bass keeps walking down the same street.",
+  "Folge dem Bass, wenn die gedämpfte Trompete verstummt. Das Klavier übernimmt mit kurzen Phrasen, während der Bass dieselbe Straße entlangspaziert."
+ ],
+ [
+  56,
+  "Çello söze girdiğinde piyano bir an bekliyor. Cevabını üst perdeden, birkaç notayla veriyor. Benim en sevdiğim yer aradaki o küçük boşluk.",
+  "The cello enters and the piano waits a moment before answering a few notes high above it. My favourite part is that little space in between.",
+  "Als das Cello einsetzt, wartet das Klavier einen Moment und antwortet dann mit wenigen hohen Tönen. Am liebsten mag ich die kleine Lücke dazwischen."
+ ],
+ [
+  25,
+  "Akordeonun cümlesini klarnet bu kez başka bir yerden başlatıyor. Altta gitarın iki kısa vuruşu valsin adımlarını sayıyor.",
+  "The clarinet comes in with a different take on the accordion’s tune. Underneath, two short guitar strokes count out the steps of the waltz.",
+  "Die Klarinette greift die Akkordeonmelodie mit einem neuen Auftakt auf. Darunter zählen zwei kurze Gitarrenschläge die Walzerschritte."
+ ],
+ [
+  97,
+  "Vurmalılar çekildiğinde dokuz sekizliği içinden saymaya devam et. İki, iki, iki, üç. Flütle tellilerin arasındaki boşlukta bile o son üçlü duyuluyor.",
+  "Keep counting when the drums drop away. Two, two, two, three. Listen for that last group of three in the space between the flute and the plucked strings.",
+  "Zähle weiter, wenn das Schlagzeug aussetzt. Zwei, zwei, zwei, drei. Selbst zwischen Flöte und gezupften Saiten schwingt die letzte Dreiergruppe nach."
+ ],
+ [
+  112,
+  "Bakır üflemeliler çekilince basla gitar baş başa kalıyor. Birkaç ölçü sonra orgun aynı ritmin üstüne nasıl yerleştiğini dinle.",
+  "The brass steps back and the bass and guitar come into focus. A few bars later, listen to the organ settle into the very same groove.",
+  "Wenn die Bläser zurücktreten, rücken Bass und Gitarre nach vorn. Ein paar Takte später setzt die Orgel über demselben Rhythmus ein."
+ ]
 ];
 const words={
  tr:{
-  language:'Dil',kicker:'Ada’nın seçkisi',stations:'İstasyonlar',description:'Reedefined için altı kısa beste',
+  linerTitle:'Ada’nın dinleme notu',jump:'Buradan dinle',production:'Kod ve sanal çalgılarla hazırlanmış özgün kayıtlar. Piyano örnekleri A2, A3 ve B1 için yeniden örneklendi ve miksajda işlendi.',
+  language:'Dil',kicker:'Ada’nın seçkisi',stations:'İstasyonlar',description:'Vol. 1 · 6 beste · 20:39',
   illustration:'Ada, New York manzaralı odasında ahşap radyosunu ayarlıyor.',
   tuner:'İstasyon kadranı',play:'Çal',pause:'Duraklat',prev:'Önceki istasyon',next:'Sonraki istasyon',repeat:'Bu kaydı tekrarla',seek:'Kayıt içinde ilerle',volume:'Ses düzeyi',mute:'Sesi kapat',unmute:'Sesi aç',
   error:'Kayıt çalınamadı. Lütfen biraz sonra tekrar dene.',
@@ -87,28 +140,30 @@ const words={
   lines:['Kahveni al. İlk sayfayı birlikte çevirelim.','Şehir uyumadan son bir caz molası.','Kitabın açık kalsın. Sesi biraz kısalım.','Köşedeki masadan bir akordeon sesi geliyor.','Vapur iskeleden ayrılıyor. Ritim dokuz sekiz.','Plağın bu yüzünde biraz dans var.']
  },
  en:{
-  language:'Language',kicker:'Ada’s picks',stations:'Stations',description:'Six short originals for Reedefined',
+  linerTitle:'Ada’s listening note',jump:'Listen from here',production:'Original recordings made with code and virtual instruments. Piano samples resampled and mixed for A2, A3 and B1.',
+  language:'Language',kicker:'Ada’s picks',stations:'Stations',description:'Vol. 1 · 6 tracks · 20:39',
   illustration:'Ada tunes a wooden radio overlooking the New York skyline.',
   tuner:'Station dial',play:'Play',pause:'Pause',prev:'Previous station',next:'Next station',repeat:'Repeat this track',seek:'Playback position',volume:'Volume',mute:'Mute',unmute:'Unmute',error:'Unable to play. Please try again in a moment.',
   genres:['Bossa nova','Late-night jazz','Piano and strings','Musette waltz','Hicaz · 9/8','’60s soul'],
   lines:['Grab your coffee. Let’s turn the first page.','One last jazz break before the city sleeps.','Keep your book open. Let’s turn the music down.','An accordion plays at the corner table.','The ferry pulls away in nine-eight time.','There’s a little dancing on this side of the record.']
  },
  de:{
-  language:'Sprache',kicker:'Adas Auswahl',stations:'Sender',description:'Sechs kurze Stücke für Reedefined',
+  linerTitle:'Adas Hörtipp',jump:'Ab hier hören',production:'Eigene Aufnahmen mit Code und virtuellen Instrumenten. Klavierklänge für A2, A3 und B1 neu abgetastet und abgemischt.',
+  language:'Sprache',kicker:'Adas Auswahl',stations:'Sender',description:'Vol. 1 · 6 Stücke · 20:39',
   illustration:'Ada stellt ihr Holzradio ein. Vor dem Fenster liegt New York.',
   tuner:'Senderskala',play:'Abspielen',pause:'Pause',prev:'Vorheriger Sender',next:'Nächster Sender',repeat:'Dieses Stück wiederholen',seek:'Wiedergabeposition',volume:'Lautstärke',mute:'Ton aus',unmute:'Ton an',error:'Wiedergabe fehlgeschlagen. Bitte versuche es gleich noch einmal.',
   genres:['Bossa Nova','Jazz bei Nacht','Klavier und Streicher','Musette-Walzer','Hicaz · 9/8-Takt','Soul der 60er'],
   lines:['Hol dir einen Kaffee. Wir blättern zusammen um.','Noch ein wenig Jazz, bevor die Stadt einschläft.','Lies ruhig weiter. Ich drehe die Musik leiser.','Am Ecktisch spielt jemand Akkordeon.','Die Fähre legt ab, im Neunachteltakt.','Auf dieser Plattenseite wird getanzt.']
  }
 };
-const files=Object.fromEntries(tracks.map(([code])=>[code,"audio/"+code+".mp3"]));
+const files=Object.fromEntries(tracks.map(([code])=>[code,"audio/"+code+".mp3?v=vol1"]));
 const audio=$('audio'),seek=$('seek'),volume=$('volume');
-let current=0,lang='tr',display=words.tr,lastVolume=.72,generation=0;
+let pending=null,current=0,lang='tr',display=words.tr,lastVolume=.72,generation=0;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function title(el,label){el.setAttribute('aria-label',label);el.title=label}
 function progress(){
  const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:tracks[current][3];
- const time=Math.max(0,Math.min(audio.currentTime||0,duration));
+ const time=Math.max(0,Math.min(pending??(audio.currentTime||0),duration));
  const length=clock(Math.round(duration)),elapsed=audio.ended?length:clock(time);
  seek.max=String(duration);seek.value=String(time);
  seek.style.setProperty('--pct',(time/duration*100)+'%');
@@ -134,7 +189,7 @@ function updateButtons(){
   const what=selected&&active?display.pause:display.play;
   const station=$('item'+i),tune=$('key'+i);
   title(tune,code+' · '+name+' · '+what);
-  title(station,code+' · '+name+' · '+display.genres[i]+' · '+what);
+  title(station,code+' · '+name+' · '+display.genres[i]+' · '+clock(Math.round(tracks[i][3]))+' · '+what);
   for(const el of [station,tune]) el.setAttribute('aria-pressed',String(selected));
  }
 }
@@ -142,6 +197,9 @@ function draw(){
  const [code,name,color]=tracks[current];
  $('name').textContent=name;$('name').dataset.key=code;
  $('name').lang=current===3?'fr':'en';
+ $('linerName').textContent=code+' · '+name;
+ $('linerCopy').textContent=notes[current][{tr:1,en:2,de:3}[lang]];
+ $('listenAt').textContent='▶  '+display.jump+' · '+clock(notes[current][0]);
  $('note').textContent=display.lines[current];$('albumCode').textContent=code;
  root.style.setProperty('--label',color);
  $('open').href='jukebox.html?lang='+lang+'&station='+code;
@@ -153,11 +211,11 @@ function language(next){
  $('open').href='jukebox.html?lang='+lang+'&station='+tracks[current][0];
  $('languages').setAttribute('aria-label',display.language);
  for(const el of $('languages').children)el.setAttribute('aria-pressed',String(el.lang===lang));
- for(const k of ['kicker','stations','description'])$(k).textContent=display[k];
+ for(const k of ['kicker','stations','description','linerTitle','production'])$(k).textContent=display[k];
  $('illustration').alt=display.illustration;$('tuner').setAttribute('aria-label',display.tuner);
  for(const k of ['prev','next','repeat','seek','volume'])title($(k),display[k]);
  if($('error').textContent)$('error').textContent=display.error;
- tracks.forEach((t,i)=>{$('genre'+i).textContent=display.genres[i]});
+ tracks.forEach((t,i)=>{$('genre'+i).textContent=display.genres[i]+' · '+clock(Math.round(t[3]))});
  draw();level()
 }
 function trouble(){
@@ -172,6 +230,7 @@ function toggle(){
  else{generation++;audio.pause()}
 }
 function select(index,play=true){
+ pending=null;
  generation++;
  current=(index+tracks.length)%tracks.length;
  audio.src=files[tracks[current][0]];
@@ -207,8 +266,24 @@ volume.oninput=()=>{
  if(v>0)lastVolume=v;
  audio.volume=v;audio.muted=v===0;level()
 };
-seek.oninput=()=>{const t=Number(seek.value);if(audio.readyState<1){const code=current;audio.addEventListener('loadedmetadata',()=>{if(code===current)audio.currentTime=t},{once:true});audio.preload='metadata';audio.load()}else audio.currentTime=t;seek.style.setProperty('--pct',(t/Number(seek.max)*100)+'%');$('elapsed').textContent=clock(t)};
-audio.ontimeupdate=progress;audio.onloadedmetadata=progress;
+function jumpTo(t){
+ if(audio.readyState>=1){pending=null;audio.currentTime=t}
+ else{
+  pending=t;
+  if(audio.networkState!==2){audio.preload='metadata';audio.load()}
+ }
+ progress()
+}
+seek.oninput=()=>jumpTo(Number(seek.value));
+$('listenAt').onclick=()=>{
+ jumpTo(notes[current][0]);start();
+ $('play').focus({preventScroll:true});
+ $('play').scrollIntoView({block:'center',behavior:'instant'})
+};
+audio.ontimeupdate=progress;audio.onloadedmetadata=()=>{
+ if(pending!==null){const t=pending;pending=null;audio.currentTime=t}
+ progress()
+};
 audio.onvolumechange=level;audio.onplay=updateButtons;audio.onpause=updateButtons;
 audio.onended=()=>{if(current<tracks.length-1)select(current+1);else{progress();updateButtons()}};
 audio.onerror=trouble;
