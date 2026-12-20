@@ -367,8 +367,18 @@ a{color:inherit;text-decoration:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="session-storage.js"></script>
+<script src="draft-save.js"></script>
 <script>
-let currentDraftId = null;
+let drafts, submitting = false;
+function draftStatus(key){
+  const el=document.getElementById('draft-status');
+  el.dataset.i18n=key;
+  el.textContent=key?t(key):'';
+}
+function lockSheet(locked){
+  document.querySelector('.layout').inert=locked;
+}
+
 function esc(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 // For href/src attribute values: escapes AND only allows http(s) URLs, so a
 // "javascript:" (or similar) URL saved directly via the API can never end up live.
@@ -405,22 +415,37 @@ function safeUrl(u){ const s=(u||'').toString().trim(); return /^https?:\/\//i.t
   }
 
   async function loadExistingDraft(){
-    const { data:d } = await sb.from('contributions').select('id,title,tagline,category,body,photos,products,videos,is_editors_letter').eq('user_id', session.user.id).eq('status','draft').order('updated_at',{ascending:false}).limit(1).maybeSingle();
-    if(d){
-      currentDraftId = d.id;
-      const t=document.getElementById('col-title'); if(t && d.title) { t.value = d.title; autoResize(t); }
-      const tl=document.getElementById('col-tagline'); if(tl && d.tagline) { tl.value = d.tagline; autoResize(tl); }
-      const c=document.getElementById('col-category'); if(c && d.category) c.value = d.category;
-      const el=document.getElementById('col-editors-letter'); if(el) el.checked = !!d.is_editors_letter;
-      if(d.body) setBodyPlainText(d.body);
-      [t,tl].forEach(el=>{ if(el && el.value) autoResize(el); });
+    const params=new URLSearchParams(location.search);
+    const requested=params.get('draft');
+    try{
+      let query=sb.from('contributions').select('id,review_revision,title,tagline,category,body,photos,products,videos,is_editors_letter')
+        .eq('user_id',session.user.id).eq('status','draft');
+      if(requested) query=query.eq('id',requested);
+      const {data:d,error}=!requested && params.get('new')==='1' ? {data:null} :
+        await query.order('updated_at',{ascending:false}).limit(1).maybeSingle();
+      if(error || (requested && !d)) throw new Error('Draft unavailable');
+      if(d){
+        const t=document.getElementById('col-title'); if(t && d.title) { t.value = d.title; autoResize(t); }
+        const tl=document.getElementById('col-tagline'); if(tl && d.tagline) { tl.value = d.tagline; autoResize(tl); }
+        const c=document.getElementById('col-category'); if(c && d.category) c.value = d.category;
+        const el=document.getElementById('col-editors-letter'); if(el) el.checked = !!d.is_editors_letter;
+        if(d.body) setBodyPlainText(d.body);
+        [t,tl].forEach(el=>{ if(el && el.value) autoResize(el); });
 
-      const blocksList = document.getElementById('blocks-list');
-      if(blocksList){
-        try{ JSON.parse(d.photos || '[]').forEach(p => blocksList.appendChild(buildPhotoBlockEl(p.url, p.caption))); }catch(e){}
-        try{ JSON.parse(d.videos || '[]').forEach(v => blocksList.appendChild(buildVideoBlockEl(v.embedUrl))); }catch(e){}
-        try{ JSON.parse(d.products || '[]').forEach(p => blocksList.appendChild(buildProductBlockEl(p))); }catch(e){}
+        const blocksList = document.getElementById('blocks-list');
+        if(blocksList){
+          try{ JSON.parse(d.photos || '[]').forEach(p => blocksList.appendChild(buildPhotoBlockEl(p.url, p.caption))); }catch(e){}
+          try{ JSON.parse(d.videos || '[]').forEach(v => blocksList.appendChild(buildVideoBlockEl(v.embedUrl))); }catch(e){}
+          try{ JSON.parse(d.products || '[]').forEach(p => blocksList.appendChild(buildProductBlockEl(p))); }catch(e){}
+        }
       }
+      drafts=createDraftStore({client:sb,uid:session.user.id,read:readColumn,status:draftStatus,id:d?.id,revision:d?.review_revision,
+        created:id=>history.replaceState(null,'','?draft='+id)});
+      draftStatus(d ? 'ep.draft_saved_check' : '');
+      new MutationObserver(drafts.schedule).observe(document.getElementById('blocks-list'),{childList:true});
+      lockSheet(false);
+    } catch {
+      draftStatus('ep.load_error');
     }
   }
 
@@ -556,7 +581,7 @@ body{background:#fff}
   <div class="tb-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;cursor:pointer;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div>
   <div class="tb-center">
     <div class="tb-sep"></div>
-    <span class="tb-draft" role="status" id="draft-status" data-i18n="ep.draft_saved">Draft saved</span>
+    <span class="tb-draft" role="status" id="draft-status" data-i18n="common.loading"></span>
   </div>
   <div class="tb-right">
     <div class="desk-langs" style="display:flex;gap:6px;align-items:center">
@@ -583,7 +608,7 @@ body{background:#fff}
 </div>
 
 <!-- LAYOUT -->
-<main class="layout">
+<main class="layout" inert>
 
   <!-- EDITOR -->
   <div class="editor-area">
@@ -610,6 +635,7 @@ body{background:#fff}
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="ep.add_content">Add Content</span>
         </button>
         <div class="add-menu" id="add-menu">
+          <button onclick="openModal('import')" data-i18n="ep.social_import">Social link</button>
           <button onclick="openModal('spotify')" data-i18n="ep.spotify">Spotify</button>
           <button onclick="openModal('video')" data-i18n="ep.add_video">Video</button>
           <button onclick="openModal('photo')" data-i18n="ep.add_photo">Photo/GIF</button>
@@ -749,7 +775,7 @@ body{background:#fff}
         <button class="mt on" onclick="setMT(this,'write')" data-i18n="idx.footer_write">Write</button>
         <button class="mt" onclick="setMT(this,'spotify')" data-i18n="ep.spotify">Spotify</button>
         <button class="mt" onclick="setMT(this,'video')" data-i18n="ep.add_video">Video</button>
-        <button class="mt" onclick="setMT(this,'import')" data-i18n="ep.social_import">Social Import</button>
+        <button class="mt" onclick="setMT(this,'import')" data-i18n="ep.social_import">Social link</button>
         <button class="mt" onclick="setMT(this,'photo')" data-i18n="ep.photo">Photo</button>
         <button class="mt" onclick="setMT(this,'product')" data-i18n="ep.add_product">Product</button>
         <button class="mt" onclick="setMT(this,'link')" data-i18n="ep.add_link">Link</button>
@@ -761,16 +787,9 @@ body{background:#fff}
         <div class="m-field"><label class="m-label" data-i18n="ep.body">Body</label><textarea class="m-textarea" placeholder="Start writing. Your voice is the whole point." data-i18n-placeholder="ep.body_write_ph" style="min-height:160px"></textarea></div>
       </div>
 
-      <!-- Spotify -->
       <div class="mp" id="mp-spotify">
-        <div class="m-field"><label class="m-label" data-i18n="ep.spotify_url">Spotify URL or Search</label><input class="m-input" type="text" placeholder="Paste a Spotify track, album or playlist URL…" data-i18n-placeholder="ep.spotify_url_ph"></div>
-        <div style="padding:12px 0;font-family:var(--H);font-size:14px;color:var(--muted);text-align:center" data-i18n="ep.or_divider">— or —</div>
-        <div class="m-field"><label class="m-label" data-i18n="ep.import_spotify">Import from connected Spotify</label>
-          <div style="border:1px solid var(--rule);padding:14px 16px;background:var(--bg);cursor:pointer" onclick="importSpotify()">
-            <div style="font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1DB954;margin-bottom:4px" data-i18n="ep.spotify_connected">Spotify · Connected</div>
-            <div style="font-family:var(--H);font-size:15px;color:var(--ink)" data-i18n="ep.import_spotify_desc">Import your top tracks or recent playlists</div>
-          </div>
-        </div>
+        <label class="m-label" for="track-url">Spotify</label>
+        <input class="m-input" type="url" id="track-url" placeholder="https://open.spotify.com/…">
       </div>
 
       <!-- Video -->
@@ -781,42 +800,10 @@ body{background:#fff}
         <div class="mp-note" data-i18n="ep.ai_format_note">AI will format this for your readers.</div>
       </div>
 
-      <!-- Social Import -->
       <div class="mp" id="mp-import">
-        <div class="m-field"><label class="m-label" data-i18n="ep.import_connected">Import from your connected platforms</label>
-          <div class="social-import">
-            <div class="si-card conn">
-              <div class="si-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="6" stroke="#3A7A50" stroke-width="1.5" fill="none"/><circle cx="14" cy="14" r="7" stroke="#3A7A50" stroke-width="1.5" fill="none"/><circle cx="20.5" cy="7.5" r="1.8" fill="#3A7A50"/></svg></div>
-              <div class="si-name">Instagram</div>
-              <div class="si-stat" data-i18n="ep.si_ig_stat">23 posts · Connected ✓</div>
-            </div>
-            <div class="si-card conn">
-              <div class="si-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M8 18c0 1.7-1.2 2.8-3 2.8S2 19.5 2 18c0-1.6 1.2-2.6 3-2.6.8 0 1.4.3 3 .9V9L26 7v10c0 1.6-1.3 2.5-3 2.5s-2.8-.9-2.8-2.3 1.2-2.2 3-2.2c.7 0 1.3.2 3 .6" stroke="#3A7A50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
-              <div class="si-name">Spotify</div>
-              <div class="si-stat" data-i18n="ep.si_spotify_stat">5 playlists · Connected ✓</div>
-            </div>
-            <div class="si-card" onclick="location.href='connections.html'">
-              <div class="si-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M10 21c0 2-1.4 3.2-3.5 3.2S3 22.8 3 21c0-1.9 1.4-3 3.5-3 1 0 1.7.3 3.5 1V10L25 7.5v11.5c0 1.8-1.5 2.8-3.5 2.8s-3.3-1-3.3-2.7 1.5-2.5 3.5-2.5c.8 0 1.5.2 3.3.7" stroke="#4A7C3F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
-              <div class="si-name">TikTok</div>
-              <div class="si-stat" data-i18n="ep.connect_arrow">Connect →</div>
-            </div>
-            <div class="si-card conn">
-              <div class="si-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#3A7A50" stroke-width="1.5"/><circle cx="14" cy="14" r="4" stroke="#3A7A50" stroke-width="1.5"/><circle cx="14" cy="3.5" r="2" fill="#3A7A50" opacity=".6"/><circle cx="14" cy="24.5" r="2" fill="#3A7A50" opacity=".6"/><circle cx="3.5" cy="14" r="2" fill="#3A7A50" opacity=".6"/><circle cx="24.5" cy="14" r="2" fill="#3A7A50" opacity=".6"/></svg></div>
-              <div class="si-name">Letterboxd</div>
-              <div class="si-stat" data-i18n="ep.si_letterboxd_stat">12 films · Connected ✓</div>
-            </div>
-            <div class="si-card" onclick="location.href='connections.html'">
-              <div class="si-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 19h20l-2.5-14H6.5z" stroke="#4A7C3F" stroke-width="1.5" fill="none" stroke-linejoin="round"/><path d="M10 8C10 4.5 18 4.5 18 8" stroke="#4A7C3F" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
-              <div class="si-name">Depop</div>
-              <div class="si-stat" data-i18n="ep.connect_arrow">Connect →</div>
-            </div>
-            <div class="si-card" onclick="location.href='connections.html'">
-              <div class="si-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="22" height="22" rx="3" stroke="#4A7C3F" stroke-width="1.5" fill="none"/><path d="M8 12h12M8 17h8" stroke="#4A7C3F" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-              <div class="si-name">Goodreads</div>
-              <div class="si-stat" data-i18n="ep.connect_arrow">Connect →</div>
-            </div>
-          </div>
-        </div>
+        <label class="m-label" for="social-url" data-i18n="ep.social_url">Public post URL</label>
+        <input class="m-input" type="url" id="social-url" placeholder="https://…">
+        <p class="mp-note" data-i18n="ep.social_note">Only this link will be shared.</p>
       </div>
 
       <!-- Photo -->
@@ -872,21 +859,16 @@ body{background:#fff}
 
       <!-- Link -->
       <div class="mp" id="mp-link">
-        <div class="m-field"><label class="m-label" data-i18n="ep.url_label">URL</label><input class="m-input" type="url" placeholder="https://…" oninput="previewLink(this.value)"></div>
-        <div id="link-preview" style="display:none;border:1px solid var(--rule);overflow:hidden;margin-top:4px">
-          <div class="url-block">
-            <div class="url-thumb"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 12l4-4M6.5 10.5l-1.5 1.5a3 3 0 004.2 4.2l1.5-1.5M12.5 9.5l1.5-1.5a3 3 0 00-4.2-4.2l-1.5 1.5" stroke="#aaa" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-            <div>
-              <div class="url-domain" id="link-domain">reedefined.app</div>
-              <div class="url-title" id="link-title" data-i18n="ep.link_title_placeholder">Link title will appear here</div>
-            </div>
-          </div>
-        </div>
+        <label class="m-label" for="web-url" data-i18n="ep.url_label">URL</label>
+        <input class="m-input" type="url" id="web-url" placeholder="https://…">
       </div>
-
+      <div id="link-copy" class="m-field" hidden style="margin-top:16px">
+        <label class="m-label" for="link-label" data-i18n="ep.link_label">Link label (optional)</label>
+        <input class="m-input" id="link-label" maxlength="160">
+      </div>
     </div>
     <div class="modal-foot" id="modal-foot">
-      <div class="mf-note" data-i18n="ep.ai_format_note">AI will format this for your readers.</div>
+      <div class="mf-note" data-i18n="ep.append_note">Added at the end of your text.</div>
       <div class="mf-acts">
         <button class="btn-cancel" onclick="closeModal()" data-i18n="ep.cancel">Cancel</button>
         <button class="btn-add" onclick="addBlock()" data-i18n="ep.add_to_column_cap">Add to Column →</button>
@@ -1056,7 +1038,7 @@ function buildVideoBlockEl(embedUrl, provider){
     </div>
     <div style="padding:8px 0">
       <div style="position:relative;padding-top:56.25%;border-radius:4px;overflow:hidden;background:#000">
-        <iframe src="${embedUrl}" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+        <iframe src="${safeUrl(embedUrl)}" style="position:absolute;inset:0;width:100%;height:100%;border:none" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>`;
   return div;
@@ -1289,16 +1271,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (body) body.addEventListener('input', autoCapitalizeBody);
 });
 
-// Draft save
-let draftTimer;
-['col-title','col-tagline','col-body'].forEach(id=>{
-  document.getElementById(id).addEventListener('input',()=>{
-    clearTimeout(draftTimer);
-    document.getElementById('draft-status').textContent=t('ep.saving');
-    draftTimer=setTimeout(()=>{
-      document.getElementById('draft-status').textContent=t('ep.draft_saved');
-    },1200);
-  });
+for(const id of ['col-title','col-tagline','col-body','col-category','col-editors-letter']){
+  document.getElementById(id).addEventListener('input',()=>drafts?.schedule());
+}
+window.addEventListener('beforeunload',event=>{
+  if(drafts?.dirty() || submitting){event.preventDefault(); event.returnValue='';}
+});
+window.addEventListener('online',()=>{if(drafts?.dirty()) saveDraft();});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && drafts?.dirty()) saveDraft();
 });
 
 // Strip formatting on paste so pasted text always matches the editor's
@@ -1409,49 +1390,11 @@ function readColumn(){
 }
 
 async function saveDraft(){
-  const status = document.getElementById('draft-status');
-  status.textContent = t('ep.saving');
-
-  const fields = readColumn();
-  const { title, body } = fields;
-  if(!title && !body){ status.textContent = t('ep.nothing_to_save'); return; }
-
-  try {
-    const sb = supabase.createClient('https://gseuejqqwkdjkhxfxxwy.supabase.co','sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy',{auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
-    const { data:{ session } } = await sb.auth.getSession();
-    if(!session){ status.textContent = t('ep.not_signed_in'); return; }
-
-    const payload = {
-      user_id: session.user.id,
-      ...fields,
-      status: 'draft',
-      updated_at: new Date().toISOString()
-    };
-
-    if(currentDraftId){
-      // Update the same draft row we've been working on
-      var { error } = await sb.from('contributions').update(payload).eq('id', currentDraftId).eq('status','draft').select('id').single();
-    } else {
-      // No draft in progress yet — create a fresh row (keeps past submitted articles intact)
-      var { data: inserted, error } = await sb.from('contributions').insert(payload).select('id').single();
-      if(!error && inserted) currentDraftId = inserted.id;
-    }
-
-    if(error) throw error;
-    status.textContent = t('ep.draft_saved_check');
-  } catch(e) {
-    status.textContent = t('ep.save_failed');
-    console.error(e);
-  }
+  return drafts ? drafts.save() : false;
 }
-
 async function previewDraft(){
-  await saveDraft();
-  if(!currentDraftId){
-    alert('Add a title or some body text before previewing.');
-    return;
-  }
-  location.href = `article.html?id=${currentDraftId}&preview=1`;
+  if(await saveDraft() && !drafts.dirty() && !submitting)
+    location.href='article.html?id='+drafts.id+'&preview=1';
 }
 
 // Modal
@@ -1474,37 +1417,51 @@ function setMT(el,id){
   el.classList.add('on');
   document.getElementById('mp-'+id).classList.add('on');
   activeTab=id;
+  document.getElementById('link-copy').hidden=!['spotify','link','import'].includes(id);
+  document.getElementById('link-label').value='';
   // Photo/Video/Product already have their own dedicated "Add to column"
   // button + note inside the panel -- the shared footer would just duplicate it.
   const foot = document.getElementById('modal-foot');
   if(foot) foot.style.display = ['photo','video','product'].includes(id) ? 'none' : '';
 }
 
-// Add block
+// Keep links in the same plain-text format used by the selection toolbar.
 function addBlock(){
+  const panel=document.getElementById('mp-'+activeTab);
+  const input=panel.querySelector('input');
+  let addition;
+  if(activeTab==='write'){
+    addition=[input.value,panel.querySelector('textarea').value].map(v=>v.trim()).filter(Boolean).join('\n\n');
+    if(!addition){input.focus();return;}
+    panel.querySelector('textarea').value='';
+  }else{
+    let url;
+    try{
+      url=new URL(input.value.trim());
+      if(url.protocol!=='https:' || url.username || url.password) throw Error();
+      if(activeTab==='spotify' && (url.host!=='open.spotify.com' ||
+        !/^\/(?:intl-[a-z]{2}\/)?(?:track|playlist|album|artist|episode|show)\/[a-zA-Z0-9]+\/?$/.test(url.pathname))) throw Error();
+    }catch{alert(t(activeTab==='spotify'?'ep.spotify_url_ph':'ep.valid_link'));input.focus();return;}
+    const field=document.getElementById('link-label');
+    const label=field.value.replace(/[\[\]]/g,'').trim() || (activeTab==='spotify'?'Spotify':url.hostname.replace(/^www\./,''));
+    addition='['+label+']('+url.href.replace(/\(/g,'%28').replace(/\)/g,'%29')+')';
+    field.value='';
+  }
+  const body=document.getElementById('col-body');
+  for(const para of addition.split(/\n\s*\n/)){
+    const row=document.createElement('div');
+    row.textContent=para;
+    body.appendChild(row);
+  }
+  input.value='';
   closeModal();
-  const labels={
-    write:'Article',spotify:'Spotify Track',
-    video:'Video',import:'Social Content',photo:'Photo',link:'Link'
-  };
-  const b=document.createElement('div');
-  b.className='block';
-  b.innerHTML=`<div class="block-header">
-    <span class="bh-label">${labels[activeTab]||'New Block'} — added just now</span>
-    <button class="bh-del" onclick="delBlock(this.closest('.block').id)">✕</button>
-  </div>
-  <div class="block-body" style="font-family:var(--H);font-size:15px;color:var(--muted)">Content will appear here after formatting.</div>`;
-  b.id='block-'+Date.now();
-  document.querySelector('.add-toolbar').before(b);
-  b.scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-function delBlock(id){
-  if(confirm('Remove this block?'))document.getElementById(id).remove();
+  body.dispatchEvent(new Event('input',{bubbles:true}));
+  body.lastElementChild?.scrollIntoView({block:'nearest'});
 }
 
 // Submit
 function openSubmit(){
+  if(!drafts || submitting) return;
   if(!publicationCalendar.length){ alert(t('pub.unavailable')); return; }
   document.getElementById('submit-overlay').classList.add('open');
   document.body.style.overflow='hidden';
@@ -1602,6 +1559,11 @@ async function doSubmit(){
     return;
   }
   if(!fields.category){ alert('Please choose a category before submitting.'); return; }
+  if(!drafts || submitting || !(await saveDraft())) return;
+  if(submitting || drafts.dirty() || JSON.stringify(fields)!==JSON.stringify(readColumn())) return;
+  submitting=true;
+  drafts.lock();
+  lockSheet(true);
   const submitButton = document.querySelector('.tb-submit');
   submitButton.disabled = true;
 
@@ -1617,40 +1579,27 @@ async function doSubmit(){
       updated_at: new Date().toISOString()
     };
 
-    let error;
-    if(currentDraftId){
-      ({ error } = await sb.from('contributions').update(payload).eq('id', currentDraftId)
-        .eq('status','draft').select('id').single());
-    } else {
-      ({ error } = await sb.from('contributions').insert(payload));
-    }
-
+    const {error}=await sb.from('contributions').update(payload).eq('id',drafts.id)
+      .eq('user_id',session.user.id).eq('review_revision',drafts.revision)
+      .eq('status','draft').select('id').single();
     if(error) throw error;
-    currentDraftId = null; // next column the contributor writes starts as a brand new article
+    drafts=null;
+    submitting=false;
     alert(t('pub.received'));
     location.href = 'dashboard.html';
   } catch(e) {
     console.error(e);
     alert('Submission failed: ' + (e.message || 'unknown error') + '\n\nPlease send this exact message so it can be fixed.');
   } finally {
-    submitButton.disabled = false;
+    if(drafts){
+      submitting=false;
+      drafts.unlock();
+      lockSheet(false);
+      submitButton.disabled=false;
+    }
   }
 }
 
-// Link preview
-function previewLink(url){
-  const p=document.getElementById('link-preview');
-  if(!url||!url.includes('.')){p.style.display='none';return}
-  try{
-    const d=new URL(url).hostname.replace('www.','');
-    document.getElementById('link-domain').textContent=d;
-    document.getElementById('link-title').textContent='Page from '+d;
-    p.style.display='block';
-  }catch(e){}
-}
-
-// Spotify import placeholder
-function importSpotify(){alert('Spotify connected. In production this pulls your recent playlists.')}
 
 // Modal backdrop
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});

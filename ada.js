@@ -30,7 +30,7 @@
       noteError:'En fazla 4.000 karakterlik bir düz metin dosyası seç.', loading:'Ek hazırlanıyor…',
       waiting:'Ada okuyor…', cleared:'Sohbet ve ekler bu sayfadan silindi.', erased:'Üslup tercihin silindi.',
       storage:'Tarayıcıdaki tercihlere erişilemedi.', proposal:'Ada’nın önerisi', apply:'Seçime uygula',
-      skip:'Öneriyi geç', applied:'Uygulandı. Değişikliği saklamak için taslağını kaydet.',
+      skip:'Öneriyi geç', applied:'Öneri metne eklendi.',
       stale:'Yazı değişti. Bölümü yeniden seç.', auth:'Yazar hesabınla yeniden giriş yap.',
       invalid:'Gönderilecek metni ve ekleri kontrol et.', unavailable:'Ada şu an yanıt veremiyor. Biraz sonra tekrar dene.',
       daily:'Bugünkü 12 istek hakkını kullandın.', burst:'Bir dakikada en fazla 3 istek gönderebilirsin.',
@@ -62,7 +62,7 @@
       photoError:'Choose up to 3 JPEG, PNG or WebP photos, each up to 10 MB.',noteError:'Choose a plain text file up to 4,000 characters.',
       loading:'Preparing attachment…',waiting:'Ada is reading…',cleared:'Chat and attachments removed from this page.',
       erased:'Style preference deleted.',storage:'Couldn’t access browser preferences.',proposal:'Ada’s suggestion',
-      apply:'Apply to selection',skip:'Dismiss',applied:'Applied. Save your draft to keep this change.',
+      apply:'Apply to selection',skip:'Dismiss',applied:'Suggestion applied.',
       stale:'This passage has changed. Select it again.',auth:'Please sign in again as a writer.',
       invalid:'Check your text and attachments.',unavailable:'Ada can’t reply right now. Please try again later.',
       daily:'You’ve used today’s 12 requests.',burst:'You can send 3 requests per minute.',
@@ -95,7 +95,7 @@
       noteError:'Wähle eine reine Textdatei mit bis zu 4.000 Zeichen.',loading:'Anhang wird vorbereitet…',waiting:'Ada liest …',
       cleared:'Chat und Anhänge von dieser Seite entfernt.',erased:'Stilhinweis gelöscht.',
       storage:'Kein Zugriff auf die Browsereinstellungen.',proposal:'Adas Vorschlag',apply:'Auf Auswahl anwenden',skip:'Verwerfen',
-      applied:'Übernommen. Speichere deinen Entwurf, um die Änderung zu behalten.',
+      applied:'Vorschlag übernommen.',
       stale:'Die Textstelle hat sich geändert. Markiere sie erneut.',auth:'Melde dich erneut mit deinem Autorenkonto an.',
       invalid:'Überprüfe deinen Text und die Anhänge.',unavailable:'Ada kann gerade nicht antworten. Versuche es später erneut.',
       daily:'Du hast deine 12 Anfragen für heute verbraucht.',burst:'Du kannst 3 Anfragen pro Minute senden.',
@@ -398,8 +398,7 @@
             getSelection().removeAllRanges();
             part.node.replaceData(part.start,part.end-part.start,proposed);
             article.dispatchEvent(new Event('input',{bubbles:true}));
-            clearTimeout(draftTimer);
-            document.getElementById('draft-status').textContent = t('unsaved');
+
             card.remove();
             inform('applied');
           };

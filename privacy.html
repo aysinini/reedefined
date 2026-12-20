@@ -191,6 +191,14 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 </style>
 <link rel="stylesheet" href="editorial-design.css">
 <link rel="stylesheet" href="journal-art.css">
+<style>
+.doc-lang{max-width:1180px;padding:8px 20px 0;margin:auto;display:flex;justify-content:flex-end;gap:6px}
+.doc-lang button{font:500 13px/1.2 var(--S,sans-serif);color:inherit;background:none;border:0;cursor:pointer;min-width:40px;height:40px}
+.doc-lang button.on{text-decoration:underline;text-underline-offset:5px}
+body .doc-copy[data-i18n]{display:contents;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+.hero h1,.hero-meta,.prose,.card,.toc,.footer-links{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+html[lang=de] .hero h1{font-size:clamp(34px,6vw,78px)}
+</style>
 </head>
 <body>
 
@@ -198,27 +206,32 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <div class="nav-inner">
     <a class="nav-logo" href="index.html">Reedefined</a>
     <div class="nav-links">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="newsstand.html">The Magazine</a>
-      <a class="nav-link on" href="privacy.html">Privacy</a>
-      <a class="nav-link" href="terms.html">Terms</a>
-      <a class="nav-btn" href="portal.html">Sign Up</a>
+      <a class="nav-link" href="index.html"><span class="doc-copy" data-i18n="doc.0">Home</span></a>
+      <a class="nav-link" href="newsstand.html"><span class="doc-copy" data-i18n="doc.1">The Magazine</span></a>
+      <a class="nav-link on" href="privacy.html"><span class="doc-copy" data-i18n="doc.2">Privacy</span></a>
+      <a class="nav-link" href="terms.html"><span class="doc-copy" data-i18n="doc.3">Terms</span></a>
+      <a class="nav-btn" href="portal.html?signup=choose"><span class="doc-copy" data-i18n="doc.4">Sign Up</span></a>
     </div>
   </div>
 </nav>
+<div class="doc-lang" role="group" aria-label="Language">
+  <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  <button type="button" class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+  <button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+</div>
 
 <div class="hero">
   <div class="hero-inner rd-document">
     <div>
-      <div class="eyebrow">Legal Document</div>
-      <h1>Privacy<br><em>Policy.</em></h1>
-      <div class="hero-date">Updated 19 December 2026</div>
+      <div class="eyebrow"><span class="doc-copy" data-i18n="doc.5">Legal Document</span></div>
+      <h1><span class="doc-copy" data-i18n="doc.2">Privacy</span><br><em><span class="doc-copy" data-i18n="doc.6">Policy.</span></em></h1>
+      <div class="hero-date"><span class="doc-copy" data-i18n="doc.7">Updated 20 December 2026</span></div>
     </div>
     <div class="hero-meta">
-      <div class="hero-doc-type">Also see</div>
+      <div class="hero-doc-type"><span class="doc-copy" data-i18n="doc.8">Also see</span></div>
       <a class="hero-sibling" href="terms.html">
-        <span>Separate document</span>
-        Terms of Service →
+        <span><span class="doc-copy" data-i18n="doc.9">Separate document</span></span>
+        <span class="doc-copy" data-i18n="doc.10">Terms of Service →</span>
       </a>
     </div>
   </div>
@@ -226,114 +239,116 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 
 <div class="content">
   <div class="toc">
-    <div class="toc-head">Contents</div>
-    <a class="toc-link" href="#collect">What we collect</a>
-    <a class="toc-link" href="#use">How we use it</a>
-    <a class="toc-link" href="#platforms">Platform connections</a>
-    <a class="toc-link" href="#sharing">Data sharing</a>
-    <a class="toc-link" href="#retention">Data retention</a>
-    <a class="toc-link" href="#rights">Your rights</a>
-    <a class="toc-link" href="#cookies">Cookies</a>
-    <a class="toc-link" href="#spotify-player">Optional Spotify player</a>
-    <a class="toc-link" href="#contact">Contact</a>
+    <div class="toc-head"><span class="doc-copy" data-i18n="doc.11">Contents</span></div>
+    <a class="toc-link" href="#collect"><span class="doc-copy" data-i18n="doc.12">What we collect</span></a>
+    <a class="toc-link" href="#use"><span class="doc-copy" data-i18n="doc.13">How we use it</span></a>
+    <a class="toc-link" href="#platforms"><span class="doc-copy" data-i18n="doc.14">Platform connections</span></a>
+    <a class="toc-link" href="#sharing"><span class="doc-copy" data-i18n="doc.15">Data sharing</span></a>
+    <a class="toc-link" href="#retention"><span class="doc-copy" data-i18n="doc.16">Data retention</span></a>
+    <a class="toc-link" href="#rights"><span class="doc-copy" data-i18n="doc.17">Your rights</span></a>
+    <a class="toc-link" href="#cookies"><span class="doc-copy" data-i18n="doc.18">Cookies</span></a>
+    <a class="toc-link" href="#spotify-player"><span class="doc-copy" data-i18n="doc.19">Optional Spotify player</span></a>
+    <a class="toc-link" href="#contact"><span class="doc-copy" data-i18n="doc.20">Contact</span></a>
     <div class="toc-contact">
-      <div class="toc-contact-label">Questions?</div>
+      <div class="toc-contact-label"><span class="doc-copy" data-i18n="doc.21">Questions?</span></div>
       <a href="mailto:hello@reedefined.app">hello@reedefined.app</a>
     </div>
   </div>
 
   <div class="prose">
     <div class="highlight">
-      <p>Reedefined never sells your data, never posts on your behalf, and you can disconnect any platform or delete your account at any time.</p>
+      <p><span class="doc-copy" data-i18n="doc.22">Reedefined never sells your data, never posts on your behalf, and you can disconnect any platform or delete your account at any time.</span></p>
     </div>
 
     <div class="prose-section" id="collect">
       <div class="sec-num">01</div>
       <div class="sec-rule"></div>
-      <h2>What we collect</h2>
-      <p>When you create a Reedefined account, we collect the following:</p>
+      <h2><span class="doc-copy" data-i18n="doc.12">What we collect</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.23">When you create a Reedefined account, we collect the following:</span></p>
       <ul>
-        <li>Your name and email address</li>
-        <li>Your taste profile and magazine preferences</li>
-        <li>Content pulled from platforms you explicitly connect (TikTok, Instagram, Spotify, Letterboxd, etc.)</li>
-        <li>Usage data such as pages visited and features used</li>
+        <li><span class="doc-copy" data-i18n="doc.24">Your name and email address</span></li>
+        <li><span class="doc-copy" data-i18n="doc.25">Your taste profile and magazine preferences</span></li>
+        <li><span class="doc-copy" data-i18n="doc.26">Content pulled from platforms you explicitly connect (TikTok, Instagram, Spotify, Letterboxd, etc.)</span></li>
+        <li><span class="doc-copy" data-i18n="doc.27">Usage data such as pages visited and features used</span></li>
       </ul>
+      <p data-i18n="doc.desk">The writing desk saves your edits as drafts in your account. If you choose early listing in Discover, readers can see your name, photo, bio and topic before your first article. If you share your issue, readers with an available issue can see your name and that month’s table of contents until you withdraw it or a new issue appears.</p>
+      <p data-i18n="doc.covers">When you submit cover art, we use your contact details, statement, illustration and optional sketch to assess your submission and contact you. The files are stored privately in Supabase for editorial review.</p>
     </div>
 
     <div class="prose-section" id="use">
       <div class="sec-num">02</div>
       <div class="sec-rule"></div>
-      <h2>How we use your data</h2>
-      <p>We use your information solely to provide and improve the Reedefined service:</p>
+      <h2><span class="doc-copy" data-i18n="doc.28">How we use your data</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.29">We use your information solely to provide and improve the Reedefined service:</span></p>
       <ul>
-        <li>To build and personalise your monthly magazine issue</li>
-        <li>To power the AI Creative Director that curates your content</li>
-        <li>To provide optional editorial feedback from Ada. Each time you agree and send, your message, selected material, any style note and optionally your previous exchange go to Anthropic via Supabase. Ada has no automatic access to your accounts, photos or drafts.</li>
-        <li>To send you notifications when your issue is ready</li>
-        <li>To improve Reedefined's features and overall experience</li>
+        <li><span class="doc-copy" data-i18n="doc.30">To build and personalise your monthly magazine issue</span></li>
+        <li><span class="doc-copy" data-i18n="doc.31">To power the AI Creative Director that curates your content</span></li>
+        <li><span class="doc-copy" data-i18n="doc.32">To provide optional editorial feedback from Ada. Each time you agree and send, your message, selected material, any style note and optionally your previous exchange go to Anthropic via Supabase. Ada has no automatic access to your accounts, photos or drafts.</span></li>
+        <li><span class="doc-copy" data-i18n="doc.33">To send you notifications when your issue is ready</span></li>
+        <li><span class="doc-copy" data-i18n="doc.34">To improve Reedefined's features and overall experience</span></li>
       </ul>
     </div>
 
     <div class="prose-section" id="ada-privacy">
-      <h2>Ada at the writing desk</h2>
-      <p>Your chat stays in the open page. Clear it there or leave the page to remove it. Only a style note you expressly choose to remember is saved in this browser for your account. You can erase it in Ada’s settings. Avoid saving it on a shared device.</p>
-      <p>Reedefined does not store a separate chat transcript or uploaded files for Ada. It keeps daily request counts by account for usage limits, cleared on the next day of use. Clearing the chat cannot recall material already sent for processing. <a href="https://privacy.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic’s privacy information</a> explains its handling of requests.</p>
+      <h2><span class="doc-copy" data-i18n="doc.35">Ada at the writing desk</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.36">Your chat stays in the open page. Clear it there or leave the page to remove it. Only a style note you expressly choose to remember is saved in this browser for your account. You can erase it in Ada’s settings. Avoid saving it on a shared device.</span></p>
+      <p><span class="doc-copy" data-i18n="doc.37">Reedefined does not store a separate chat transcript or uploaded files for Ada. It keeps daily request counts by account for usage limits, cleared on the next day of use. Clearing the chat cannot recall material already sent for processing.</span> <a href="https://privacy.anthropic.com/" target="_blank" rel="noopener noreferrer"><span class="doc-copy" data-i18n="doc.38">Anthropic’s privacy information</span></a> <span class="doc-copy" data-i18n="doc.39">explains its handling of requests.</span></p>
     </div>
 
     <div class="prose-section" id="platforms">
       <div class="sec-num">03</div>
       <div class="sec-rule"></div>
-      <h2>Platform connections</h2>
-      <p>When you connect a third-party platform such as TikTok, Instagram, or Spotify, Reedefined accesses only the data you explicitly authorise during the OAuth flow. We read your content to build your magazine — we never post, like, follow, comment, or take any action on your behalf on any connected platform.</p>
-      <p>You can disconnect any platform at any time from the Connections page in your portal. Disconnecting immediately revokes our access to that platform's data.</p>
+      <h2><span class="doc-copy" data-i18n="doc.14">Platform connections</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.40">When you connect a third-party platform such as TikTok, Instagram, or Spotify, Reedefined accesses only the data you explicitly authorise during the OAuth flow. We read your content to build your magazine — we never post, like, follow, comment, or take any action on your behalf on any connected platform.</span></p>
+      <p><span class="doc-copy" data-i18n="doc.41">You can disconnect any platform at any time from the Connections page in your portal. Disconnecting immediately revokes our access to that platform's data.</span></p>
     </div>
 
     <div class="prose-section" id="sharing">
       <div class="sec-num">04</div>
       <div class="sec-rule"></div>
-      <h2>Data sharing</h2>
-      <p>We do not sell, rent, or trade your personal data to any third party. We share data only with:</p>
+      <h2><span class="doc-copy" data-i18n="doc.15">Data sharing</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.42">We do not sell, rent, or trade your personal data to any third party. We share data only with:</span></p>
       <ul>
-        <li>Our infrastructure providers (Supabase for database, Netlify for hosting, Anthropic for AI features)</li>
-        <li>Analytics tools used to understand how people use Reedefined — aggregated and anonymised only</li>
-        <li>Spotify, when you choose to load its player or connect your account</li>
-        <li>Law enforcement or regulatory authorities when legally required to do so</li>
+        <li><span class="doc-copy" data-i18n="doc.43">Our infrastructure providers (Supabase for database, Netlify for hosting, Anthropic for AI features)</span></li>
+        <li><span class="doc-copy" data-i18n="doc.44">Analytics tools used to understand how people use Reedefined — aggregated and anonymised only</span></li>
+        <li><span class="doc-copy" data-i18n="doc.45">Spotify, when you choose to load its player or connect your account</span></li>
+        <li><span class="doc-copy" data-i18n="doc.46">Law enforcement or regulatory authorities when legally required to do so</span></li>
       </ul>
     </div>
 
     <div class="prose-section" id="retention">
       <div class="sec-num">05</div>
       <div class="sec-rule"></div>
-      <h2>Data retention</h2>
-      <p>We retain your data for as long as your account is active. When you delete your account, we permanently delete all your personal data within 30 days. You may also request deletion of specific data without deleting your account by contacting us directly.</p>
+      <h2><span class="doc-copy" data-i18n="doc.16">Data retention</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.47">We retain your data for as long as your account is active. When you delete your account, we permanently delete all your personal data within 30 days. You may also request deletion of specific data without deleting your account by contacting us directly.</span></p>
     </div>
 
     <div class="prose-section" id="rights">
       <div class="sec-num">06</div>
       <div class="sec-rule"></div>
-      <h2>Your rights</h2>
-      <p>You have the right to access, correct, export, or delete your personal data at any time. To exercise any of these rights, contact us at <a href="mailto:hello@reedefined.app">hello@reedefined.app</a>. We will respond within 30 days.</p>
+      <h2><span class="doc-copy" data-i18n="doc.17">Your rights</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.48">You have the right to access, correct, export, or delete your personal data at any time. To exercise any of these rights, contact us at</span> <a href="mailto:hello@reedefined.app">hello@reedefined.app</a><span class="doc-copy" data-i18n="doc.49">. We will respond within 30 days.</span></p>
     </div>
 
     <div class="prose-section" id="cookies">
       <div class="sec-num">07</div>
       <div class="sec-rule"></div>
-      <h2>Cookies</h2>
-      <p>Reedefined uses essential cookies to keep you signed in and remember your preferences. You can block or clear cookies in your browser settings. This may sign you out. The optional Spotify player has separate cookie settings, described below.</p>
+      <h2><span class="doc-copy" data-i18n="doc.18">Cookies</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.50">Reedefined uses essential cookies to keep you signed in and remember your preferences. You can block or clear cookies in your browser settings. This may sign you out. The optional Spotify player has separate cookie settings, described below.</span></p>
     </div>
 
     <div class="prose-section" id="spotify-player" style="scroll-margin-top:100px">
-      <h2>Optional Spotify player</h2>
-      <p>You can read the music list without loading Spotify. When you select “Load Spotify player”, your browser connects to Spotify to display its Global Top 50 playlist. Spotify receives your IP address and browser information, may set or read cookies and may associate playback with your Spotify account if you are signed in. Loading the player does not connect your account to Reedefined.</p>
-      <p>We do not remember this choice. You can close the player at any time to remove it from this page. Closing it does not erase cookies already set or reverse earlier transfers. Manage those cookies in your browser settings. The links to Spotify and booksellers open their own websites.</p>
-      <p><a href="https://www.spotify.com/legal/privacy-policy/" rel="noreferrer">Spotify privacy policy</a> · <a href="https://www.spotify.com/legal/cookies-policy/" rel="noreferrer">Spotify cookie policy</a></p>
+      <h2><span class="doc-copy" data-i18n="doc.19">Optional Spotify player</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.51">You can read the music list without loading Spotify. When you select “Load Spotify player”, your browser connects to Spotify to display its Global Top 50 playlist. Spotify receives your IP address and browser information, may set or read cookies and may associate playback with your Spotify account if you are signed in. Loading the player does not connect your account to Reedefined.</span></p>
+      <p><span class="doc-copy" data-i18n="doc.52">We do not remember this choice. You can close the player at any time to remove it from this page. Closing it does not erase cookies already set or reverse earlier transfers. Manage those cookies in your browser settings. The links to Spotify and booksellers open their own websites.</span></p>
+      <p><a href="https://www.spotify.com/legal/privacy-policy/" rel="noreferrer"><span class="doc-copy" data-i18n="doc.53">Spotify privacy policy</span></a> · <a href="https://www.spotify.com/legal/cookies-policy/" rel="noreferrer"><span class="doc-copy" data-i18n="doc.54">Spotify cookie policy</span></a></p>
     </div>
 
     <div class="prose-section" id="contact">
       <div class="sec-num">08</div>
       <div class="sec-rule"></div>
-      <h2>Contact</h2>
-      <p>Questions about this Privacy Policy? Email us at <a href="mailto:hello@reedefined.app">hello@reedefined.app</a>. We aim to respond within 5 business days.</p>
+      <h2><span class="doc-copy" data-i18n="doc.20">Contact</span></h2>
+      <p><span class="doc-copy" data-i18n="doc.55">Questions about this Privacy Policy? Email us at</span> <a href="mailto:hello@reedefined.app">hello@reedefined.app</a><span class="doc-copy" data-i18n="doc.56">. We aim to respond within 5 business days.</span></p>
     </div>
   </div>
 </div>
@@ -342,19 +357,20 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <div class="footer-inner">
     <div class="footer-logo">Reedefined</div>
     <div class="footer-links">
-      <a class="footer-link" href="index.html">Home</a>
-      <a class="footer-link" href="newsstand.html">The Magazine</a>
-      <a class="footer-link on" href="privacy.html">Privacy Policy</a>
-      <a class="footer-link" href="terms.html">Terms of Service</a>
-      <a class="footer-link" href="legal.html">Legal Hub</a>
-      <a class="footer-link" href="mailto:hello@reedefined.app">Contact</a>
+      <a class="footer-link" href="index.html"><span class="doc-copy" data-i18n="doc.0">Home</span></a>
+      <a class="footer-link" href="newsstand.html"><span class="doc-copy" data-i18n="doc.1">The Magazine</span></a>
+      <a class="footer-link on" href="privacy.html"><span class="doc-copy" data-i18n="doc.57">Privacy Policy</span></a>
+      <a class="footer-link" href="terms.html"><span class="doc-copy" data-i18n="doc.58">Terms of Service</span></a>
+      <a class="footer-link" href="legal.html"><span class="doc-copy" data-i18n="doc.59">Legal Hub</span></a>
+      <a class="footer-link" href="mailto:hello@reedefined.app"><span class="doc-copy" data-i18n="doc.20">Contact</span></a>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© <span data-current-year>2026</span> Reedefined. All rights reserved.</span>
+    <span>© <span data-current-year>2026</span> <span class="doc-copy" data-i18n="doc.60">Reedefined. All rights reserved.</span></span>
     <span>reedefined.app/privacy.html</span>
   </div>
 </footer>
 <script src="/i18n.js"></script>
+<script src="document-languages.js"></script>
 </body>
 </html>

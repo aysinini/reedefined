@@ -156,8 +156,9 @@ body{background:#fff;font-family:var(--S)}
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.4" style="flex-shrink:0"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg>
     <div class="eyebrow" data-i18n="dash.eyebrow" style="margin-bottom:0">— My Dashboard</div>
   </div>
-  <div class="desk-heading"><h1 class="h1" data-i18n="dash.h1">Your writer's desk</h1><div class="desk-actions"><a class="desk-ada" href="editor-portal.html?ada=1"><span data-ada-wink aria-hidden="true"><img src="images/ada-editor.webp" width="38" height="38" alt=""></span><span data-i18n="dash.ada">Ask Ada</span></a><a class="desk-new" href="editor-portal.html" data-i18n="gl.cta">Start writing →</a></div></div>
+  <div class="desk-heading"><h1 class="h1" data-i18n="dash.h1">Your writer's desk</h1><div class="desk-actions"><a class="desk-ada" href="editor-portal.html?ada=1"><span data-ada-wink aria-hidden="true"><img src="images/ada-editor.webp" width="38" height="38" alt=""></span><span data-i18n="dash.ada">Ask Ada</span></a><a class="desk-new" href="editor-portal.html?new=1" data-i18n="gl.cta">Start writing →</a></div></div>
 
+  <p style="font:500 14px/1.5 var(--S);margin:0 0 22px"><a style="color:#325642;text-underline-offset:4px" href="profile-edit.html#discovery-options" data-i18n="pe.list_link">Manage your profile in Discover →</a></p>
   <div class="stats-row" id="stats-row">
     <button type="button" class="stat-card on" id="tab-published" onclick="showTab('articles')"><div class="stat-n" id="stat-published">—</div><div class="stat-l" data-i18n="dash.published">Published</div></button>
     <button type="button" class="stat-card" id="tab-drafts" onclick="showTab('articles')"><div class="stat-n" id="stat-drafts">—</div><div class="stat-l" data-i18n="dash.drafts">Drafts</div></button>
@@ -222,7 +223,7 @@ async function init(){
       .select('id,title,issue,is_editors_letter,moderation_passed,review_revision,profiles:user_id(name)')
       .eq('status','submitted').order('submitted_at');
     DATA.queue = error ? null : queue.filter(row => !wasPublished(row));
-    await loadReports();
+    await Promise.all([loadReports(),loadCovers()]);
   }
 
   const sent = (articles||[]).filter(a => a.status==='submitted');
@@ -285,25 +286,20 @@ async function deleteDraft(id){
 }
 
 function renderCurrentIssueSection(){
-  const draft = DATA.drafts[0];
-
-  let body;
-  if(!draft){
-    body = `<div class="empty">${t('dash.no_draft')}</div>`;
-  } else {
+  const body=DATA.drafts.length ? DATA.drafts.map(draft=>{
     const rightMeta = `
         <span style="font-family:var(--C);font-size:12px;letter-spacing:1px;color:var(--muted);flex-shrink:0">${ISSUE.accepting ? t('dash.editable_until') : ''}</span>
         <span style="font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:1px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex-shrink:0">${t('dash.edit_link')}</span>
         <span style="font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:1px;color:#C0392B;text-decoration:underline;text-underline-offset:3px;cursor:pointer;flex-shrink:0" onclick="event.stopPropagation();deleteDraft(${draft.id})">${t('art.delete')}</span>`;
 
-    body = `
-      <div class="art-row" onclick="location.href='editor-portal.html'">
+    return `
+      <div class="art-row" onclick="location.href='editor-portal.html?draft=${draft.id}'">
         <span class="art-status draft">${t('dash.draft_badge')}</span>
         <span class="art-t">${esc(draft.title || t('dash.untitled'))}</span>
         ${rightMeta}
         <span class="art-cat">${esc(tCat(draft.category))}</span>
       </div>`;
-  }
+  }).join('') : '<div class="empty">'+t('dash.no_draft')+'</div>';
 
   return `
     <div class="section-block current-edition"><div class="edition-mark" aria-hidden="true"><strong>Reedefined</strong><span>${String(ISSUE_NUMBER).padStart(2,'0')}</span><small>${issueMonth()}</small></div><div>
@@ -394,8 +390,11 @@ function renderSubmission(row, review){
 
 function renderSubmissions(rows, review){
   const title = t(review ? 'pub.queue' : 'dash.forthcoming_issues');
+  const first=publicationCalendar.find(edition=>!edition.released);
+  const ready=first && rows?.some(row=>!row.is_editors_letter && row.moderation_passed && row.issue===first.issue);
+  const notice=review && rows && first && !ready ? '<p class="section-sub">'+esc(monthYearOf(first.launch))+' · '+t('pub.needs_column')+'</p>' : '';
   const empty = t(rows ? 'dash.no_forthcoming' : 'pub.unavailable');
-  return `<section class="section-block"><h2 class="section-h">${title}</h2>
+  return `<section class="section-block"><h2 class="section-h">${title}</h2>${notice}
     ${rows?.length ? rows.map(row => renderSubmission(row,review)).join('') : `<div class="empty">${empty}</div>`}
   </section>`;
 }
@@ -426,8 +425,42 @@ async function reviewSubmission(id, button){
   } finally { button.disabled = false; }
 }
 
+async function loadCovers(){
+  const {data,error}=await sb.from('cover_submissions')
+    .select('name,email,location,social,drift_answer,artwork_path,sketch_path,issue,submitted_at')
+    .order('submitted_at',{ascending:false});
+  DATA.covers=error?null:data;
+}
+function renderCovers(){
+  const rows=(DATA.covers||[]).map((entry,i)=>{
+    const info=[entry.email,entry.location,entry.social,entry.issue].filter(Boolean).map(esc).join(' · ');
+    const button=kind=>entry[kind+'_path'] ? '<button type="button" onclick="downloadCover('+i+',this)" data-kind="'+kind+'">'+t('brief.'+kind)+'</button>' : '';
+    return '<div class="review-row" style="overflow-wrap:anywhere"><div><strong>'+esc(entry.name)+
+      '</strong><small>'+info+'</small><p>'+esc(entry.drift_answer)+'</p></div>'+
+      button('artwork')+button('sketch')+'</div>';
+  });
+  return '<details class="section-block"><summary class="section-h" style="cursor:pointer">'+t('brief.inbox')+
+    (DATA.covers?' ('+rows.length+')':'')+'</summary>'+(rows.join('')||t(DATA.covers?'brief.none':'pub.unavailable'))+'</details>';
+}
+async function downloadCover(index,btn){
+  if(!IS_ADMIN || btn.disabled) return;
+  const path=DATA.covers[index]?.[btn.dataset.kind+'_path'];
+  if(!path) return;
+  btn.disabled=true;
+  try{
+    const {data,error}=await sb.storage.from('cover-entries').download(path);
+    if(error || !data?.size) throw Error();
+    const a=document.createElement('a');
+    a.download=path.split('/').pop();
+    a.href=URL.createObjectURL(data);
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch{alert(t('brief.download_error'));}
+  finally{btn.disabled=false;}
+}
+
 function renderArticlesPanel(){
-  return (IS_ADMIN ? renderSubmissions(DATA.queue,true) : '') +
+  return (IS_ADMIN ? renderSubmissions(DATA.queue,true)+renderCovers() : '') +
     renderCurrentIssueSection() + renderSubmissions(DATA.pending,false) + renderPastIssuesSection();
 }
 

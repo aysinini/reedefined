@@ -460,7 +460,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <!-- ── CONTRIBUTORS ── -->
   <div class="sec-head" style="margin-top:0">
     <span class="sec-title" data-i18n="discover.contributors">Contributing Editors</span>
-    <span class="sec-count" id="contrib-count">8 this month</span>
+    <span class="sec-count" id="contrib-count"></span>
   </div>
 
   <div class="contrib-grid" id="contrib-grid">
@@ -488,6 +488,11 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   </div>
   </section>
 
+  <dialog id="shared-view" aria-labelledby="share-title" style="margin:auto;width:min(92vw,540px);max-height:80vh;padding:28px;border:1px solid #d5d4ce;color:#21241c">
+    <form method="dialog"><button class="filter-btn" style="float:right" data-i18n="disc.close"></button></form>
+    <h2 id="share-title" style="font:400 28px/1.3 Georgia,serif;overflow-wrap:anywhere"></h2>
+    <div id="share-body" role="status" style="clear:both;overflow-wrap:anywhere"></div>
+  </dialog>
   <!-- OPT-IN BANNER -->
   <div hidden class="optin-banner" id="optin-banner">
     <div class="ob-left">
@@ -526,6 +531,7 @@ let activeFilter = 'all';
 let searchQuery  = '';
 let followed     = new Set();
 let optedIn = false, sharingUser = null;
+let directoryFailed=false;
 let contribLoading = true; // until loadRealContributors() has answered
 
 // ── RENDER CONTRIBUTORS ──
@@ -544,8 +550,17 @@ function renderContribs(){
     return matchFilter && matchSearch;
   });
 
-  document.getElementById('contrib-count').textContent = filtered.length + ' ' + t('disc.this_month');
-
+  const noWriters=!CONTRIBUTORS.length;
+  const empty=document.getElementById('contrib-no-results');
+  for(const [selector,key] of [
+    ['.empty-t',directoryFailed && noWriters?'pub.unavailable':noWriters?'disc.opening':'disc.no_contrib'],
+    ['.empty-d',noWriters?'disc.before':'disc.try_different']
+  ]){
+    const node=empty.querySelector(selector);
+    node.dataset.i18n=key;
+    node.textContent=t(key);
+  }
+  document.getElementById('contrib-count').textContent = noWriters ? '' : filtered.length + ' ' + t('disc.this_month');
   if(filtered.length===0){
     grid.innerHTML='';
     document.getElementById('contrib-no-results').classList.add('show');
@@ -558,13 +573,12 @@ function renderContribs(){
   grid.innerHTML = filtered.map(c => `
     <div class="cc fade" data-tags="${esc(c.tags.join(','))}" onclick="location.href='profile.html?id=${c.id}'" style="cursor:pointer">
       <div class="cc-top">
-        ${c.photo ? `<img class="cc-av" src="${safeUrl(c.photo)}" alt="${esc(c.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;cc-av&quot; style=&quot;background:${c.color}&quot;>${esc(c.init)}</div>'">` : `<div class="cc-av" style="background:${c.color}">${esc(c.init)}</div>`}
-        <button class="cc-follow${followed.has(c.id)?' on':''}" onclick="event.stopPropagation();toggleFollowById('${c.id}',this)">${followed.has(c.id)?tUp('disc.following'):tUp('disc.follow')}</button>
+        ${c.photo ? `<img class="cc-av" src="${safeUrl(c.photo)}" alt="${esc(c.name)}" loading="lazy">` : `<div class="cc-av" style="background:${c.color}">${esc(c.init)}</div>`}
+        <button style="${discoverSession?.user.id===c.id?'display:none':''}" class="cc-follow${followed.has(c.id)?' on':''}" onclick="event.stopPropagation();toggleFollowById('${c.id}',this)">${followed.has(c.id)?tUp('disc.following'):tUp('disc.follow')}</button>
       </div>
       <div class="cc-name">${esc(c.name)}</div>
       <div class="cc-beats">${esc(c.beats.join(' · '))}</div>
       <div class="cc-quote" data-translatable data-original="">${esc(c.quote)}</div>
-      <div class="cc-meta">${c.followers} followers · ${esc(c.loc)}</div>
       <div class="cc-articles">
         ${c.articles.map(a=>`<div class="cc-art"><span class="cc-art-cat">${esc(a.split('—')[0].trim())}</span>${esc(a.split('—')[1]?.trim()||'')}</div>`).join('')}
       </div>
@@ -605,7 +619,7 @@ function renderPublic(){
     const init = esc(name.charAt(0).toUpperCase());
     const sub = [p.handle, p.loc].filter(Boolean).join(' · ');
     return `
-    <div class="pc fade" onclick="viewPublicIssue('${esc(p.id)}')">
+    <div class="pc fade" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="viewPublicIssue('${esc(p.id)}')">
       <div class="pc-cover" style="background:linear-gradient(145deg,${p.color}22,${p.color}44)">
         <div class="pc-cover-bar" style="background:${p.color}"></div>
         <div class="pc-cover-init" style="color:${p.color}">${init}</div>
@@ -615,7 +629,7 @@ function renderPublic(){
       <div class="pc-body">
         <div class="pc-name"${p.name ? '' : ' data-i18n="p.reader_t"'}>${esc(name)}</div>
         ${sub ? `<div class="pc-handle">${esc(sub)}</div>` : ''}
-        ${p.beats.length ? `<div class="pc-beats">${p.beats.map(b=>`<span class="pc-beat">${esc(b)}</span>`).join('')}</div>` : ''}
+        ${p.beats.length ? `<div class="pc-beats">${p.beats.map(b=>`<span class="pc-beat">${esc(tCat(b))}</span>`).join('')}</div>` : ''}
         <div class="pc-foot">
           <div class="pc-contribs"><span data-i18n="ns.issue_h1">${t('ns.issue_h1')}</span> · <span data-issue-date="month">${issueMonth()}</span></div>
           <div class="pc-view" data-i18n="disc.pc_view">${tUp('disc.pc_view')}</div>
@@ -668,7 +682,8 @@ async function liveSearchSuggest(query){
   const box = document.getElementById('search-suggest');
   if(!query){ box.style.display='none'; box.innerHTML=''; return; }
 
-  const { data:profiles } = await sb.from('profiles').select('id,name,avatar,bio').ilike('name', `%${query}%`).limit(6);
+  const profiles=CONTRIBUTORS.filter(c=>c.name.toLowerCase().includes(query)).slice(0,6)
+    .map(c=>({name:c.name,id:c.id,bio:c.quote,avatar:c.photo}));
 
   if(!profiles || profiles.length===0){ box.style.display='none'; box.innerHTML=''; return; }
 
@@ -676,9 +691,9 @@ async function liveSearchSuggest(query){
   const safeUrl = u => { const s=(u||'').toString().trim(); return /^https?:\/\//i.test(s) ? esc(s) : ''; };
   box.innerHTML = profiles.map(p => {
     const name = p.name || 'Contributor';
-    const initial = name.charAt(0).toUpperCase();
+    const initial = esc(name.charAt(0).toUpperCase());
     const avatarHtml = p.avatar
-      ? `<img src="${safeUrl(p.avatar)}" alt="${esc(name)}" style="width:34px;height:34px;border-radius:50%;object-fit:cover" onerror="this.outerHTML='<div style=&quot;width:34px;height:34px;border-radius:50%;background:#D4DBCA;display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:13px;color:#4A7C3F&quot;>${initial}</div>'">`
+      ? `<img src="${safeUrl(p.avatar)}" alt="${esc(name)}" style="width:34px;height:34px;border-radius:50%;object-fit:cover">`
       : `<div style="width:34px;height:34px;border-radius:50%;background:#D4DBCA;display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',Georgia,serif;font-size:13px;color:#4A7C3F">${initial}</div>`;
     return `
       <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid #F0F0EE" onmouseover="this.style.background='#FAFAF8'" onmouseout="this.style.background='none'" onclick="location.href='profile.html?id=${p.id}'">
@@ -721,6 +736,7 @@ async function toggleFollowById(id, btn){
   const { data:{ session } } = await sb.auth.getSession();
   if(!session){ location.href='portal.html'; return; }
 
+  if(session.user.id===id) return;
   if(followed.has(id)){
     followed.delete(id);
     btn.classList.remove('on');
@@ -781,35 +797,56 @@ async function loadFollowedState(){
   renderContribs();
 }
 
-// ── VIEW ISSUE ──
-function viewIssue(id){
-  location.href = readerAvailable ? 'magazine-reader.html' : 'newsstand.html';
-}
-// ── LOAD PUBLIC ISSUES ── readers who opted in (public_issues.opted_in;
-// RLS lets anyone read those rows). Names come from profiles.
+// A shared table of contents never changes the signed-in reader's own issue.
+let shareVersion=0;
 async function loadPublicIssues(){
-  try {
-    const { data: rows, error } = await sb.from('public_issues')
-      .select('user_id').eq('opted_in', true)
-      .order('updated_at', { ascending:false }).limit(48);
-    if(error) throw error;
-    const ids = (rows || []).map(r => r.user_id).filter(Boolean);
-    const names = {};
-    if(ids.length){
-      const { data: profs } = await sb.from('profiles').select('id,name').in('id', ids);
-      (profs || []).forEach(p => { names[p.id] = p.name; });
-    }
-    const palette = ['#4A7C3F','#8A6A8A','#B8953A','#3A6E8A','#A85A45'];
-    PUBLIC_ISSUES.length = 0;
-    ids.forEach((id, i) => PUBLIC_ISSUES.push({ id, name: names[id] || '', color: palette[i % palette.length], handle:'', loc:'', beats: [] }));
-  } catch(e) {
-    console.error('Failed to load public issues:', e);
+  const version=++shareVersion;
+  PUBLIC_ISSUES.length=0;
+  renderPublic();
+  if(!readerAvailable || !ISSUE.released) return;
+  const {data,error}=await sb.from('shared_contents').select('reader_id,reader_name,category')
+    .eq('issue',String(ISSUE_NUMBER)).order('reader_id');
+  if(error || version!==shareVersion || !readerAvailable) return;
+  const groups=new Map();
+  for(const row of data||[]){
+    const id=row.reader_id;
+    if(!groups.has(id)) groups.set(id,{id,name:row.reader_name||'',color:'#355446',beats:[]});
+    const card=groups.get(id);
+    if(row.category && !card.beats.includes(row.category)) card.beats.push(row.category);
   }
+  PUBLIC_ISSUES.push(...groups.values());
   renderPublic();
 }
 
-function viewPublicIssue(id){
-  location.href = readerAvailable ? 'magazine-reader.html' : 'newsstand.html';
+async function viewPublicIssue(id){
+  const card=PUBLIC_ISSUES.find(row=>row.id===id);
+  if(!readerAvailable || !card) return;
+  const dialog=document.getElementById('shared-view');
+  const body=document.getElementById('share-body');
+  const version=shareVersion;
+  dialog.dataset.reader=id;
+  document.getElementById('share-title').textContent=card.name+' · '+issueMonth();
+  body.textContent=t('common.loading');
+  if(!dialog.open) dialog.showModal();
+  try{
+    const access=await ReaderAccess.read(sb,{fresh:true});
+    if(!access.ready || access.uid!==discoverSession?.user.id) throw Error();
+    const {data,error}=await sb.from('shared_contents').select('reader_id,article_id,author_name,title')
+      .eq('reader_id',id).eq('issue',String(ISSUE_NUMBER)).order('article_id');
+    if(dialog.dataset.reader!==id || !dialog.open) return;
+    if(error || !data?.length || version!==shareVersion || !readerAvailable) throw Error();
+    body.replaceChildren();
+    for(const entry of data){
+      if(entry.reader_id!==id) continue;
+      const link=document.createElement('a');
+      link.href='article.html?id='+encodeURIComponent(entry.article_id);
+      link.textContent=(entry.title||t('dash.untitled'))+' · '+(entry.author_name||'')+' ↗';
+      link.style.cssText='display:block;border-top:1px solid #ddd;padding:16px 0;color:#294937';
+      body.appendChild(link);
+    }
+  }catch{
+    if(dialog.dataset.reader===id) body.textContent=t('disc.unavailable');
+  }
 }
 
 // ── OPT IN ──
@@ -828,11 +865,13 @@ function renderSharing(){
 }
 
 async function loadSharing(uid){
-  const {data,error} = await sb.from('public_issues').select('opted_in')
+  const {data,error} = await sb.from('public_issues').select('opted_in,shared_issue')
     .eq('user_id',uid).maybeSingle();
   if(error || discoverSession?.user.id !== uid) return;
   sharingUser = uid;
-  optedIn = data?.opted_in === true;
+  await loadPublicationCalendar(sb);
+  if(discoverSession?.user.id!==uid) return;
+  optedIn = data?.opted_in === true && String(data.shared_issue)===String(ISSUE_NUMBER);
   renderSharing();
 }
 
@@ -849,7 +888,7 @@ async function toggleOptIn(){
     }
     const next = !optedIn;
     const {error} = await sb.from('public_issues').upsert({
-      user_id:session.user.id, opted_in:next, updated_at:new Date().toISOString()
+      user_id:session.user.id, opted_in:next, shared_issue:next?String(ISSUE_NUMBER):null, updated_at:new Date().toISOString()
     }, {onConflict:'user_id'});
     if(error) throw error;
     optedIn = next;
@@ -871,6 +910,8 @@ let discoverSession = null;
 // buttons, same fix as newsstand.html's applyUtilSignin(). No-op when
 // logged out, since this page is browsable without an account.
 function applyUtilSignin(){
+  CONTRIBUTORS.forEach(c=>c.beats=c.tags.map(tCat));
+  renderContribs();
   const utilSignin = document.getElementById('util-signin');
   if(!utilSignin || !discoverSession) return;
   const role = discoverSession.user?.user_metadata?.role || 'reader';
@@ -939,17 +980,26 @@ async function loadRealContributors(){
       .select('user_id, title, category, tagline, profiles')
       .order('issue_launch',{ascending:false});
 
-    if(error || !subs) return;
+    if(error || !subs) throw error || Error('Directory unavailable');
 
     // Group submissions by contributor
-    const byUser = {};
+    const byUser = Object.create(null);
     subs.forEach(s => {
       const uid = s.user_id;
-      if(!byUser[uid]) byUser[uid] = { articles: [], cats: new Set(), name: s.profiles?.name || 'Contributor', avatar: s.profiles?.avatar || '' };
+      if(!uid) return;
+      if(!byUser[uid]) byUser[uid] = { articles: [], cats: new Set(), bio:s.profiles?.bio||'', name: s.profiles?.name || 'Contributor', avatar: s.profiles?.avatar || '' };
       if(s.category) byUser[uid].cats.add(s.category.toLowerCase());
       byUser[uid].articles.push(`${s.category ? tCat(s.category) : 'Column'} — ${s.title}`);
     });
 
+    const {data:listed,error:profileError}=await sb.from('profiles')
+      .select('id,name,avatar,bio,writing_topic').eq('role','contrib').eq('discover_before_publication',true).order('name');
+    directoryFailed=Boolean(profileError);
+    for(const writer of listed||[]){
+      if(!writer.name?.trim()) continue;
+      const item=byUser[writer.id]??={articles:[],cats:new Set(),name:writer.name,avatar:writer.avatar,bio:writer.bio};
+      if(writer.writing_topic) item.cats.add(writer.writing_topic);
+    }
     const palette = ['#4A7C3F','#8A6A8A','#B8953A','#3A6E8A','#A85A45'];
     let i = 0;
     Object.entries(byUser).forEach(([uid, u]) => {
@@ -963,8 +1013,7 @@ async function loadRealContributors(){
         handle: '',
         loc: '',
         beats: [...u.cats].map(tCat),
-        quote: '',
-        followers: '—',
+        quote: u.bio||'',
         articles: u.articles,
         tags: [...u.cats],
         photo: u.avatar
@@ -972,6 +1021,7 @@ async function loadRealContributors(){
     });
 
   } catch(e) {
+    directoryFailed=true;
     console.error('Failed to load real contributors:', e);
   } finally {
     contribLoading = false;
@@ -984,7 +1034,6 @@ renderContribs();
 renderPublic();
 initFeatured();
 loadPublicationCalendar(sb).then(() => { applyUtilSignin(); loadRealContributors(); });
-loadPublicIssues();
 loadFollowedState();
 const refreshReader = window.ReaderAccess?.watch(sb, status => {
   if(status.state === 'signedOut' || (status.uid && status.uid !== discoverSession?.user.id)){
@@ -993,7 +1042,8 @@ const refreshReader = window.ReaderAccess?.watch(sb, status => {
   }
   if(readerAvailable !== status.ready){
     readerAvailable = status.ready;
-    renderPublic();
+    if(!readerAvailable) document.getElementById('shared-view').close();
+    loadPublicIssues();
   }
   renderSharing();
 },{poll:true});

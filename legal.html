@@ -201,6 +201,14 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 </style>
 <link rel="stylesheet" href="editorial-design.css">
 <link rel="stylesheet" href="journal-art.css">
+<style>
+.doc-lang{max-width:1180px;padding:8px 20px 0;margin:auto;display:flex;justify-content:flex-end;gap:6px}
+.doc-lang button{font:500 13px/1.2 var(--S,sans-serif);color:inherit;background:none;border:0;cursor:pointer;min-width:40px;height:40px}
+.doc-lang button.on{text-decoration:underline;text-underline-offset:5px}
+body .doc-copy[data-i18n]{display:contents;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+.hero h1,.hero-meta,.prose,.card,.toc,.footer-links{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+html[lang=de] .hero h1{font-size:clamp(34px,6vw,78px)}
+</style>
 </head>
 <body>
 
@@ -208,19 +216,24 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <div class="nav-inner">
     <div class="nav-logo" onclick="location.href='index.html'" style="display:flex;align-items:center;gap:10px;"><img src="images/logo.jpg" style="width:28px;height:28px;object-fit:contain;flex-shrink:0;border-radius:6px" alt="Reedefined">Reedefined</div>
     <div class="nav-links">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="privacy.html">Privacy</a>
-      <a class="nav-link" href="terms.html">Terms</a>
+      <a class="nav-link" href="index.html"><span class="doc-copy" data-i18n="doc.0">Home</span></a>
+      <a class="nav-link" href="privacy.html"><span class="doc-copy" data-i18n="doc.2">Privacy</span></a>
+      <a class="nav-link" href="terms.html"><span class="doc-copy" data-i18n="doc.3">Terms</span></a>
     </div>
   </div>
 </nav>
+<div class="doc-lang" role="group" aria-label="Language">
+  <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  <button type="button" class="lang-btn" data-lang="de" onclick="setLang('de')">DE</button>
+  <button type="button" class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+</div>
 
 <div class="hero">
   <div class="hero-inner rd-legal">
     <div>
-      <div class="eyebrow">Legal</div>
-      <h1>Your data.<br><em>Your rights.</em></h1>
-      <p class="hero-sub">We keep this simple. You own your content, we never sell your data, and you can delete everything at any time.</p>
+      <div class="eyebrow"><span class="doc-copy" data-i18n="doc.89">Legal</span></div>
+      <h1><span class="doc-copy" data-i18n="doc.90">Your data.</span><br><em><span class="doc-copy" data-i18n="doc.91">Your rights.</span></em></h1>
+      <p class="hero-sub"><span class="doc-copy" data-i18n="doc.92">We keep this simple. You own your content, we never sell your data, and you can delete everything at any time.</span></p>
     </div>
   </div>
 </div>
@@ -239,9 +252,9 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         <path d="M28 28l1.5 1.5 3-3" stroke="#4A7C3F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <div class="card-t">Privacy Policy</div>
-    <div class="card-d">What we collect, how we use it, and how we keep it safe. We never sell your data or share it with advertisers.</div>
-    <a class="card-link" href="privacy.html">Read Privacy Policy →</a>
+    <div class="card-t"><span class="doc-copy" data-i18n="doc.57">Privacy Policy</span></div>
+    <div class="card-d"><span class="doc-copy" data-i18n="doc.93">What we collect, how we use it, and how we keep it safe. We never sell your data or share it with advertisers.</span></div>
+    <a class="card-link" href="privacy.html"><span class="doc-copy" data-i18n="doc.94">Read Privacy Policy →</span></a>
   </div>
 
   <!-- Terms of Service -->
@@ -255,9 +268,9 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         <path d="M26 30l3 4 5-6" stroke="#4A7C3F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
-    <div class="card-t">Terms of Service</div>
-    <div class="card-d">The rules for using Reedefined. Written to be clear and fair — not to trap you. Your content stays yours.</div>
-    <a class="card-link" href="terms.html">Read Terms of Service →</a>
+    <div class="card-t"><span class="doc-copy" data-i18n="doc.58">Terms of Service</span></div>
+    <div class="card-d"><span class="doc-copy" data-i18n="doc.95">The rules for using Reedefined. Written to be clear and fair — not to trap you. Your content stays yours.</span></div>
+    <a class="card-link" href="terms.html"><span class="doc-copy" data-i18n="doc.96">Read Terms of Service →</span></a>
   </div>
 
   <!-- Data Deletion — full width -->
@@ -271,8 +284,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
           <path d="M10 12l2 22h16l2-22" stroke="#4A7C3F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </svg>
       </div>
-      <div class="card-t">Data Deletion</div>
-      <div class="card-d">Delete your account and all your data at any time — from Settings, or by emailing us. We process all requests within 30 days and send a confirmation when done.</div>
+      <div class="card-t"><span class="doc-copy" data-i18n="doc.97">Data Deletion</span></div>
+      <div class="card-d"><span class="doc-copy" data-i18n="doc.98">Delete your account and all your data at any time — from Settings, or by emailing us. We process all requests within 30 days and send a confirmation when done.</span></div>
     </div>
     <div class="card-action">
       <a class="del-email" href="mailto:hello@reedefined.app?subject=Data Deletion Request">
@@ -284,10 +297,10 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
         </div>
         <div>
           <div class="del-email-t">hello@reedefined.app</div>
-          <div class="del-email-d">Subject: Data Deletion Request</div>
+          <div class="del-email-d"><span class="doc-copy" data-i18n="doc.99">Subject: Data Deletion Request</span></div>
         </div>
       </a>
-      <div class="del-note">We'll permanently delete all your data within 30 days and send you a confirmation email.</div>
+      <div class="del-note"><span class="doc-copy" data-i18n="doc.100">We'll permanently delete all your data within 30 days and send you a confirmation email.</span></div>
     </div>
   </div>
 
@@ -296,12 +309,13 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <footer class="footer">
   <div class="footer-logo">Reedefined</div>
   <div class="footer-links">
-    <a class="footer-link" href="index.html">Home</a>
-    <a class="footer-link" href="privacy.html">Privacy Policy</a>
-    <a class="footer-link" href="terms.html">Terms of Service</a>
-    <a class="footer-link" href="mailto:hello@reedefined.app">Contact</a>
+    <a class="footer-link" href="index.html"><span class="doc-copy" data-i18n="doc.0">Home</span></a>
+    <a class="footer-link" href="privacy.html"><span class="doc-copy" data-i18n="doc.57">Privacy Policy</span></a>
+    <a class="footer-link" href="terms.html"><span class="doc-copy" data-i18n="doc.58">Terms of Service</span></a>
+    <a class="footer-link" href="mailto:hello@reedefined.app"><span class="doc-copy" data-i18n="doc.20">Contact</span></a>
   </div>
 </footer>
 
+<script src="document-languages.js"></script>
 </body>
 </html>

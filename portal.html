@@ -635,6 +635,11 @@ async function forgotPw(){
   showOk(t('p.ok_reset_sent'));
 }
 
+const entryMode=new URLSearchParams(location.search).get('signup');
+if(!inPasswordRecovery && ['choose','contrib'].includes(entryMode)){
+  switchTab('su');
+  if(entryMode==='contrib') chooseRoleAndContinue('contrib');
+}
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){
     if(document.getElementById('pane-si').classList.contains('on')) doSignIn();

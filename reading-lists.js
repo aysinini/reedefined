@@ -4,6 +4,7 @@
   const section = document.getElementById('lists');
   if (!section) return;
   const playlist = '37i9dQZEVXbMDoHDwVN2tF';
+  const booksChecked = '2026-12-19';
   const checked = '2026-12-19';
   const books = [
     ['Sardunyalar Güneşe Bayılır','Başak Arslan','Sait Faik Hikâye Armağanı',
@@ -84,6 +85,11 @@
   library.box.append(sources);
 
   const music = column('music','lists.music','lists.snapshot');
+  const booksDate=make('time');
+  booksDate.setAttribute('datetime',booksChecked);
+  const bookStamp=make('div','rl-date');
+  library.deck.replaceWith(bookStamp);
+  bookStamp.append(library.deck,booksDate);
   const date = make('time');
   date.setAttribute('datetime',checked);
   const stamp = make('div','rl-date');
@@ -91,7 +97,7 @@
   stamp.append(music.deck,date);
   function updateDate(){
     const lang = document.documentElement.lang || 'en';
-    date.textContent = new Date(checked+'T12:00:00Z').toLocaleDateString(lang==='en'?'en-GB':lang,
+    for(const [el,day] of [[booksDate,booksChecked],[date,checked]]) el.textContent = new Date(day+'T12:00:00Z').toLocaleDateString(lang==='en'?'en-GB':lang,
       {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   }
   updateDate();

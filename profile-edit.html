@@ -120,6 +120,30 @@ textarea.fi{resize:vertical;min-height:100px;line-height:1.5}
   </div>
 
   <div class="field">
+    <div id="discovery-options" hidden style="margin-bottom:24px;padding:18px;background:#f4f5ef">
+      <label style="display:flex;gap:12px;align-items:baseline;line-height:1.55">
+        <input type="checkbox" id="list-writer">
+        <span data-i18n="pe.discover"></span>
+      </label>
+      <label for="writing-topic" class="fl" style="margin-top:14px" data-i18n="pe.topic"></label>
+      <select class="fi" id="writing-topic">
+        <option value="" data-i18n="pe.no_topic"></option>
+        <option value="culture" data-i18n="cat.culture">culture</option>
+        <option value="sport" data-i18n="cat.sport">sport</option>
+        <option value="cinema" data-i18n="cat.cinema">cinema</option>
+        <option value="music" data-i18n="cat.music">music</option>
+        <option value="fashion" data-i18n="cat.fashion">fashion</option>
+        <option value="food" data-i18n="cat.food">food</option>
+        <option value="literature" data-i18n="cat.literature">literature</option>
+        <option value="travel" data-i18n="cat.travel">travel</option>
+        <option value="art" data-i18n="cat.art">art</option>
+        <option value="nightlife" data-i18n="cat.nightlife">nightlife</option>
+        <option value="beauty" data-i18n="cat.beauty">beauty</option>
+        <option value="astrology" data-i18n="cat.astrology">astrology</option>
+        <option value="design" data-i18n="cat.design">design</option>
+        <option value="tech" data-i18n="cat.tech">tech</option>
+      </select>
+    </div>
     <label class="fl" data-i18n="pe.links_h">Links &amp; Socials</label>
     <div class="link-row">
       <span class="link-label">Instagram</span>
@@ -167,7 +191,7 @@ textarea.fi{resize:vertical;min-height:100px;line-height:1.5}
     </div>
   </div>
 
-  <button class="btn-save" id="save-btn" data-i18n="pe.save" onclick="saveProfile()">Save Profile</button>
+  <button class="btn-save" id="save-btn" disabled data-i18n="pe.save" onclick="saveProfile()">Save Profile</button>
   <div class="status-msg" id="status-msg"></div>
 
   <div class="danger-zone">
@@ -215,7 +239,16 @@ async function init(){
   const { data:{ session } } = await sb.auth.getSession();
   if(!session){ location.href='portal.html'; return; }
 
-  const { data:p } = await sb.from('profiles').select('avatar,bio,name,location,links,notify_comments_inapp,notify_comments_email,notify_likes_inapp,notify_likes_email,notify_follows_inapp,notify_follows_email').eq('id', session.user.id).single();
+  const { data:p } = await sb.from('profiles').select('role,discover_before_publication,writing_topic,avatar,bio,name,location,links,notify_comments_inapp,notify_comments_email,notify_likes_inapp,notify_likes_email,notify_follows_inapp,notify_follows_email').eq('id', session.user.id).single();
+  if(!p){
+    document.getElementById('save-btn').disabled=true;
+    showStatus(t('pub.unavailable'),'err');
+    return;
+  }
+  document.getElementById('save-btn').disabled=false;
+  document.getElementById('discovery-options').hidden=p.role!=='contrib';
+  document.getElementById('list-writer').checked=p.discover_before_publication===true;
+  document.getElementById('writing-topic').value=p.writing_topic||'';
   const name = p?.name || session.user.user_metadata?.full_name || session.user.email || '';
   const initial = name.charAt(0).toUpperCase();
 
@@ -344,9 +377,13 @@ async function saveProfile(){
   const notify_follows_email = document.getElementById('notif-follows-email').checked;
   const { error } = await sb.from('profiles').update({
     avatar: currentAvatarUrl, bio, location, links,
+    ...(!document.getElementById('discovery-options').hidden ? {
+      discover_before_publication:document.getElementById('list-writer').checked,
+      writing_topic:document.getElementById('writing-topic').value||null
+    } : {}),
     notify_comments_inapp, notify_comments_email, notify_likes_inapp, notify_likes_email,
     notify_follows_inapp, notify_follows_email
-  }).eq('id', session.user.id);
+  }).eq('id', session.user.id).select('id').single();
 
   btn.disabled = false;
   btn.textContent = t('pe.save');

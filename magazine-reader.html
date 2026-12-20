@@ -1245,7 +1245,7 @@ function monoEditorCol(){
     const footerAvatarHtml = avatarUrl
       ? `<img alt="${authorName}" src="${avatarUrl}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center top;border:1.5px solid #D4DBCA;flex-shrink:0">`
       : `<div style="width:32px;height:32px;border-radius:50%;background:#4A7C3F;display:flex;align-items:center;justify-content:center;font-family:var(--H);font-size:13px;font-weight:700;color:#fff;flex-shrink:0">${initial}</div>`;
-    const bodyHtml = (e.body || '').split(/\n\s*\n/).map(p => `<p style="margin-bottom:10px">${escMR(p)}</p>`).join('');
+    const bodyHtml = (e.body || '').split(/\n\s*\n/).map(p => `<p style="margin-bottom:10px">${readerLinks(p)}</p>`).join('');
     const dateLabel = issueMonth();
 
     return `<div class="mr-page">
@@ -1346,7 +1346,7 @@ function monoArticleFull(idx){
   const displayTagline = mrTranslation ? (mrTranslation.tagline || '') : (article.tagline || '');
   const displayBody = mrTranslation?.body || article.body || '';
 
-  const bodyHtml = displayBody ? '<p style="margin-bottom:10px">' + escMR(displayBody).replace(/\n\n/g,'</p><p style="margin-bottom:10px">').replace(/\n/g,'<br>') + '</p>' : '';
+  const bodyHtml = displayBody ? '<p style="margin-bottom:10px">' + readerLinks(displayBody).replace(/\n\n/g,'</p><p style="margin-bottom:10px">').replace(/\n/g,'<br>') + '</p>' : '';
 
   let productsHtml = '';
   try {
@@ -1995,6 +1995,10 @@ document.addEventListener('keydown', e => {
   }
 });
 
+function readerLinks(text){
+  return escMR(text).replace(/\[([^\[\]\n]+)\]\((https?:\/\/[^\s()]+)\)/g,
+    (_,label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>');
+}
 function escMR(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 // For href/src attribute values: escapes AND only allows http(s) URLs, so a
 // contributor-submitted "javascript:" (or similar) URL can never end up live.
@@ -2009,7 +2013,7 @@ function monoArticle(i){
     const c = CONTRIBUTIONS[i % CONTRIBUTIONS.length];
     const authorName = c.profiles?.name || 'Contributor';
     const dateLabel = issueMonth();
-    const bodyParagraphs = (c.body || '').split(/\n\s*\n/).map(p => `<p>${escMR(p)}</p>`).join('');
+    const bodyParagraphs = (c.body || '').split(/\n\s*\n/).map(p => `<p>${readerLinks(p)}</p>`).join('');
     return `<div class="mono-article">
     <div class="ma2-top"></div>
     <div class="ma2-head">

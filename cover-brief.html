@@ -266,8 +266,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 
     <div id="form-wrap">
       <div class="form-row">
-        <div class="field"><label class="fl" data-i18n="brief.f_name">Your Name</label><input class="fi" type="text" id="f-name" placeholder="Sofia Esposito" required></div>
-        <div class="field"><label class="fl" data-i18n="brief.f_email">Email</label><input class="fi" type="email" id="f-email" placeholder="sofia@example.com" required></div>
+        <div class="field"><label class="fl" data-i18n="brief.f_name">Your Name</label><input class="fi" type="text" id="f-name" maxlength="200" placeholder="Sofia Esposito" required></div>
+        <div class="field"><label class="fl" data-i18n="brief.f_email">Email</label><input class="fi" type="email" id="f-email" maxlength="320" placeholder="sofia@example.com" required></div>
       </div>
       <div class="form-row">
         <div class="field"><label class="fl" data-i18n="brief.f_social">Instagram or Website</label><input class="fi" type="text" id="f-social" placeholder="@yourhandle"></div>
@@ -277,7 +277,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
       <div class="field">
         <label class="fl" data-i18n="brief.f_illustration">Your illustration</label>
         <div class="upload-zone" id="upload-zone">
-          <input type="file" accept="image/*,.pdf" id="file-input" onchange="handleFile(this)">
+          <input type="file" accept=".jpg,.jpeg,.png,.tiff,.tif,.pdf" id="file-input" onchange="handleFile(this)">
           <div class="uz-title" data-i18n="brief.drop_here">Drop your illustration here</div>
           <div class="uz-sub" data-i18n="brief.click_browse">or click to browse</div>
           <div class="uz-spec" data-i18n="brief.file_spec">PNG · PDF · TIFF · JPG — up to 50MB</div>
@@ -291,7 +291,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
       <div class="field">
         <label class="fl" data-i18n="brief.f_sketch">A sketch or rough (strongly recommended)</label>
         <div class="upload-zone" id="upload-zone-2" style="padding:28px">
-          <input type="file" accept="image/*" id="file-input-2" onchange="handleFile2(this)">
+          <input type="file" accept=".jpg,.jpeg,.png,.tiff,.tif" id="file-input-2" onchange="handleFile2(this)">
           <div class="uz-title" style="font-size:15px" data-i18n="brief.upload_sketch">Upload a sketch or work-in-progress</div>
           <div class="uz-sub" data-i18n="brief.sketch_hint">A photo of your sketchbook, an early draft, anything showing your process</div>
         </div>
@@ -303,10 +303,12 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 
       <div class="field">
         <label class="fl" data-i18n="brief.f_drift">What does "Haze" mean to you personally?</label>
-        <textarea class="fta" id="f-drift" placeholder="Not the dictionary definition, a memory, a feeling, something specific. Two or three sentences." data-i18n-placeholder="brief.drift_ph" required></textarea>
+        <textarea class="fta" id="f-drift" maxlength="8000" placeholder="Not the dictionary definition, a memory, a feeling, something specific. Two or three sentences." data-i18n-placeholder="brief.drift_ph" required></textarea>
         <div style="font-family:var(--C);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:6px"><span data-i18n="brief.most_important">This is the most important field.</span></div>
       </div>
 
+      <p class="form-sub" data-i18n="brief.private">Only editors can open your files.</p>
+      <p id="entry-error" role="alert" style="color:#96331f;margin:12px 0"></p>
       <button class="btn-submit" id="submit-btn" onclick="submitForm()" data-i18n="brief.submit">Submit My Work →</button>
     </div>
 
@@ -336,6 +338,9 @@ const SBU='https://gseuejqqwkdjkhxfxxwy.supabase.co';
 const SBK='sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy';
 
 let file1=null, file2=null;
+const storedFiles=new WeakMap();
+const submitButton=document.getElementById('submit-btn');
+const entryError=document.getElementById('entry-error');
 
 function handleFile(input){
   const f=input.files[0]; if(!f) return;
@@ -359,36 +364,69 @@ function handleFile2(input){
   z.addEventListener('dragleave',()=>z.classList.remove('drag'));
   z.addEventListener('drop',e=>{
     e.preventDefault();z.classList.remove('drag');
+    if(submitButton.disabled) return;
     const inp=z.querySelector('input');
     inp.files=e.dataTransfer.files;
     i===0?handleFile(inp):handleFile2(inp);
   });
 });
 
+function fileType(file,kind){
+  const ext=file.name.split('.').pop().toLowerCase();
+  const types={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',tiff:'image/tiff',tif:'image/tiff',pdf:'application/pdf'};
+  if(!Object.hasOwn(types,ext) || !file.size || file.size>52428800 || (kind==='sketch' && ext==='pdf')) return null;
+  return {mime:types[ext],ext:({jpeg:'jpg',tif:'tiff'})[ext]||ext};
+}
+
+async function deposit(file,kind){
+  if(storedFiles.has(file)) return storedFiles.get(file);
+  const {mime,ext}=fileType(file,kind);
+  const path=crypto.randomUUID()+'/'+kind+'.'+ext;
+  const response=await fetch(SBU+'/storage/v1/object/cover-entries/'+path,{
+    method:'POST',headers:{apikey:SBK,'Content-Type':mime,'x-upsert':'false'},body:file
+  });
+  if(!response.ok || (await response.json()).Key!=='cover-entries/'+path) throw Error('Upload incomplete');
+  storedFiles.set(file,path);
+  return path;
+}
+
 async function submitForm(){
-  const name=document.getElementById('f-name').value.trim();
-  const email=document.getElementById('f-email').value.trim();
-  const drift=document.getElementById('f-drift').value.trim();
-  const social=document.getElementById('f-social').value.trim();
-  const location=document.getElementById('f-location').value.trim();
-
-  if(!name||!email){alert('Please enter your name and email.');return;}
-  if(!file1){alert('Please upload your illustration.');return;}
-  if(!drift){alert('Please answer what "Haze" means to you.');document.getElementById('f-drift').focus();return;}
-  if(!file2){if(!confirm('No sketch uploaded. We strongly recommend including one. Submit anyway?'))return;}
-
-  const btn=document.getElementById('submit-btn');
-  btn.textContent='Submitting…';btn.disabled=true;
-
+  if(submitButton.disabled) return;
+  entryError.textContent='';
+  const form=document.getElementById('form-wrap');
+  const controls=[...form.querySelectorAll('input,textarea')];
+  for(const field of controls){
+    if(!field.reportValidity()) return;
+    if(field.required && !field.value.trim()){field.focus();entryError.textContent=t('brief.required');return;}
+  }
+  if(!file1 || !fileType(file1,'art') || (file2 && !fileType(file2,'sketch'))){
+    entryError.textContent=t('brief.invalid');
+    return;
+  }
+  const value=id=>document.getElementById('f-'+id).value.trim();
+  const record={name:value('name'),email:value('email'),social:value('social'),location:value('location'),
+    drift_answer:value('drift'),filename:file1.name,sketch_filename:file2?.name||null};
+  submitButton.disabled=true;
+  submitButton.dataset.i18n='brief.sending';
+  submitButton.textContent=t('brief.sending');
+  controls.forEach(el=>el.disabled=true);
   try{
-    await fetch(SBU+'/rest/v1/cover_submissions',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','apikey':SBK,'Authorization':'Bearer '+SBK,'Prefer':'return=minimal'},
-      body:JSON.stringify({name,email,social,location,drift_answer:drift,filename:file1.name,sketch_filename:file2?file2.name:null,issue:'No. '+ISSUE.number+' · '+issueMonth('en'),submitted_at:new Date().toISOString()})
+    record.artwork_path=await deposit(file1,'art');
+    record.sketch_path=file2 ? await deposit(file2,'sketch') : null;
+    const response=await fetch(SBU+'/rest/v1/cover_submissions',{
+      method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Prefer:'return=minimal'},
+      body:JSON.stringify(record)
     });
-  }catch(e){}
-
-  document.getElementById('form-wrap').style.display='none';
+    if(response.status!==201) throw Error('Submission incomplete');
+  }catch{
+    controls.forEach(el=>el.disabled=false);
+    submitButton.disabled=false;
+    submitButton.dataset.i18n='brief.submit';
+    submitButton.textContent=t('brief.submit');
+    entryError.textContent=t('brief.retry');
+    return;
+  }
+  form.style.display='none';
   document.getElementById('success').style.display='block';
   window.scrollTo({top:document.getElementById('submit-anchor').offsetTop-80,behavior:'smooth'});
 }
