@@ -774,8 +774,11 @@ const SBK_MR = 'sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy';
 
 const readerClient = supabase.createClient(SBU_MR, SBK_MR, {auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
 
+const selectedIssue = new URLSearchParams(location.search).get('issue');
 let readerReady = false, readerVersion, readerUser, readerGeneration = 0;
 function leaveReader(){
+  flushPlace?.();
+  flushPlace=null;
   readerGeneration++;
   readerReady = false;
   document.body.setAttribute('data-reader-pending','');
@@ -791,7 +794,7 @@ async function syncReader(status){
   }
   try {
     // Poll only for IDs and revisions. Download full text when the issue changes.
-    const result = status.full ? status : await ReaderAccess.read(readerClient,{full:true});
+    const result = status.full ? status : await ReaderAccess.read(readerClient,{full:true,issue:selectedIssue});
     if(ticket !== readerGeneration) return;
     if(!result.ready || result.uid !== status.uid) return leaveReader();
 
@@ -817,15 +820,18 @@ async function syncReader(status){
       const position = pages.findIndex(p => current.article
         ? p.article?.id === current.article.id : p.id === current.id);
       cur = position >= 0 ? position : pages.findIndex(p => p.id === 'm-contents');
-    } else goToLinkedArticle();
-    readerUser = result.uid;
+    } else {
+      readerUser = result.uid;
+      goToLinkedArticle();
+      resumeReading(new URLSearchParams(location.search));
+    }
     readerVersion = result.version;
     readerReady = true;
     document.body.removeAttribute('data-reader-pending');
     render();
     const list = document.querySelector('.rd-index-list');
     if(list && indexScroll) list.scrollTop = indexScroll;
-    if(scrollTop && current?.article && getPages()[cur].article?.id === current.article.id){
+    if(scrollTop && current && placeOf(current) === placeOf(getPages()[cur])){
       const body = document.querySelector('#page-right .mr-body');
       if(body) body.scrollTop = scrollTop;
     }
@@ -853,6 +859,7 @@ async function loadHoroscopes() {
       .select('sign, content')
       .eq('issue_number', ISSUE_NUMBER)
       .eq('lang', lang);
+    if(lang!==getLang()) return;
     if(error || !data) { HOROSCOPES = {}; return; }
     HOROSCOPES = {};
     data.forEach(row => { HOROSCOPES[row.sign] = row.content; });
@@ -872,22 +879,12 @@ const HOROSCOPE_PAGE = [
 // this page only displays + lets the reader fill it in, never builds a grid.
 let PUZZLE = null; // { width, height, cells, across, down } | null
 
+let puzzleRequest = 0;
 async function loadPuzzle() {
-  if (!ISSUE.released) return;
-  try {
-    const sb = readerClient;
-    const lang = (typeof getLang === 'function') ? getLang() : 'en';
-    const { data, error } = await sb.from('puzzles')
-      .select('grid_data, clues')
-      .eq('issue_number', ISSUE_NUMBER)
-      .eq('lang', lang)
-      .maybeSingle();
-    if(error || !data) { PUZZLE = null; return; }
-    PUZZLE = { ...data.grid_data, ...data.clues };
-  } catch(e) {
-    console.error('Failed to load puzzle:', e);
-    PUZZLE = null;
-  }
+  const ticket=++puzzleRequest;
+  const lang=getLang();
+  const puzzle=await ReaderAccess.puzzle(readerClient,ISSUE_NUMBER,lang);
+  if(ticket===puzzleRequest && lang===getLang()) PUZZLE=puzzle;
 }
 
 const PUZZLE_PAGE = [
@@ -920,7 +917,13 @@ let cur = 0;
 // language-dependent data and rebuild the currently-shown page.
 async function mrSwitchLang(lang){
   setLang(lang);
+  const previous=getPages()[cur]?.id, index=cur;
   await Promise.all([loadHoroscopes(), loadPuzzle()]);
+  if(getLang()!==lang) return;
+  if(index===cur && (previous==='m-puzzle' || previous?.startsWith('m-horoscope'))){
+    const next=getPages().findIndex(p=>p.id===previous);
+    cur=next<0 ? 1 : next;
+  }
   render();
 }
 
@@ -979,12 +982,70 @@ function zoomIn(){ if(zoomIdx < ZOOM_LEVELS.length - 1){ zoomIdx++; applyZoom();
 function zoomOut(){ if(zoomIdx > 0){ zoomIdx--; applyZoom(); } }
 function resetZoom(){ zoomIdx = 0; applyZoom(); }
 
+// Per account and per issue. Never store titles, text or the follow list.
+function placeOf(page) {
+  const article = pageArticle(page);
+  if(article?.id!=null) return 'article:'+article.id;
+  return page.signs || page.id==='m-puzzle' ? page.id : null;
+}
+
+let flushPlace = null, trackedKey = null, restoreRatio = 0;
+function trackReading(page){
+  const key=placeOf(page), user=readerUser, issue=ISSUE_NUMBER;
+  const ratio=restoreRatio;
+  trackedKey=key;
+  restoreRatio=0;
+  if(!user || !key || !ReaderAccess.remember) return;
+  const body=document.querySelector('#page-right .mr-body');
+  let timer;
+  const save=()=>{
+    clearTimeout(timer);
+    if(body && body.clientHeight===0) return;
+    const range=body ? body.scrollHeight-body.clientHeight : 0;
+    const offset=range>0 ? body.scrollTop/range : 0;
+    ReaderAccess.remember(user,issue,key,offset);
+    return offset;
+  };
+  if(body){
+    if(ratio>0) body.scrollTop=Math.max(0,body.scrollHeight-body.clientHeight)*ratio;
+    body.addEventListener('scroll',()=>{
+      clearTimeout(timer);
+      timer=setTimeout(save,180);
+    },{passive:true});
+  }
+  save();
+  flushPlace=save;
+}
+function resumeReading(params){
+  const saved=ReaderAccess.position?.(readerUser,ISSUE_NUMBER);
+  if(!saved) return;
+  const pages=getPages();
+  // Explicit shortcuts win. On reload, restore the offset of that same story.
+  if(['contents','article','puzzle','horoscope','page'].some(k=>params.has(k))){
+    if(params.has('page') && placeOf(pages[cur])===saved.key) restoreRatio=saved.ratio;
+    return;
+  }
+  const found=pages.findIndex(page=>placeOf(page)===saved.key);
+  if(found>=0){
+    cur=found;
+    restoreRatio=saved.ratio;
+  } else {
+    ReaderAccess.clearPosition(readerUser,ISSUE_NUMBER);
+    cur=pages.findIndex(page=>page.id==='m-contents');
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden) flushPlace?.();});
+
+
 function render(){
   if(!readerReady) return;
+  const lastOffset=flushPlace?.();
+  flushPlace=null;
   resetZoom();
   const pages = getPages();
   cur = Math.min(cur,pages.length-1);
   const pg = pages[cur];
+  if(trackedKey && trackedKey===placeOf(pg) && lastOffset>0) restoreRatio=lastOffset;
   const paired = openingPair(pg);
   const atStart = paired || cur === 0;
   const contentsVisible = paired || pg.id === 'm-contents';
@@ -1028,6 +1089,7 @@ function render(){
   if(tLabel) tLabel.textContent = pgLabel + ' · ' + counter;
   if(tNext) tNext.innerHTML = cur>=pages.length-1 ? `${t('mr.back_to_start')} <span style="font-size:18px">↻</span>` : `${t('mr.next_page')} <span style="font-size:18px">→</span>`;
 
+  trackReading(pg);
   syncPageInUrl(pg);
 }
 
@@ -1035,6 +1097,7 @@ function render(){
 // contributions change the page order. Page numbers remain for legacy links.
 function syncPageInUrl(page){
   const params = new URLSearchParams(location.search);
+  params.set('issue', String(ISSUE_NUMBER));
   params.delete('contents');
   params.delete('article');
   params.delete('horoscope');
@@ -2318,8 +2381,8 @@ function goToLinkedArticle(){
     cur = horoscope;
     return;
   }
-  if(params.get('puzzle') === '1' && PUZZLE){
-    cur = getPages().length - PUZZLE_PAGE.length;
+  if(params.get('puzzle') === '1'){
+    cur = PUZZLE ? getPages().length - PUZZLE_PAGE.length : 1;
     return;
   }
 
@@ -2358,10 +2421,11 @@ async function applyMyPortalLink(){
 }
 
 window.addEventListener('pagehide', () => {
+  flushPlace?.();
   readerGeneration++;
   document.body.setAttribute('data-reader-pending','');
 });
-if(window.ReaderAccess) ReaderAccess.watch(readerClient,syncReader,{poll:true,full:true});
+if(window.ReaderAccess) ReaderAccess.watch(readerClient,syncReader,{poll:true,full:true,issue:selectedIssue});
 else leaveReader();
 
 // ── SHARE ──

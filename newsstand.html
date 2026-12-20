@@ -256,8 +256,137 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
   const sb=supabase.createClient('https://gseuejqqwkdjkhxfxxwy.supabase.co','sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy',{auth:{storage:window.REEDEFINED_AUTH_STORAGE}});
   window.__nsSb = sb; // shared client for other top-level scripts (e.g. loadHoroscopeWidget) — a second concurrent client on the same auth storage key intermittently races on first load
   let refreshReader;
+  let puzzleCheck=0, libraryCheck=0, shelfRows=[], latestStatus=null;
+  const byId=id=>document.getElementById(id);
+  function label(node,key){
+    node.dataset.i18n=key;
+    node.textContent=t(key);
+  }
+
+  async function checkPuzzle(ready){
+    const ticket=++puzzleCheck, lang=getLang(), widget=byId('ns-puzzle');
+    if(!ready || widget.lang!==lang) widget.hidden=true;
+    if(!ready) return;
+    const puzzle=await ReaderAccess.puzzle(sb,ISSUE_NUMBER,lang);
+    if(ticket!==puzzleCheck || getLang()!==lang) return;
+    widget.lang=lang;
+    widget.hidden=!puzzle || !document.body.classList.contains('has-issue');
+  }
+
+  function showResume(){
+    const saved=latestStatus?.ready && ReaderAccess.position(session.user.id,ISSUE_NUMBER);
+    const available=Boolean(saved);
+    label(byId('reader-action'),available?'shelf.continue':'newsstand.open');
+    byId('reader-start').hidden=!available;
+  }
+
+  function drawLibrary(){
+    const shelf=byId('past-issues');
+    const cards=shelfRows.map(volume=>{
+      const li=document.createElement('li');
+      const issue=encodeURIComponent(volume.issue);
+      const url='magazine-reader.html?issue='+issue;
+      const cover=document.createElement('a');
+      cover.href=url;
+      cover.className='shelf-cover';
+      const number=document.createElement('span');
+      number.textContent=t('shelf.issue')+' '+String(volume.issue).padStart(2,'0');
+      const month=document.createElement('span');
+      month.textContent=fmtIssueDate(volume.launch,{month:'long',year:'numeric'});
+      const logo=document.createElement('img');
+      logo.src='brand-wordmark.svg';
+      logo.alt='Reedefined';
+      const lead=document.createElement('strong');
+      lead.textContent=volume.lead.title || t('dash.untitled');
+      cover.append(logo,month,lead,number);
+      const actions=document.createElement('div');
+      actions.className='shelf-actions';
+      const saved=ReaderAccess.position(session.user.id,volume.issue);
+      const open=document.createElement('a');
+      open.href=url;
+      open.textContent=t(saved?'shelf.continue':'newsstand.open')+' →';
+      const index=document.createElement('a');
+      index.href=url+'&contents=1';
+      index.textContent=t('mr.label_contents');
+      if(saved){
+        const restart=document.createElement('a');
+        restart.href=url+'&page=0';
+        restart.textContent=t('shelf.restart');
+        actions.append(open,index,restart);
+      } else actions.append(open,index);
+      li.append(cover,actions);
+      return li;
+    });
+    shelf.replaceChildren(...cards);
+    byId('shelf-empty').hidden=cards.length>0;
+    byId('shelf-note').hidden=!cards.length;
+  }
+
+  async function loadLibrary(){
+    const ticket=++libraryCheck;
+    const section=byId('my-library');
+    if(!['before','ready','waiting','follow'].includes(latestStatus?.state) ||
+       (latestStatus.uid && latestStatus.uid!==session.user.id)){
+      shelfRows=[];
+      section.hidden=true;
+      byId('past-issues').replaceChildren();
+      return;
+    }
+    try{
+      const data=ISSUE.released ? await ReaderAccess.library(sb,session.user.id) : [];
+      if(ticket!==libraryCheck) return;
+      shelfRows=data;
+      drawLibrary();
+      byId('shelf-error').hidden=true;
+    } catch {
+      if(ticket!==libraryCheck) return;
+      shelfRows=[];
+      drawLibrary();
+      byId('shelf-empty').hidden=true;
+      byId('shelf-error').hidden=false;
+    }
+    section.hidden=false;
+  }
+  window.refreshShelfLanguage=()=>{
+    if(!latestStatus) return;
+    checkPuzzle(latestStatus.ready);
+    if(shelfRows.length) drawLibrary();
+    if(!byId('writers-section').hidden) renderContributorsGrid();
+  };
+  window.addEventListener('pagehide',()=>{
+    ++libraryCheck;
+    ++puzzleCheck;
+    byId('my-library').hidden=true;
+    byId('ns-puzzle').hidden=true;
+    document.body.classList.remove('has-issue');
+  });
+
+  // Until the first issue, show only contributors who explicitly opted in.
+  async function earlyWriters(){
+    let listed=[];
+    try {
+      const {data,error}=await sb.from('profiles').select('id,name,avatar,bio,writing_topic')
+        .eq('role','contrib').eq('discover_before_publication',true).order('name');
+      if(!error) listed=(data||[]).filter(row=>row.id && row.id!==session.user.id && row.name?.trim());
+    } catch {}
+    const any=listed.length>0;
+    byId('writers-section').hidden=!any;
+    if(any){
+      label(byId('writer-heading'),'shelf.preview');
+      label(byId('writer-directory'),'shelf.writers');
+    }
+    const preview=byId('before-cta');
+    label(byId('before-lead'),any?'shelf.preview_info':'shelf.preview_empty');
+    label(byId('before-link'),any?'shelf.writers':'shelf.sample');
+    byId('before-link').href=any?'#writers-section':'notes-day.html';
+    preview.hidden=false;
+    return listed.map(row=>({user_id:row.id,category:row.writing_topic,profiles:row,early:true}));
+  }
+
   function showIssueStatus(result){
     const wasReady = document.body.classList.contains('has-issue');
+    if(result.uid && result.uid!==session.user.id) result={state:'signedOut',ready:false};
+    latestStatus=result;
     const ready = result.ready;
     document.body.classList.toggle('has-issue', ready);
     const message = (id,key) => {
@@ -277,6 +406,9 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
     document.getElementById('issue-contents').hidden = !ready;
     if(!ready) document.getElementById('ns-horoscope-widget').style.display = 'none';
     else if(!wasReady) loadHoroscopeWidget();
+    showResume();
+    checkPuzzle(ready);
+    loadLibrary();
   }
 
   let activeCategory='all';
@@ -303,6 +435,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
 
   async function applySignedInUI(){
     await loadPublicationCalendar(sb);
+    byId('shelf-retry').addEventListener('click',loadLibrary);
     const name=session.user?.user_metadata?.full_name||session.user?.email||'';
     const role=session.user?.user_metadata?.role||'reader';
     const av=document.getElementById('nav-av');
@@ -408,8 +541,12 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
   async function loadContributorsGrid(){
     const edition = await loadPublicationCalendar(sb);
     const { data:subs } = edition?.released
-      ? await issueColumns(sb, 'user_id,category,profiles') : {data:[]};
-    document.getElementById('issue-author-count').textContent = new Set((subs || []).map(s => s.user_id).filter(Boolean)).size;
+      ? await issueColumns(sb, 'user_id,category,profiles') : {data:edition ? await earlyWriters() : []};
+    const showCount=Boolean(edition?.released && subs?.length);
+    byId('stat-authors').hidden=!showCount;
+    byId('stat-sep').hidden=!showCount;
+    if(edition?.released) byId('writers-section').hidden=false;
+    byId('issue-author-count').textContent = showCount ? new Set(subs.map(s => s.user_id).filter(Boolean)).size : '';
     contribSubs = subs || [];
 
     const { data:{ session:followSession } } = await sb.auth.getSession();
@@ -426,7 +563,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
     const subs = activeCategory==='all' ? contribSubs : contribSubs.filter(s => (s.category||'').toLowerCase()===activeCategory);
 
     if(subs.length===0){
-      grid.innerHTML = `<div style="grid-column:1/-1;padding:40px 24px;text-align:center;font-family:var(--H);font-size:15px;color:var(--muted)">${t('ns.empty_contributors')}</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;padding:40px 24px;text-align:center;font-family:var(--H);font-size:15px;color:var(--muted)">${t(ISSUE.released?'ns.empty_contributors':'shelf.no_match')}</div>`;
       return;
     }
 
@@ -450,7 +587,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
           <button class="fol c-f${isFollowing ? ' on' : ''}" onclick="event.stopPropagation();toggleFollowNewsstand('${uid}',this)">${isFollowing ? t('disc.following') : t('disc.follow')}</button>
           <div class="c-n">${esc(u.name)}</div>
           ${u.bio ? `<div class="c-bio">"${esc(u.bio)}"</div>` : ''}
-          <div class="c-m">${u.count} <span data-i18n="${u.count===1?'ns.article_one':'ns.article_many'}">${t(u.count===1?'ns.article_one':'ns.article_many')}</span></div>
+          ${ISSUE.released ? `<div class="c-m">${u.count} <span data-i18n="${u.count===1?'ns.article_one':'ns.article_many'}">${t(u.count===1?'ns.article_one':'ns.article_many')}</span></div>` : ''}
         </div>`;
     }).join('');
   }
@@ -458,6 +595,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
   async function loadIssueArticles(category){
     const edition = await loadPublicationCalendar(sb);
     if(!edition?.released){
+      if(edition) byId('issue-stories').hidden=true;
       const message = document.createElement('div');
       message.dataset.i18n = edition ? 'pub.before' : 'pub.unavailable';
       message.textContent = t(message.dataset.i18n);
@@ -773,18 +911,57 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden],#issue-contents[hi
 <link rel="stylesheet" href="reading-lists.css">
 <script src="reading-lists.js" defer></script>
 <script src="notes.js" defer></script>
+<style>
+/* Reader's personal back issues */
+#my-library[hidden],#my-library [hidden],#before-cta[hidden],#reader-start[hidden],#ns-puzzle[hidden],
+#writers-section[hidden],#stat-authors[hidden],#stat-sep[hidden],#issue-stories[hidden]{display:none!important}
+#ns-puzzle{color:inherit;text-decoration:none}
+#ns-puzzle:hover [data-i18n="ns.puzzle_widget_cta"]{color:var(--ink)!important}
+#before-cta{grid-column:2;margin:0;padding-top:14px;border-top:1px solid var(--rule);max-width:60ch;font:400 14px/1.6 var(--S);color:var(--mid)}
+#before-cta a,.shelf-actions a,#shelf-error button,#writer-directory{color:var(--teal);font:500 14px/1.5 var(--S);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-flex;align-items:center;min-height:44px}
+#reader-action{max-width:22ch}
+#writers-section{scroll-margin-top:96px}
+#writers-section .sh{gap:12px;flex-wrap:wrap}
+#my-library{margin:34px 0 50px;scroll-margin-top:94px}
+body:not(:has(#my-library:not([hidden]))) a[href="#my-library"]{display:none}
+#shelf-empty{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;padding:18px 0;border-block:1px solid var(--rule)}
+#shelf-empty p{max-width:38ch;flex:1 1 270px}
+.shelf-sample{display:flex;flex:1 1 320px;align-items:center;gap:20px;text-decoration:none;color:var(--ink);min-width:0}
+.shelf-sample img{width:clamp(72px,12vw,102px);height:auto;aspect-ratio:3/4;object-fit:cover}
+.shelf-sample-name{font:italic 400 clamp(19px,2.4vw,27px)/1.35 var(--H);letter-spacing:-.03em}
+.shelf-sample-open{display:block;color:var(--teal);font:500 14px/1.5 var(--S);margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+#my-library h2{margin:0;font:400 32px/1.18 var(--H);letter-spacing:-.05em}
+#my-library p{font:400 14px/1.65 var(--S);color:var(--mid);margin:10px 0}
+#shelf-error button{cursor:pointer;background:none;border:none}
+#past-issues{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(195px,20vw,265px);overflow-x:auto;gap:clamp(16px,2.4vw,36px);padding:8px 4px;list-style:none;margin:0;scroll-snap-type:x proximity;scrollbar-width:thin}
+#past-issues:empty{display:none}
+#past-issues li{min-width:0;scroll-snap-align:start}
+.shelf-cover{background:#1b3d39;display:flex;flex-direction:column;box-sizing:border-box;aspect-ratio:3/4;padding:8%;color:#fff;text-decoration:none;border-left:5px solid #0002;box-shadow:0 6px 9px -8px #1119;overflow:hidden}
+#past-issues li:nth-child(3n+2) .shelf-cover{background:#6b302d}
+#past-issues li:nth-child(3n+3) .shelf-cover{background:#24384a}
+.shelf-cover img{filter:invert(1);width:100%;height:auto;margin-bottom:12px}
+.shelf-cover span{font:500 11px/1.5 var(--S);letter-spacing:.085em}
+.shelf-cover strong{margin:auto 0 12px;color:#fff;font:italic 400 clamp(18px,1.8vw,23px)/1.3 var(--H);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.shelf-cover:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.shelf-cover span:last-child{padding-top:8px;border-top:1px solid #fffa}
+.shelf-actions{display:flex;flex-wrap:wrap;gap:0 16px;padding-top:8px}
+.shelf-actions a{font-size:13px;text-decoration:none}
+.shelf-actions a:hover{text-decoration:underline}
+@media(max-width:640px){.shelf-cover strong{-webkit-line-clamp:3}#before-cta{grid-column:1/-1}#my-library h2{font-size:28px}#before-cta a{font-size:13px}.ns-edition:has(#before-cta:not([hidden])){align-items:start}}
+</style>
 </head>
-<body><div class="util"><div class="util-l"><div class="live"><div class="ldot"></div><span data-i18n="ticker.live">Issue No. 1 — February 2027 — In the Making</span></div></div><div class="util-r"><a href="newsstand.html" data-i18n="nav.magazine">The Magazine</a><div class="util-sep"></div><a href="portal.html" id="util-signin" data-i18n="nav.signin">Sign In</a><div class="util-sep"></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">EN</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">DE</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">TR</button></div><div class="util-sep"></div><span id="util-date">Loading…</span></div></div><nav class="nav"><div class="nav-inner"><div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><div class="nav-links"><button class="nl " onclick="location.href='index.html'" data-i18n="disc.footer_home">Home</button><button class="nl on" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</button><button class="nl  red" id="write-btn" style="display:none" onclick="location.href='editor-portal.html'" data-i18n="ns.write_cta">Write →</button><button class="nl  red" id="become-contrib-btn" style="display:none" onclick="becomeContributor()" data-i18n="ns.become_contributor">Become a Contributor →</button></div><div class="nav-r" id="nav-r-logged-out"><button class="btn-o" onclick="location.href='portal.html'" data-i18n="nav.signin">Sign In</button><button class="btn-p" onclick="location.href='portal.html'" data-i18n="nav.join">Sign Up →</button></div><div class="nav-r" id="nav-r-logged-in" style="display:none;position:relative">
+<body><div class="util"><div class="util-l"><div class="live"><div class="ldot"></div><span data-i18n="ticker.live">Issue No. 1 — February 2027 — In the Making</span></div></div><div class="util-r"><a href="newsstand.html" data-i18n="nav.magazine">The Magazine</a><div class="util-sep"></div><a href="portal.html" id="util-signin" data-i18n="nav.signin">Sign In</a><div class="util-sep"></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">EN</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">DE</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">TR</button></div><div class="util-sep"></div><span id="util-date">Loading…</span></div></div><nav class="nav"><div class="nav-inner"><div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><div class="nav-links"><button class="nl " onclick="location.href='index.html'" data-i18n="disc.footer_home">Home</button><button class="nl on" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</button><button class="nl  red" id="write-btn" style="display:none" onclick="location.href='editor-portal.html'" data-i18n="ns.write_cta">Write →</button><button class="nl  red" id="become-contrib-btn" style="display:none" onclick="becomeContributor()" data-i18n="ns.become_contributor">Become a Contributor →</button></div><div class="nav-r" id="nav-r-logged-out"><button class="btn-o" onclick="location.href='portal.html'" data-i18n="nav.signin">Sign In</button><button class="btn-p" onclick="location.href='portal.html'" data-i18n="nav.join">Sign Up →</button></div><div class="nav-r" id="nav-r-logged-in" style="display:none;position:relative">
   <div class="nav-av" id="nav-av" onclick="toggleNavAvMenu()" title="Account" style="cursor:pointer"></div>
   <div id="nav-av-menu" class="profile-menu" style="display:none;position:absolute;top:44px;right:0;z-index:300">
     <button id="nav-av-myprofile" class="profile-menu-item" onclick="location.href='profile.html?id='" data-i18n="disc.my_profile">My Profile</button>
+    <a class="profile-menu-item" href="#my-library" onclick="toggleNavAvMenu()" data-i18n="shelf.title">My library</a>
     <button id="nav-av-dashboard" class="profile-menu-item" style="display:none" onclick="location.href='dashboard.html'" data-i18n="ep.my_dashboard">My Dashboard</button>
     <button class="profile-menu-item" onclick="location.href='profile-edit.html'" data-i18n="ep.edit_profile">Edit Profile</button>
     <button class="profile-menu-item danger" onclick="window.__sbSignOut&&window.__sbSignOut()" data-i18n="ep.sign_out">Sign Out</button>
   </div>
 </div></div></nav>
 <!-- Language switcher for phones/tablets (the .util bar holding it is hidden there) -->
-<div class="lang-m" role="group" aria-label="Language"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">EN</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">DE</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">TR</button></div>
+<div class="lang-m" role="group" aria-label="Language"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">EN</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">DE</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">TR</button></div>
 <div class="sec-strip"><div class="ss  on" onclick="ssel(this,'all')" data-i18n="cat.all">All</div><div class="ss" onclick="ssel(this,'culture')" data-i18n="cat.culture">Culture</div><div class="ss" onclick="ssel(this,'sport')" data-i18n="cat.sport">Sport</div><div class="ss" onclick="ssel(this,'cinema')" data-i18n="cat.cinema">Cinema</div><div class="ss" onclick="ssel(this,'fashion')" data-i18n="cat.fashion">Fashion</div><div class="ss" onclick="ssel(this,'music')" data-i18n="cat.music">Music</div><div class="ss" onclick="ssel(this,'food')" data-i18n="cat.food">Food</div><div class="ss" onclick="ssel(this,'literature')" data-i18n="cat.literature">Literature</div><div class="ss" onclick="ssel(this,'travel')" data-i18n="cat.travel">Travel</div><div class="ss" onclick="ssel(this,'art')" data-i18n="cat.art">Art</div><div class="ss" onclick="ssel(this,'nightlife')" data-i18n="cat.nightlife">Nightlife</div><div class="ss" onclick="ssel(this,'beauty')" data-i18n="cat.beauty">Beauty</div><div class="ss" onclick="if(document.body.classList.contains('has-issue')) location.href='magazine-reader.html?horoscope=1'; else ssel(this,'astrology')" data-i18n="cat.astrology">Astrology</div><div class="ss" onclick="ssel(this,'design')" data-i18n="cat.design">Design</div><div class="ss" onclick="ssel(this,'tech')" data-i18n="cat.tech">Tech</div></div>
 <div class="page">
   <div class="ih">
@@ -794,8 +971,7 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden],#issue-contents[hi
         <h1 class="ih1"><span data-i18n="ns.issue_h1">Issue No. 1</span> <span class="issue-badge making"><span class="ib-dot"></span><span data-i18n="ns.issue_making">In the Making</span></span><br><em data-i18n="ns.issue_sub">The personal magazine.</em></h1>
         <p class="ih-dek" data-i18n="ns.issue_dek">Follow the writers you enjoy. Their articles for this month will appear in your issue as they are published.</p>
         <div class="ih-meta">
-          <div class="ihm"><strong id="issue-author-count">—</strong> <span data-i18n="ns.stat_contributor">Contributor</span></div><div class="ihsep"></div>
-          <div class="ihm"><strong data-i18n="ns.stat_new">New</strong> <span data-i18n="ns.stat_readers">Readers</span></div><div class="ihsep"></div>
+          <div class="ihm" id="stat-authors" hidden><strong id="issue-author-count"></strong> <span data-i18n="ns.stat_contributor">Contributor</span></div><div class="ihsep" id="stat-sep" hidden></div>
           <div class="ihm"><strong data-i18n="ns.stat_deadline_date">15 January</strong> <span data-i18n="ns.stat_published">Deadline</span></div><div class="ihsep"></div>
           <div class="ihm"><strong data-i18n="ns.stat_launch_date">1 February</strong> <span data-i18n="ns.stat_next">Launches</span></div>
         </div>
@@ -817,14 +993,19 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden],#issue-contents[hi
         <div style="font-family:var(--H);font-style:italic;font-weight:400;font-size:30px;color:var(--ink);margin-bottom:6px" id="edition-heading" data-i18n="flip.pending">Your issue is taking shape</div>
         <div style="font-family:var(--H);font-size:13px;color:var(--muted)" id="edition-info" role="status" data-i18n="common.loading">Loading…</div>
       </div>
+      <div id="before-cta" hidden>
+        <p id="before-lead"></p>
+        <a id="before-link" href="notes-day.html"></a>
+      </div>
       <div class="ns-reader-actions" data-reader-only>
         <button hidden disabled class="flip-cta-btn" onclick="location.href='magazine-reader.html'">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.1" style="transition:stroke .2s">
             <path d="M12 5.5c-2.2-1.4-5-1.9-9-1.3v14.6c4-.6 6.8-.1 9 1.3 2.2-1.4 5-1.9 9-1.3V4.2c-4-.6-6.8-.1-9 1.3z"/>
             <path d="M12 5.5v14.6"/>
           </svg>
-          <span data-i18n="newsstand.open">Open Flip Reader</span>
+          <span id="reader-action" data-i18n="newsstand.open">Open Flip Reader</span>
         </button>
+        <a id="reader-start" class="ns-contents" href="magazine-reader.html?page=0" data-i18n="shelf.restart" hidden>Start from the cover</a>
         <a id="issue-contents" class="ns-contents" href="magazine-reader.html?contents=1" hidden>
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg>
           <span data-i18n="mr.label_contents">Contents</span>
@@ -838,15 +1019,30 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden],#issue-contents[hi
       </div>
       <span style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex-shrink:0" data-i18n="ns.horoscope_widget_cta">See all signs →</span>
     </div>
-    <div data-reader-only class="ns-extra" style="margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?puzzle=1'">
+    <a id="ns-puzzle" hidden data-reader-only class="ns-extra" style="margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" href="magazine-reader.html?puzzle=1">
       <div style="min-width:0">
         <div style="font-family:var(--C);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:4px" data-i18n="ns.puzzle_widget_eyebrow">This Issue's Puzzle</div>
         <div style="font-family:var(--S);font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" data-i18n="ns.puzzle_widget_desc">Solve this month's crossword, right in the flip reader.</div>
       </div>
       <span style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:1px;color:var(--teal);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex-shrink:0" data-i18n="ns.puzzle_widget_cta">Solve it →</span>
-    </div>
+    </a>
   </div>
 
+<section id="my-library" hidden aria-labelledby="library-title">
+  <h2 id="library-title" data-i18n="shelf.title">My library</h2>
+  <p id="shelf-note" data-i18n="shelf.hint">Past issues reflect the writers you follow today.</p>
+  <div id="shelf-empty">
+    <a class="shelf-sample" href="notes-day.html">
+      <img src="images/margins/letter.webp" alt="" width="90" height="118" loading="lazy">
+      <div><span class="shelf-sample-name" data-i18n="shelf.first">One Day, Eight Stops</span>
+      <span class="shelf-sample-open"><span data-i18n="shelf.sample">Read the sample issue</span> →</span></div>
+    </a>
+    <p data-i18n="shelf.empty">Your past issues will appear here as new ones come out.</p>
+  </div>
+  <p id="shelf-error" hidden role="status"><span data-i18n="shelf.failed">We couldn’t load your library.</span>
+    <button id="shelf-retry" type="button" data-i18n="shelf.retry">Try again</button></p>
+  <ol id="past-issues"></ol>
+</section>
 <section id="notes" class="nl-section nl-stand" data-notes="stand">
   <header class="nl-heading">
     <div>
@@ -864,14 +1060,14 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden],#issue-contents[hi
   <a href="https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF" rel="noreferrer">Spotify Global Top 50 ↗</a>
 </section>
 
-  <div style="margin:48px 0 0">
+  <div id="issue-stories" style="margin:48px 0 0">
     <div class="sh" style="margin-bottom:0"><span class="sh-t" data-i18n="ns.from_issue">From This Issue</span></div>
     <div id="issue-articles-list">
         <div class="rd-loading" role="status" data-i18n="common.loading">Loading…</div>
       </div>
   </div>
-  <div style="margin:60px 0 0">
-    <div class="sh" style="margin-bottom:0"><span class="sh-t" data-i18n="ns.contributors_issue_label">Contributors — February 2027</span><span class="sh-l" data-i18n="ns.contributors_this_issue" onclick="location.href='discover.html'">Contributors this issue</span></div>
+  <div id="writers-section" hidden style="margin:60px 0 0">
+    <div class="sh" style="margin-bottom:0"><span id="writer-heading" class="sh-t" data-i18n="ns.contributors_issue_label">Contributors — February 2027</span><a id="writer-directory" href="discover.html" data-i18n="shelf.writers">Discover writers</a></div>
     <div class="c-g" id="contributors-grid"><div class="rd-loading" role="status" data-i18n="common.loading">Loading…</div></div>
   </div>
 </div><footer class="site-ft"><div class="ft-w"><div class="ft-g"><div><div class="ft-logo"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><p class="ft-dek" data-i18n="ns.footer_dek">The magazine shaped by the people you follow. Personal essays, playlists, film reviews, from writers and taste-makers you trust. Every month, assembled just for you.</p></div><div><div class="ft-ch" data-i18n="idx.footer_read">Read</div><div class="ft-links"><span class="ft-l" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</span>

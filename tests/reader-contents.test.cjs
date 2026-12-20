@@ -9,7 +9,7 @@ const langScript = fs.readFileSync('i18n.js','utf8');
 const reader = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(match=>match[1]).find(script=>script.includes('function monoContents('));
 
-function fixture({mobile=false,lang='tr',search='',letter=true,count=1}={}){
+function fixture({mobile=false,lang='tr',search='',letter=true,count=1,saved=null}={}){
   const element = () => ({
     style:{}, classList:{toggle(){},remove(){}}, addEventListener(){},
     setAttribute(){}, removeAttribute(){}, focus(){}, scrollIntoView(){}
@@ -20,11 +20,14 @@ function fixture({mobile=false,lang='tr',search='',letter=true,count=1}={}){
     return nodes.get(key);
   };
   let url;
+  Object.assign(node('#page-right .mr-body'),{scrollTop:0,scrollHeight:1200,clientHeight:200});
   const ctx = vm.createContext({
     navigator:{},localStorage:{getItem:key=>key==='rd-lang'?lang:null},
     URLSearchParams,location:{search,pathname:'/magazine-reader'},
     history:{replaceState(_state,_title,path){url=new URL(path,'https://reader.invalid')}},supabase:{createClient:()=>({})},
-    ReaderAccess:{watch(){}},matchMedia:()=>({matches:mobile,addEventListener(){}}),
+    clearTimeout,
+    ReaderAccess:{watch(){},position:()=>saved,clearPosition(){saved=null;},
+      remember(user,issue,key,ratio){saved={key,ratio};}},matchMedia:()=>({matches:mobile,addEventListener(){}}),
     addEventListener(){},document:{
       getElementById:node,querySelector:node,querySelectorAll:()=>[],
       addEventListener(){},createElement:element,head:{appendChild(){}}
@@ -44,10 +47,12 @@ function fixture({mobile=false,lang='tr',search='',letter=true,count=1}={}){
     DYNAMIC_PAGES=CONTRIBUTIONS.map((article,i)=>({id:'m-article-'+i,
       article,label:article.profiles.name,left:'article-plate-'+i,right:'article-full-'+i}));
     readerReady=true;
+    readerUser='me';
     goToLinkedArticle();
+    resumeReading(new URLSearchParams(location.search));
     render();
   `);
-  return {run,node,url:()=>url};
+  return {run,node,url:()=>url,position:()=>saved};
 }
 
 for(const [lang,title] of [['tr','İçindekiler'],['en','Contents'],['de','Inhalt']]){
@@ -134,4 +139,26 @@ test('reloading after a page shift keeps the chosen story and avoids a stale pag
   const letter=fixture({search:'?article=7'});
   assert.equal(letter.url().searchParams.get('article'),'7');
   assert.equal(fixture({letter:false,search:letter.url().search}).run('getPages()[cur].id'),'m-contents');
+});
+
+test('resume the correct article and relative scroll position on desktop and phone',()=>{
+  for(const mobile of [false,true]){
+    const page=fixture({mobile,count:2});
+    page.run('jumpToPage(4)');
+    page.node('#page-right .mr-body').scrollTop=425;
+    page.run('showContents()');
+    const saved=page.position();
+    assert.deepEqual(saved,{key:'article:11',ratio:0.425});
+    const later=fixture({mobile,count:2,letter:false,saved});
+    assert.equal(later.run('getPages()[cur].article.id'),11);
+    assert.equal(later.node('#page-right .mr-body').scrollTop,425);
+    assert.equal(later.url().searchParams.get('issue'),'1');
+    const missing=fixture({mobile,count:1,saved});
+    assert.equal(missing.run('getPages()[cur].id'),'m-contents');
+    assert.equal(missing.position(),null);
+    for(const [search,id] of [['?contents=1','m-contents'],['?page=0','m-cover'],
+      ['?article=10','m-article-0'],['?puzzle=1','m-contents']]){
+      assert.equal(fixture({mobile,count:2,saved,search}).run('getPages()[cur].id'),id);
+    }
+  }
 });

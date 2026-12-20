@@ -140,3 +140,83 @@ test('an older response cannot re-enable the reader after sign-out',async()=>{
   await tick();
   assert.deepEqual(states,['signedOut']);
 });
+
+test('a requested back issue uses its own date and only the followed writers for that issue',async()=>{
+  const {read,db,queries}=fixture();
+  db.published_contributions.push(story(12,'b'),story(10,'other','1'),story(7,'a','3'));
+  const past=await read({issue:'1',full:true});
+  assert.equal(past.ready,true);
+  assert.equal(past.issue,'1');
+  assert.deepEqual(Array.from(past.articles,a=>a.id),[3]);
+  assert.match(queries.at(-1).fields,/body/);
+  const poll=await read({issue:'1',fresh:true});
+  assert.equal(poll.version,past.version);
+  db.follows=[];
+  assert.equal((await read({issue:'1'})).ready,false);
+});
+
+test('missing and future issues never fall through to a different edition',async()=>{
+  for(const issue of ['3','100','1.0','','abc']){
+    const {db,read,queries}=fixture();
+    db.published_contributions.push(story(5,'a'),story(6,'a','3'));
+    assert.equal((await read({issue})).ready,false);
+    assert.deepEqual(queries.map(q=>q.table),['publication_calendar']);
+  }
+});
+
+test('library includes only nonempty past issues and respects a change of follows',async()=>{
+  const {sb,db,access,queries}=fixture();
+  db.published_contributions.push(story(6,'b'),story(7,'a','3'),story(8,'other','1'),story(9,'reader','1'));
+  const shelf=await access.library(sb,'reader');
+  assert.equal(shelf.length,1);
+  assert.equal(shelf[0].issue,'1');
+  assert.equal(shelf[0].lead.id,3);
+  assert.doesNotMatch(queries.at(-1).fields,/body|photos|videos/);
+  db.follows=[follow('b')];
+  assert.equal((await access.library(sb,'reader')).length,0);
+  db.follows=[follow('a')];
+  sb.auth.getSession=async()=>({data:{session:null}});
+  assert.equal((await access.library(sb,'reader')).length,0);
+});
+
+test('puzzle availability requires a playable grid and clues for this edition and language',async()=>{
+  const {sb,access,read}=fixture();
+  await read();
+  const valid={grid_data:{width:2,height:1,cells:[[{letter:'A'},{letter:'B'}]]},
+    clues:{across:[{row:0,col:0,number:1,clue:'Test',length:2,answer:'AB'}],down:[]}};
+  let data=valid;
+  const client={from(name){
+    assert.equal(name,'puzzles');
+    return {select(){return this;},eq(key,value){assert.equal(value,key==='lang'?'tr':2);return this;},
+      maybeSingle(){return {data}}};
+  }};
+  assert.equal((await access.puzzle(client,2,'tr')).width,2);
+  assert.equal(await access.puzzle(client,1,'tr'),null);
+  for(data of [null,{}, {...valid,clues:{across:[],down:[]}},
+    {...valid,grid_data:{...valid.grid_data,height:2}},
+    {...valid,grid_data:{...valid.grid_data,cells:[[{letter:'A'},{blocked:true}]]}}]){
+    assert.equal(await access.puzzle(client,2,'tr'),null);
+  }
+  assert.equal(await access.puzzle({from(){throw Error('offline')}},2,'tr'),null);
+});
+
+test('positions respect account, issue and remember-me scope, even without storage access',()=>{
+  const memory=()=>{const entries=new Map();return {getItem:k=>entries.get(k)??null,
+    setItem:(k,v)=>entries.set(k,v),removeItem:k=>entries.delete(k)}};
+  const ctx={document:{addEventListener(){}},localStorage:memory(),sessionStorage:memory()};
+  ctx.window=ctx;
+  vm.runInNewContext(source('session-storage.js')+'\n'+env,ctx);
+  const a=ctx.ReaderAccess;
+  a.remember('a',1,'article:12',0.45);
+  assert.equal(a.position('a',1).ratio,0.45);
+  assert.equal(a.position('b',1),null);
+  assert.equal(a.position('a',2),null);
+  ctx.localStorage.setItem('reedefined_remember','false');
+  a.remember('a',1,'article:14',0.2);
+  assert.equal(a.position('a',1).key,'article:14');
+  ctx.sessionStorage=memory();
+  assert.equal(a.position('a',1),null);
+  ctx.REEDEFINED_AUTH_STORAGE=null;
+  assert.doesNotThrow(()=>a.remember('a',1,'article:1'));
+  assert.equal(a.position('a',1),null);
+});

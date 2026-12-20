@@ -9,6 +9,21 @@ const ISSUE = {
 
 const TRANSLATIONS = {
   en: {
+    'shelf.title': "My library",
+    'shelf.hint': "Past issues reflect the writers you follow today.",
+    'shelf.empty': "Your past issues will appear here as new ones come out.",
+    'shelf.retry': "Try again",
+    'shelf.failed': "We couldn’t load your library.",
+    'shelf.continue': "Continue reading",
+    'shelf.restart': "Start from the cover",
+    'shelf.sample': "Read the sample issue",
+    'shelf.writers': "Discover writers",
+    'shelf.preview': "Meet the writers",
+    'shelf.preview_info': "Follow a writer now. Their published stories will appear in your issue.",
+    'shelf.preview_empty': "Until our first issue, explore eight works with Ada.",
+    'shelf.no_match': "No writers in this section yet.",
+    'shelf.first': "One Day, Eight Stops",
+    'shelf.issue': "Issue",
     'pe.list_link': 'Manage my visibility in Discover →',
     'ep.unsaved': "Unsaved changes",
     'ep.load_error': "Draft unavailable. Reload the page.",
@@ -856,6 +871,21 @@ const TRANSLATIONS = {
   },
 
   de: {
+    'shelf.title': "Meine Bibliothek",
+    'shelf.hint': "Frühere Ausgaben richten sich danach, wem du heute folgst.",
+    'shelf.empty': "Sobald eine neue Ausgabe erscheint, findest du frühere Ausgaben hier.",
+    'shelf.retry': "Erneut versuchen",
+    'shelf.failed': "Deine Bibliothek konnte nicht geladen werden.",
+    'shelf.continue': "Weiterlesen",
+    'shelf.restart': "Vom Titelblatt lesen",
+    'shelf.sample': "Probeausgabe lesen",
+    'shelf.writers': "Autorinnen und Autoren entdecken",
+    'shelf.preview': "Autorinnen und Autoren entdecken",
+    'shelf.preview_info': "Folge schon jetzt deinen Lieblingsstimmen. Ihre veröffentlichten Texte erscheinen in deiner Ausgabe.",
+    'shelf.preview_empty': "Bis zur ersten Ausgabe führt dich Ada zu acht Werken.",
+    'shelf.no_match': "Noch keine Profile in dieser Rubrik.",
+    'shelf.first': "Ein Tag, acht Stationen",
+    'shelf.issue': "Ausgabe",
     'pe.list_link': 'Sichtbarkeit unter Entdecken bearbeiten →',
     'ep.unsaved': "Ungespeicherte Änderungen",
     'ep.load_error': "Entwurf nicht verfügbar. Seite neu laden.",
@@ -1694,6 +1724,21 @@ const TRANSLATIONS = {
   },
 
   tr: {
+    'shelf.title': "Kitaplığım",
+    'shelf.hint': "Geçmiş sayılar şu anda takip ettiğin yazarların yazılarından oluşur.",
+    'shelf.empty': "Yeni sayılar çıktıkça önceki dergilerini burada bulacaksın.",
+    'shelf.retry': "Tekrar dene",
+    'shelf.failed': "Kitaplığın yüklenemedi.",
+    'shelf.continue': "Kaldığın yerden devam et",
+    'shelf.restart': "Kapaktan başla",
+    'shelf.sample': "Örnek sayıyı oku",
+    'shelf.writers': "Yazarları keşfet",
+    'shelf.preview': "Yazarlarla tanış",
+    'shelf.preview_info': "Şimdiden takip ettiğin yazarların yazıları yayımlandığında dergine eklenecek.",
+    'shelf.preview_empty': "İlk sayı çıkana kadar Ada ile sekiz eseri keşfet.",
+    'shelf.no_match': "Bu bölümde henüz yazar yok.",
+    'shelf.first': "Bir Gün, Sekiz Durak",
+    'shelf.issue': "Sayı",
     'pe.list_link': 'Keşfet’te görünürlüğümü düzenle →',
     'ep.unsaved': "Kaydedilmemiş değişiklikler",
     'ep.load_error': "Taslak yüklenemedi. Sayfayı yenile.",
@@ -2673,12 +2718,16 @@ function selectEdition(rows, writing = false) {
   return writing ? rows.find(row => row.accepting) || upcoming || latest : latest || upcoming;
 }
 
-function loadPublicationCalendar(sb, writing = false) {
+function loadPublicationCalendar(sb, writing = false, requestedIssue = null) {
   if (!calendarRequest) calendarRequest = (async () => {
     const { data, error } = await sb.from('publication_calendar')
       .select('issue,launch,deadline,released,accepting').order('launch');
     if (error || !data?.length) throw error || new Error('Empty publication calendar');
-    const chosen = selectEdition(data, writing);
+    // Only the reader can request a particular back issue. Keep every other
+    // entry point on the server's current publication or submission window.
+    const chosen = requestedIssue===null ? selectEdition(data, writing)
+      : data.find(row => row.released===true && String(row.issue)===String(requestedIssue));
+    if(!chosen) return null;
     publicationCalendar = data;
     ISSUE_NUMBER = Number(chosen.issue);
     Object.assign(ISSUE, chosen, { number: ISSUE_NUMBER });
