@@ -19,10 +19,11 @@ function fixture({mobile=false,lang='tr',search='',letter=true,count=1}={}){
     if(!nodes.has(key)) nodes.set(key,element());
     return nodes.get(key);
   };
+  let url;
   const ctx = vm.createContext({
     navigator:{},localStorage:{getItem:key=>key==='rd-lang'?lang:null},
     URLSearchParams,location:{search,pathname:'/magazine-reader'},
-    history:{replaceState(){}},supabase:{createClient:()=>({})},
+    history:{replaceState(_state,_title,path){url=new URL(path,'https://reader.invalid')}},supabase:{createClient:()=>({})},
     ReaderAccess:{watch(){}},matchMedia:()=>({matches:mobile,addEventListener(){}}),
     addEventListener(){},document:{
       getElementById:node,querySelector:node,querySelectorAll:()=>[],
@@ -46,7 +47,7 @@ function fixture({mobile=false,lang='tr',search='',letter=true,count=1}={}){
     goToLinkedArticle();
     render();
   `);
-  return {run,node};
+  return {run,node,url:()=>url};
 }
 
 for(const [lang,title] of [['tr','İçindekiler'],['en','Contents'],['de','Inhalt']]){
@@ -98,3 +99,39 @@ test('titles, bylines and photo URLs cannot inject index or cover markup',()=>{
   assert.match(markup,/&lt;b&gt;text/);
 });
 
+
+test('the Newsstand shortcut opens the personal index on both layouts',()=>{
+  const stand = fs.readFileSync('newsstand.html','utf8');
+  const shortcut = stand.match(/<a id="issue-contents"[^>]+>/)[0];
+  assert.match(shortcut,/hidden/);
+  const href = shortcut.match(/href="([^"]+)"/)[1];
+  const {pathname,search} = new URL(href,'https://reader.invalid');
+  assert.equal(pathname,'/magazine-reader.html');
+  for(const mobile of [false,true]){
+    const {node,run,url}=fixture({mobile,search});
+    assert.equal(run('getPages()[cur].id'),'m-contents');
+    assert.match(node('page-right').innerHTML,/İçindekiler/);
+    assert.equal(url().searchParams.get('contents'),'1');
+    assert.equal(run('jumpToPage(3); getPages()[cur].article.id'),10);
+    assert.equal(url().searchParams.has('contents'),false);
+    assert.equal(url().searchParams.get('article'),'10');
+    run('showContents()');
+    assert.equal(url().searchParams.has('article'),false);
+  }
+});
+
+test('reloading after a page shift keeps the chosen story and avoids a stale page number',()=>{
+  const original=fixture({letter:false,count:2});
+  original.run('showContents(); jumpToPage(3)');
+  const {search}=original.url();
+  assert.equal(original.url().searchParams.get('article'),'11');
+  const shifted=fixture({search,letter:true,count:2});
+  assert.equal(shifted.run('getPages()[cur].article.id'),11);
+  assert.equal(shifted.run('cur'),4);
+  const removed=fixture({search,letter:true,count:1});
+  assert.equal(removed.run('getPages()[cur].id'),'m-contents');
+  assert.equal(removed.url().searchParams.has('article'),false);
+  const letter=fixture({search:'?article=7'});
+  assert.equal(letter.url().searchParams.get('article'),'7');
+  assert.equal(fixture({letter:false,search:letter.url().search}).run('getPages()[cur].id'),'m-contents');
+});

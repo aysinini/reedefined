@@ -274,6 +274,7 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
     const button = document.querySelector('.flip-cta-btn');
     button.disabled = !ready;
     button.hidden = !ready;
+    document.getElementById('issue-contents').hidden = !ready;
     if(!ready) document.getElementById('ns-horoscope-widget').style.display = 'none';
     else if(!wasReady) loadHoroscopeWidget();
   }
@@ -728,13 +729,17 @@ body{background:#fff}
 .ey,.ihm,.ihm strong{font:500 12px var(--S);letter-spacing:.07em;color:var(--muted)}
 .ey::before{background:#111}
 .issue-badge.making,.issue-badge.published{font:500 12px var(--S);letter-spacing:0;text-transform:none;background:#f7f7f5;color:#525252;border-radius:0;padding:6px 10px}
-body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden]{display:none!important}
+body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden],#issue-contents[hidden]{display:none!important}
 @media(min-width:1025px){body:not(.has-issue) .ns-edition{grid-template-columns:154px minmax(0,1fr)}}
 #edition-info{line-height:1.55;max-width:60ch}
 .ns-edition{background:#f7f7f5;border:0;border-radius:0;padding:32px;display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:28px}
 .ns-edition-mark{aspect-ratio:3/4;background:#111;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
 .ns-edition-mark strong{font:400 15px var(--H);letter-spacing:-.06em}.ns-edition-mark span{font:400 40px var(--H)}.ns-edition-mark small{font:500 10px var(--S)}
 .flip-cta-btn{background:#111;color:#fff;border:1px solid #111;border-radius:0;font:500 14px var(--S);min-height:48px;padding:12px 20px}
+.ns-reader-actions{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.ns-reader-actions .flip-cta-btn{justify-content:center;white-space:normal}
+.ns-contents{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 14px;color:var(--ink);font:500 14px/1.35 var(--S);text-decoration:none}
+.ns-contents:hover,.ns-contents:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .flip-cta-btn svg{stroke:currentColor}.flip-cta-btn:hover{background:#333;border-color:#333}
 .ns-extra{border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;padding:20px 0!important}
 .ns-extra [data-i18n]{letter-spacing:0!important;font-weight:500!important;text-transform:none!important;color:#333!important}
@@ -745,8 +750,8 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden]{display:none!impor
 .profile-menu-item{font:500 14px var(--S);letter-spacing:0;text-transform:none}
 :focus-visible{outline:2px solid #344b38;outline-offset:3px}
 @media(min-width:1025px){.nav-links{display:flex}.feat-g{grid-template-columns:1fr 1fr}.ag{grid-template-columns:repeat(3,minmax(0,1fr))}.c-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:1024px){.ih-g{grid-template-columns:1fr}.ns-edition{grid-template-columns:90px minmax(0,1fr)}.ns-edition .flip-cta-btn{grid-column:2;justify-self:start}}
-@media(max-width:640px){.nav-inner{height:64px}.nav-logo{font-size:22px}.ih{padding:36px 0 28px}.ih1{font-size:36px}.ih-dek{font-size:16px}.ns-edition{padding:20px;gap:16px;grid-template-columns:76px minmax(0,1fr)}.ns-edition-mark{padding:8px}.ns-edition-mark strong{font-size:11px}.ns-edition-mark span{font-size:28px}.ns-edition .flip-cta-btn{grid-column:1/-1;justify-self:stretch;justify-content:center}.sh-t{font-size:23px}.ss{padding:12px 14px}.ns-extra{gap:12px!important}.ns-extra [data-i18n]{white-space:normal!important}}
+@media(max-width:1024px){.ih-g{grid-template-columns:1fr}.ns-edition{grid-template-columns:90px minmax(0,1fr)}.ns-reader-actions{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:6px 12px}}
+@media(max-width:640px){.nav-inner{height:64px}.nav-logo{font-size:22px}.ih{padding:36px 0 28px}.ih1{font-size:36px}.ih-dek{font-size:16px}.ns-edition{padding:20px;gap:16px;grid-template-columns:76px minmax(0,1fr)}.ns-edition-mark{padding:8px}.ns-edition-mark strong{font-size:11px}.ns-edition-mark span{font-size:28px}.ns-reader-actions{grid-column:1/-1;flex-direction:column;gap:4px}.sh-t{font-size:23px}.ss{padding:12px 14px}.ns-extra{gap:12px!important}.ns-extra [data-i18n]{white-space:normal!important}}
 </style>
 <style id="rd-newsstand-gallery">
 #issue-articles-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 28px}
@@ -812,13 +817,19 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden]{display:none!impor
         <div style="font-family:var(--H);font-style:italic;font-weight:400;font-size:30px;color:var(--ink);margin-bottom:6px" id="edition-heading" data-i18n="flip.pending">Your issue is taking shape</div>
         <div style="font-family:var(--H);font-size:13px;color:var(--muted)" id="edition-info" role="status" data-i18n="common.loading">Loading…</div>
       </div>
-      <button hidden disabled data-reader-only class="flip-cta-btn" onclick="location.href='magazine-reader.html'">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.1" style="transition:stroke .2s">
-          <path d="M12 5.5c-2.2-1.4-5-1.9-9-1.3v14.6c4-.6 6.8-.1 9 1.3 2.2-1.4 5-1.9 9-1.3V4.2c-4-.6-6.8-.1-9 1.3z"/>
-          <path d="M12 5.5v14.6"/>
-        </svg>
-        <span data-i18n="newsstand.open">Open Flip Reader</span>
-      </button>
+      <div class="ns-reader-actions" data-reader-only>
+        <button hidden disabled class="flip-cta-btn" onclick="location.href='magazine-reader.html'">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.1" style="transition:stroke .2s">
+            <path d="M12 5.5c-2.2-1.4-5-1.9-9-1.3v14.6c4-.6 6.8-.1 9 1.3 2.2-1.4 5-1.9 9-1.3V4.2c-4-.6-6.8-.1-9 1.3z"/>
+            <path d="M12 5.5v14.6"/>
+          </svg>
+          <span data-i18n="newsstand.open">Open Flip Reader</span>
+        </button>
+        <a id="issue-contents" class="ns-contents" href="magazine-reader.html?contents=1" hidden>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/></svg>
+          <span data-i18n="mr.label_contents">Contents</span>
+        </a>
+      </div>
     </div>
     <div id="ns-horoscope-widget" data-reader-only class="ns-extra" style="display:none;margin-top:14px;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:16px 22px;align-items:center;justify-content:space-between;gap:20px;cursor:pointer" onclick="location.href='magazine-reader.html?horoscope=1'">
       <div style="min-width:0">

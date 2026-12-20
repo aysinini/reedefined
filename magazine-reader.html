@@ -813,8 +813,10 @@ async function syncReader(status){
     }));
     if(current){
       // A newer story can move the open article to a different spread.
-      cur = Math.max(0, getPages().findIndex(p => current.article
-        ? p.article?.id === current.article.id : p.id === current.id));
+      const pages = getPages();
+      const position = pages.findIndex(p => current.article
+        ? p.article?.id === current.article.id : p.id === current.id);
+      cur = position >= 0 ? position : pages.findIndex(p => p.id === 'm-contents');
     } else goToLinkedArticle();
     readerUser = result.uid;
     readerVersion = result.version;
@@ -891,6 +893,10 @@ async function loadPuzzle() {
 const PUZZLE_PAGE = [
   { id:'m-puzzle', labelKey:'mr.label_puzzle', left:'puzzle-grid', right:'puzzle-clues', mobile:'puzzle-mobile' },
 ];
+
+function pageArticle(page) {
+  return page.id === 'm-editor' ? EDITORS_LETTER_ARTICLE : page.article;
+}
 
 function getPages() {
   const pages = [...basePages(), ...DYNAMIC_PAGES];
@@ -1022,22 +1028,20 @@ function render(){
   if(tLabel) tLabel.textContent = pgLabel + ' · ' + counter;
   if(tNext) tNext.innerHTML = cur>=pages.length-1 ? `${t('mr.back_to_start')} <span style="font-size:18px">↻</span>` : `${t('mr.next_page')} <span style="font-size:18px">→</span>`;
 
-  syncPageInUrl();
+  syncPageInUrl(pg);
 }
 
-// Keeps the URL's ?page= in sync with the current spread so a refresh (or
-// a shared/bookmarked link) resumes exactly here instead of always
-// restarting at the cover. Uses replaceState (not pushState) so flipping
-// through pages doesn't spam browser history. Deep-link params like
-// ?article=/?horoscope=1/?puzzle=1 are one-time entry points — once
-// resolved into a `cur`, the URL normalizes to ?page= so subsequent
-// refreshes go through the same simple mechanism.
-function syncPageInUrl(){
+// Keep the story selected from Contents stable across reloads when newer
+// contributions change the page order. Page numbers remain for legacy links.
+function syncPageInUrl(page){
   const params = new URLSearchParams(location.search);
   params.delete('contents');
   params.delete('article');
   params.delete('horoscope');
   params.delete('puzzle');
+  const article = pageArticle(page);
+  if(article?.id != null) params.set('article', String(article.id));
+  if(page.id === 'm-contents') params.set('contents','1');
   params.set('page', cur);
   history.replaceState(null, '', location.pathname + '?' + params.toString());
 }
@@ -1411,7 +1415,7 @@ function monoArticleFull(idx){
 function contentsEntry(page,index){
   if(page.id === 'm-cover' || page.id === 'm-contents') return '';
   const isLetter = page.id === 'm-editor';
-  const article = isLetter ? EDITORS_LETTER_ARTICLE : page.article;
+  const article = pageArticle(page);
   const label = page.labelKey ? t(page.labelKey) : '';
   let category = '', byline = '', title = label;
   if(article){
@@ -2305,10 +2309,7 @@ style_tag.textContent = '@keyframes flipIn{from{opacity:.55;transform:translateX
 document.head.appendChild(style_tag);
 
 // Init — load contributions from Supabase then render
-// Sets `cur` to the spread for a linked article (?article=<id>) without
-// rendering itself -- init() does a single render() right after. Falls
-// back to ?page=<n> (set by syncPageInUrl() on every render) so a
-// refresh resumes on the same spread instead of restarting at the cover.
+// Resolve links only against this reader's current issue.
 function goToLinkedArticle(){
   const params = new URLSearchParams(location.search);
 
@@ -2322,18 +2323,15 @@ function goToLinkedArticle(){
     return;
   }
 
-  const targetId = parseInt(params.get('article'), 10);
-  if(targetId){
-    if(EDITORS_LETTER_ARTICLE && EDITORS_LETTER_ARTICLE.id === targetId){
-      cur = getPages().findIndex(page => page.id === 'm-editor');
-      return;
-    }
-    const idx = CONTRIBUTIONS.findIndex(a => a.id === targetId);
-    if(idx !== -1){ cur = Math.min(basePages().length + idx, getPages().length - 1); return; }
-  }
-
-  if(params.get('contents') === '1'){
-    cur = getPages().findIndex(page => page.id === 'm-contents');
+  const targetId = params.get('article');
+  if(targetId || params.get('contents') === '1'){
+    const pages = getPages();
+    const target = targetId ? pages.findIndex(page => {
+      const article = pageArticle(page);
+      return article?.id != null && String(article.id) === targetId;
+    }) : -1;
+    // A removed story must not land on the unrelated story now in its place.
+    cur = target >= 0 ? target : pages.findIndex(page => page.id === 'm-contents');
     return;
   }
   const pageParam = parseInt(params.get('page'), 10);
