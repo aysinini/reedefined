@@ -14,6 +14,5 @@ cp ./*.html www/
 cp ./*.js ./*.css ./*.svg www/
 cp manifest.json www/
 cp -R images www/images
-cp -R audio www/audio
 
 echo "Synced $(ls www/*.html | wc -l | tr -d ' ') html files + images/ into www/"

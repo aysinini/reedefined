@@ -57,15 +57,15 @@ test('Only the four editorial exercises can prefill Ada, in all three languages'
   for(const s of ['0','5','javascript:alert(1)','constructor','2&text=words',null])assert.equal(opening(s,'tr'),'');
   assert.equal(opening('2','__proto__'),'');
 });
-test('Reading and listening suggestions point to the local catalogue in each language',()=>{
-  const jukebox=fs.readFileSync('jukebox.js','utf8'), archive=fs.readFileSync('notes.html','utf8');
+test('Afterword links to the matching reading suggestion in each language',()=>{
+  const archive=fs.readFileSync('notes.html','utf8');
   for(const topic of ['food','literature','fashion','travel','design','art','music','nightlife','cinema','beauty','astrology','culture','tech','sport','constructor','']) {
     for(const lang of ['en','tr','de']) {
       const pair=pairing(topic,lang);
       assert.ok(fs.existsSync('notes-'+pair.page+'.html'));
       assert.ok(archive.includes(pair.title));
-      assert.ok(jukebox.includes("'"+pair.code+"','"+pair.name+"'"));
+      assert.deepEqual(Object.keys(pair).sort(),['page','title']);
     }
   }
-  assert.equal(pairing('travel','tr').name,'Istanbul Evenings');
+  assert.equal(pairing('travel','tr').page,'galata');
 });

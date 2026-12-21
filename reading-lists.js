@@ -7,19 +7,19 @@
   // Spotify's playlist last_updated date and our verification date can differ.
   const playlistUpdated = '2026-12-20';
   const checked = '2026-12-21';
-  // Weekly editions. A verified press cover is stored locally, otherwise use
-  // a typographic placeholder. Keep the three check dates independent.
+  // Weekly editions. Only use "cover" and "publisher" for a verified local
+  // press image. Otherwise show a book icon. Check each language separately.
   const editions = {
     "tr": {
       "checked": "2026-12-21",
       "chart": ["BKM Kitap","https://www.bkmkitap.com/cok-satan-kitaplar"],
       "books": [
-        {"kind":"award","title":"Şimdi Dönecek Dünya","author":"Burçe Bahadır","award":"Sait Faik Hikâye Armağanı 2025","href":"https://iletisim.com.tr/kitap/simdi-donecek-dunya/10546","design":"bloom"},
-        {"kind":"award","title":"Bir Dava","author":"Ayhan Geçgin","award":"Orhan Kemal Roman Armağanı 2020","href":"https://metiskitap.com/catalog/book/36569","design":"noir"},
-        {"kind":"new","title":"Sarkaç Ritmi","author":"Behçet Çelik","published":"2026-12","href":"https://iletisim.com.tr/kitap/sarkac-ritmi/11052","design":"stars"},
-        {"kind":"new","title":"Forsyte Efsanesi","author":"John Galsworthy","translator":"Mîna Urgan","published":"2026-12","href":"https://iletisim.com.tr/kitap/forsyte-efsanesi/11053","design":"arch"},
-        {"kind":"classic","title":"Mai ve Siyah","author":"Halit Ziya Uşaklıgil","href":"https://iletisim.com.tr/kitap/mai-ve-siyah-elestirel-basim/9563","design":"city"},
-        {"kind":"ada","title":"Korkuyu Beklerken","author":"Oğuz Atay","note":"Kitaba adını veren öyküde kapıya kulak verin. Sizce anlatıcı ne zaman dışarıdan çok kendi evinden korkmaya başlıyor?","href":"https://iletisim.com.tr/kitap/korkuyu-beklerken/7067","design":"eclipse"}
+        {"kind":"award","title":"Şimdi Dönecek Dünya","author":"Burçe Bahadır","award":"Sait Faik Hikâye Armağanı 2025","href":"https://iletisim.com.tr/kitap/simdi-donecek-dunya/10546"},
+        {"kind":"award","title":"Bir Dava","author":"Ayhan Geçgin","award":"Orhan Kemal Roman Armağanı 2020","href":"https://metiskitap.com/catalog/book/36569"},
+        {"kind":"new","title":"Sarkaç Ritmi","author":"Behçet Çelik","published":"2026-12","href":"https://iletisim.com.tr/kitap/sarkac-ritmi/11052"},
+        {"kind":"new","title":"Forsyte Efsanesi","author":"John Galsworthy","translator":"Mîna Urgan","published":"2026-12","href":"https://iletisim.com.tr/kitap/forsyte-efsanesi/11053"},
+        {"kind":"classic","title":"Mai ve Siyah","author":"Halit Ziya Uşaklıgil","href":"https://iletisim.com.tr/kitap/mai-ve-siyah-elestirel-basim/9563"},
+        {"kind":"ada","title":"Korkuyu Beklerken","author":"Oğuz Atay","note":"Kitaba adını veren öyküde kapıya kulak verin. Sizce anlatıcı ne zaman dışarıdan çok kendi evinden korkmaya başlıyor?","href":"https://iletisim.com.tr/kitap/korkuyu-beklerken/7067"}
       ]
     },
     "de": {
@@ -38,12 +38,12 @@
       "checked": "2026-12-21",
       "chart": ["Bookshop.org","https://bookshop.org/lists/bestselling-books-in-fiction"],
       "books": [
-        {"kind":"award","title":"Flesh","author":"David Szalay","award":"Booker Prize 2025","href":"https://www.penguin.co.uk/books/420940/flesh-by-szalay-david/9781529932423","design":"portrait"},
-        {"kind":"award","title":"Heart Lamp","author":"Banu Mushtaq","translator":"Deepa Bhasthi","award":"International Booker Prize 2025","href":"https://www.penguin.co.in/book/heart-lamp/","design":"bloom"},
-        {"kind":"new","title":"Exhumation","author":"Nicholas Binge","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/804814/exhumation-by-nicholas-binge/9798217179183/","design":"noir"},
-        {"kind":"new","title":"The Ruiners","author":"Ellena Savage","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/827741/the-ruiners-by-ellena-savage/9781646223503/","design":"arch"},
-        {"kind":"classic","title":"Passing","author":"Nella Larsen","href":"https://www.penguinrandomhouse.com/books/696665/passing-by-nella-larsen-with-an-introduction-by-brit-bennett/","design":"pair"},
-        {"kind":"ada","title":"The Summer Book","author":"Tove Jansson","translator":"Thomas Teal","note":"Linger over the tiny Venice Sophia and her grandmother build. Which of them takes the fate of the city more seriously?","href":"https://www.penguinrandomhouse.com/books/643099/the-summer-book-movie-tie-in-edition-by-tove-jansson-translated-from-the-swedish-by-thomas-teal-introduction-by-kathryn-davis/9798896230595/","design":"waves"}
+        {"kind":"award","title":"Flesh","author":"David Szalay","award":"Booker Prize 2025","href":"https://www.penguin.co.uk/books/420940/flesh-by-szalay-david/9781529932423"},
+        {"kind":"award","title":"Heart Lamp","author":"Banu Mushtaq","translator":"Deepa Bhasthi","award":"International Booker Prize 2025","href":"https://www.penguin.co.in/book/heart-lamp/"},
+        {"kind":"new","title":"Exhumation","author":"Nicholas Binge","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/804814/exhumation-by-nicholas-binge/9798217179183/"},
+        {"kind":"new","title":"The Ruiners","author":"Ellena Savage","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/827741/the-ruiners-by-ellena-savage/9781646223503/"},
+        {"kind":"classic","title":"Passing","author":"Nella Larsen","href":"https://www.penguinrandomhouse.com/books/696665/passing-by-nella-larsen-with-an-introduction-by-brit-bennett/"},
+        {"kind":"ada","title":"The Summer Book","author":"Tove Jansson","translator":"Thomas Teal","note":"Linger over the tiny Venice Sophia and her grandmother build. Which of them takes the fate of the city more seriously?","href":"https://www.penguinrandomhouse.com/books/643099/the-summer-book-movie-tie-in-edition-by-tove-jansson-translated-from-the-swedish-by-thomas-teal-introduction-by-kathryn-davis/9798896230595/"}
       ]
     }
   };
@@ -109,28 +109,43 @@
   music.deck.replaceWith(stamp);
   stamp.append(music.deck,date);
 
-  // The adjacent link already names the title and author for screen readers.
+  // The adjacent text already names the book. Never invent a cover.
+  function bookIcon() {
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns,'svg');
+    icon.setAttribute('class','rl-book-icon');
+    icon.setAttribute('viewBox','0 0 32 28');
+    icon.setAttribute('aria-hidden','true');
+    icon.setAttribute('focusable','false');
+    const pages = document.createElementNS(ns,'path');
+    pages.setAttribute('d','M16 7Q11 3 4.5 4v16q6.5-1 11.5 3 5-4 11.5-3V4Q21 3 16 7v16 M2 7v16q7-1 14 2 7-3 14-2V7');
+    icon.append(pages);
+    return icon;
+  }
+  function showCoverCredits() {
+    sources.querySelector('.rl-art-credit')?.remove();
+    const jackets = library.list.querySelectorAll('.rl-jacket');
+    const publishers = [...new Set(Array.from(jackets,el=>el.title))];
+    if (publishers.length) {
+      sources.append(make('small','rl-art-credit',t('lists.covers')+' · '+publishers.join(', ')));
+    }
+  }
   function jacket(book) {
+    if (!book.cover) return bookIcon();
     const wrap = make('span','rl-jacket');
     wrap.setAttribute('aria-hidden','true');
-    function typeset() {
-      const design = make('span','rl-design rl-'+(book.design || 'fields'));
-      design.append(make('span','rl-by',book.author),make('span','rl-name',book.title));
-      wrap.title = t('lists.placeholder');
-      wrap.replaceChildren(design);
-    }
-    if (book.cover) {
-      const image = make('img');
-      image.alt = '';
-      image.loading = 'lazy';
-      image.decoding = 'async';
-      image.addEventListener('error',typeset,{once:true});
-      image.src = 'images/books/'+book.cover+'.webp';
-      wrap.title = book.publisher;
-      wrap.append(image);
-    } else {
-      typeset();
-    }
+    wrap.title = book.publisher;
+    const image = make('img');
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.addEventListener('error',()=>{
+      if (!wrap.isConnected) return;
+      wrap.replaceWith(bookIcon());
+      showCoverCredits();
+    },{once:true});
+    image.src = 'images/books/'+book.cover+'.webp';
+    wrap.append(image);
     return wrap;
   }
   function bookEntry(book,lang) {
@@ -165,11 +180,8 @@
     date.textContent = fmtIssueDate(playlistUpdated,fullDate,lang);
     date.title = t('lists.checked')+' '+fmtIssueDate(checked,fullDate,lang);
     library.list.replaceChildren(...books.map(book=>bookEntry(book,lang)));
-    const publishers = [...new Set(books.filter(book=>book.cover).map(book=>book.publisher))];
     sources.replaceChildren(make('h3','',t('lists.bestsellers')),external(chart[0]+' ↗',chart[1]));
-    if (publishers.length) {
-      sources.append(make('small','rl-art-credit',t('lists.covers')+' · '+publishers.join(', ')));
-    }
+    showCoverCredits();
   }
   showEdition();
   // Refresh only the literature and timestamps. Leave an open player playing.

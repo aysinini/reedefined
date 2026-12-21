@@ -9,7 +9,7 @@
     again:/^(baska|bir tane daha|bir daha|devam|siradaki|more|another|next|noch|weiter|mehr|etwas anderes)\b/,
     world:/gundem|haber|dunyada|news|aktuell|nachricht/,
     jazz:/caz|jazz|sonny clark|blue note|miles davis/,
-    music:/muzik|sarki|piyano|music|musik|piano|klavier|song|lied|platten|plak/,
+    music:/muzik|sarki|piyano|music|musik|piano|klavier|song|lied|platten|plak|radyo|radio|bossa nova/,
     cinema:/sinema|film|movie|kino|cinema|berlinale/,
     literature:/edebiyat|yazar|kitap|roman|literatur|buch|bucher|book|novel|poetry|siir|gedicht|letter|mektup|brief/,
     travel:/seyahat|gezi|kopru|travel|reis[e]|unterwegs|stroll/,
@@ -92,7 +92,6 @@
         'New York, 1947. Ein Kaufhausweihnachtsmann stellt eine knifflige Frage. Wie viele Beweise braucht man, um zu glauben?'],
       related:['lost','holiday','home']}
   ];
-  const stations=['Sunday Morning','New York After Dark','The Reading Room','Paris Café','Istanbul Evenings','Vinyl Stories'];
   // One insertion, deletion, substitution or transposition for longer titles.
   function closeSpelling(a,b) {
     if(Math.min(a.length,b.length)<7 || Math.abs(a.length-b.length)>1)return false;
@@ -118,8 +117,6 @@
       }
     }
     for(const f of films) rank([f.title,...(f.titles||[]),...f.aliases],{film:f.id});
-    stations.forEach((s,i)=>rank([s],{station:i}));
-    if(/\b(jukebox|juke box|radyo|radio|plak cal|bossa nova)\b/.test(line))rank([line],{station:Math.max(0,best?.station??0)});
     if(/^(christmas movies?|weihnachtsfilm\w*|noel film\w*|yilbasi film\w*)$/.test(line))return {film:'home'};
     for(const [key,item] of [['film',weekly.film],['exhibit',weekly.exhibit],['find',weekly.find],['song',weekly.song]]) {
       if(item&&live(item))rank([item.title,item.credit?.split(' · ')[0]],{key,title:item.title,credit:item.credit,href:item.href});
@@ -197,8 +194,6 @@
     soundtrack:['Film müziği','Film score','Filmmusik'],
     similar:['Benzer bir film öner','Another film like this','Ähnlicher Film'],
     pair:['Ardından izle','Watch next','Danach ansehen'],
-    tune:['Bu kayıt Jukebox’ta. Dinlemek için oynat düğmesine dokun.','This is on the Jukebox. Press play to listen.','Dieses Stück ist in der Jukebox. Drück zum Hören auf Play.'],
-    jukebox:['Jukebox','Jukebox','Jukebox'],
     searchOutside:['Vikipedi’de ara ↗︎','Search Wikipedia ↗︎','Auf Wikipedia suchen ↗︎'],
     searchHint:['Tıklarsan araman Vikipedi’ye iletilir.','Clicking sends your search to Wikipedia.','Beim Klick geht dein Suchtext an Wikipedia.'],
     send:['Öneri iste','Get a suggestion','Vorschlag holen'],
@@ -495,10 +490,6 @@
         const next=films.find(f=>f.id===ids[(index+1)%ids.length]);
         turn.append(show(next,'pair'));
         buttons.append(action('similar',more));
-      }else if(hit.station!==undefined) {
-        const i=hit.station;
-        turn.append(el('p','reply',tr('tune')));
-        stationLink(turn,i);
       }else if(hit.note){
         const n=hit.note;
         turn.append(card('title',n.titles[lang()],n.decks[lang()],n.href+'?lang='+lang(),n.img));
@@ -507,19 +498,6 @@
       }
       askAI(buttons,raw);
       buttons.append(action('reset',reset));body.append(buttons);body.scrollTop=0;
-    }
-    function stationLink(container,i){
-      const code=['A1','A2','A3','B1','B2','B3'][i];
-      const link=card('jukebox',stations[i],code,'jukebox.html?lang='+lang()+'&station='+code);
-      link.addEventListener('click',event=>{
-        const host=document.getElementById('jukebox');
-        if(!host?.shadowRoot||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-        event.preventDefault();dialog.close();
-        host.dispatchEvent(new CustomEvent('rd:station',{detail:code}));
-        host.scrollIntoView({block:'start'});
-        host.shadowRoot.getElementById('play')?.focus({preventScroll:true});
-      });
-      container.append(link);
     }
     function fromCatalogue(raw,index=0){
       const hit=lookup(raw);
@@ -560,7 +538,6 @@
       }else turn.append(card('title',tr('archive'),'','notes.html?lang='+lang()));
       if(book)turn.append(card('book',book.title,book.author,book.href));
       turn.append(card('song',...song));
-      if(kind==='music'||kind==='jazz')stationLink(turn,kind==='jazz'?1:0);
       const buttons=el('div','choices');
       buttons.append(action('again',more),action('reset',reset));
       if(request&&window.AdaConversation)buttons.append(action('askAI',()=>change('ai',question)));

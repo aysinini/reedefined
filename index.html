@@ -270,7 +270,10 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 .rd-cover-caption{margin-left:auto}
 .rd-cover-arrow{font-size:18px}
 .rd-cover-stage:focus-visible{outline:2px solid currentColor;outline-offset:6px}
-.manifesto{background:#111;color:#fff;padding:clamp(60px,9vw,120px) 0}.manifesto .m-label,.manifesto .m-text{color:#fff}.m-text{font-size:clamp(24px,3vw,40px);line-height:1.5}.how-n{font-weight:400;color:#111;font-style:italic}.how-t{font-weight:400;font-size:24px}.contrib-card{border:0;border-top:1px solid #111;background:#f7f7f5}.cc-quote{border:0;padding:0;font-style:italic}.cta{background:#f7f7f5}.footer-logo img{filter:invert(1)}
+.manifesto{background:#111;color:#fff;padding:clamp(60px,9vw,120px) 0}.manifesto .m-label,.manifesto .m-text{color:#fff}.m-text{font-size:clamp(24px,3vw,40px);line-height:1.5}.how-n{font-weight:400;color:#111;font-style:italic}.how-t{font-weight:400;font-size:24px}.contrib-card{display:block;color:inherit;text-decoration:none;border:0;border-top:1px solid #111;background:#f7f7f5}.cc-quote{border:0;padding:0;font-style:italic}.cta{background:#f7f7f5}.footer-logo img{filter:invert(1)}
+.cc-read{display:block;margin-top:18px;font:600 13px/1.5 var(--S);color:var(--teal)}
+.contrib-card:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.contrib-card:is(:hover,:focus-visible) .cc-read>span:first-child{text-decoration:underline;text-underline-offset:3px}
 .fade{opacity:1;transform:none}.fade.in{opacity:1;transform:none}
 @media(max-width:850px){.hero-inner{grid-template-columns:minmax(0,1fr);max-width:720px;gap:24px}.hero-sub{max-width:none}.hero-h1 br{display:none}.hero-h1 span{display:inline}.hero-h1 span:not(:last-child)::after{content:" "}}
 @media(max-width:640px){.hero-cta-btns{align-items:stretch}.nav-logo .rd-brand-wordmark{width:112px!important}.nav-inner{gap:6px}.nav-right>div{margin-right:0!important}.hero-h1{font-size:clamp(36px,9vw,56px)}}
@@ -284,7 +287,6 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <link rel="stylesheet" href="notes.css">
 <link rel="stylesheet" href="reading-lists.css">
 <script src="reading-lists.js" defer></script>
-<script src="jukebox.js" defer></script>
 <link rel="stylesheet" href="undiscovered.css">
 <script src="undiscovered.js" defer></script>
 <script src="notes.js" defer></script>
@@ -321,7 +323,6 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
     </div>
   </div>
 <div class="rd-mobile-nav" aria-label="Mobile navigation">
-<a href="#jukebox">Jukebox</a>
 <a href="discover.html" data-i18n="idx.nav_discover">Discover</a>
 <a href="portal.html" data-i18n="idx.signin">Sign In</a>
 <a href="advertise.html" data-i18n="idx.nav_advertise">Advertise</a>
@@ -363,7 +364,6 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <a href="#notes" data-i18n="lists.notes">In the Margins</a>
   <a href="#literature" data-i18n="cat.literature">Literature</a>
   <a href="#music" data-i18n="cat.music">Music</a>
-  <a href="#jukebox">Jukebox</a>
 </nav>
 <section id="undiscovered" class="ud-home" hidden></section>
 <section id="notes" class="nl-section nl-home" data-notes="home">
@@ -382,7 +382,6 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   <a href="https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF" rel="noreferrer">Spotify Global Top 50 ↗</a>
 </section>
 
-<section id="jukebox" data-inline aria-label="Jukebox" class="rl-home" style="display:block;scroll-margin-top:8px"><a href="jukebox.html">Jukebox →</a></section>
 
 <!-- MANIFESTO -->
 <section class="manifesto">
@@ -436,12 +435,13 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
       <p class="contrib-more" data-i18n="idx.tags_more">…and everything in between.</p>
     </div>
     <div class="contrib-right">
-      <div class="contrib-card fade">
+      <a class="contrib-card fade" href="about.html">
         <div class="cc-label" data-i18n="idx.editor_label">Editor in Chief</div>
         <div class="cc-name">Ayşegül S.</div>
         <div class="cc-role" data-i18n="idx.editor_role">Culture · Everything</div>
         <div class="cc-quote" data-i18n="idx.editor_quote">"A magazine made of everyone who makes it. Every month, assembled just for you."</div>
-      </div>
+        <span class="cc-read"><span data-i18n="idx.read_editor">Read the editor’s letter</span> <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </div>
 </section>

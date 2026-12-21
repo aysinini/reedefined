@@ -11,7 +11,7 @@
       follow:'Yazarın profiline git ve yazılarını dergine eklemek için takip et.', profile:'Yazarın profili', join:'Reedefined’da yaz', desk:'Ada’yla geliştir',
       previous:'Önceki', next:'Sonraki', deadline:'Son gönderim', release:'İlk sayı',
       ask:'Bu cümleden yola çıkarak kendi hikâyemi bulmama yardım et. Bana tek bir soru sor.',
-      byAda:'Ada’nın seçkisi', pair:'Yazının ardından', listen:'Dinle', read:'Oku',
+      byAda:'Ada’nın seçkisi', pair:'Yazının ardından', read:'Oku',
       starters:[
         ['İlk kez o sabah, ben daha sipariş vermeden kahvemi getirdiler.', 'Bir şehre ait olduğunu hangi küçük ayrıntıdan anladın?'],
         ['Babamın plaklarını ayırırken birinin içinden benim el yazımla bir mektup çıktı.', 'Zarfın üzerindeki ismi en sona sakla.'],
@@ -28,7 +28,7 @@
       follow:'Follow the writer on their profile to add their work to your magazine.', profile:'Writer’s profile', join:'Write for Reedefined', desk:'Explore with Ada',
       previous:'Previous', next:'Next', deadline:'Submit by', release:'First issue',
       ask:'Help me find my own story in this opening line. Ask me one question.',
-      byAda:'Ada’s picks', pair:'After the last line', listen:'Listen', read:'Read',
+      byAda:'Ada’s pick', pair:'After the last line', read:'Read',
       starters:[
         ['That morning, for the first time, they brought me my coffee before I ordered it.', 'What small detail told you that you belonged in a city?'],
         ['Tucked inside one of my father’s records was a letter in my own handwriting.', 'Save the name on the envelope for the last line.'],
@@ -45,7 +45,7 @@
       follow:'Über das Profil kannst du dieser Person folgen und ihre Beiträge in dein Magazin aufnehmen.', profile:'Zum Profil', join:'Für Reedefined schreiben', desk:'Mit Ada weiterschreiben',
       previous:'Zurück', next:'Weiter', deadline:'Einsendeschluss', release:'Erste Ausgabe',
       ask:'Hilf mir, in diesem ersten Satz meine eigene Geschichte zu finden. Stell mir eine einzige Frage.',
-      byAda:'Adas Auswahl', pair:'Nach der letzten Zeile', listen:'Hören', read:'Lesen',
+      byAda:'Adas Auswahl', pair:'Nach der letzten Zeile', read:'Lesen',
       starters:[
         ['An diesem Morgen stand mein Kaffee zum ersten Mal vor mir, bevor ich ihn bestellt hatte.', 'An welcher Kleinigkeit hast du gemerkt, dass du in einer Stadt zu Hause bist?'],
         ['In einer der Plattenhüllen meines Vaters steckte ein Brief in meiner eigenen Handschrift.', 'Hebe dir den Namen auf dem Umschlag für den letzten Satz auf.'],
@@ -112,18 +112,16 @@
     piano:['Bir tuşa iki kere basın','Play one key twice','Eine Taste, zwei Anschläge'],
     moon:['Beyaz çizginin dönüşü','The white line returns','Die weiße Linie kehrt zurück']
   };
-  const tracks = {A1:'Sunday Morning', A2:'New York After Dark', A3:'The Reading Room',
-                  B1:'Paris Café', B2:'Istanbul Evenings', B3:'Vinyl Stories'};
   const pairs = {
-    food:['milk','A1'], literature:['letter','A3'], fashion:['pocket','B1'], travel:['galata','B2'],
-    design:['algae','A3'], art:['rain','B1'], music:['piano','B3'], nightlife:['moon','A2'],
-    cinema:['rain','A2'], beauty:['pocket','B1'], astrology:['moon','A3'], culture:['letter','B2'],
-    tech:['piano','A2'], sport:['galata','B3']
+    food:'milk', literature:'letter', fashion:'pocket', travel:'galata',
+    design:'algae', art:'rain', music:'piano', nightlife:'moon',
+    cinema:'rain', beauty:'pocket', astrology:'moon', culture:'letter',
+    tech:'piano', sport:'galata'
   };
   function pairing(category,lang) {
     const key = String(category || '').toLowerCase();
-    const [page,code] = Object.hasOwn(pairs,key) ? pairs[key] : ['letter','A3'];
-    return {page, code, name:tracks[code], title:notes[page][['tr','en','de'].indexOf(lang)]};
+    const page = Object.hasOwn(pairs,key) ? pairs[key] : 'letter';
+    return {page, title:notes[page][['tr','en','de'].indexOf(lang)]};
   }
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {excerpt,opening,debuts,pairing};
@@ -156,12 +154,8 @@
     function paint() {
       const lang = language(), c = copy[lang], pick = pairing(category,lang);
       const note = link(pick.title,'notes-'+pick.page+'.html?lang='+lang,'ud-pick');
-      const music = link(pick.name,'jukebox.html?lang='+lang+'&station='+pick.code,'ud-pick');
       note.prepend(el('span','ud-label',c.read+' · '+t('lists.notes')));
-      music.prepend(el('span','ud-label',c.listen+' · Jukebox'));
-      const choices = el('div','ud-choices');
-      choices.append(note,music);
-      root.replaceChildren(el('div','ud-label',c.byAda),el('h2','',c.pair),choices);
+      root.replaceChildren(el('div','ud-label',c.byAda),el('h2','',c.pair),note);
       root.hidden = false;
     }
     paint();

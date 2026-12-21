@@ -32,15 +32,22 @@ for (const [lang,{checked,books,chart}] of Object.entries(editions)) {
         assert.match(book.published,/^\d{4}-(0[1-9]|1[0-2])$/);
         assert.ok(book.published<=checked.slice(0,7));
       }
+      assert.ok(!Object.hasOwn(book,'design'),book.title);
       if (book.cover) {
         assert.match(book.cover,/^[a-z0-9-]+$/);
         assert.ok(book.publisher.trim());
         const bytes=fs.readFileSync('images/books/'+book.cover+'.webp');
         assert.equal(bytes.toString('ascii',8,12),'WEBP');
       } else {
-        assert.match(book.design,/^[a-z-]+$/);
-        assert.ok(css.includes('.rl-'+book.design+'{'),book.title);
+        assert.ok(!book.publisher,'Only credit a publisher for an actual cover');
       }
     }
   });
 }
+
+test('missing or unavailable covers use a decorative book icon',()=>{
+  assert.match(source,/if \(!book\.cover\) return bookIcon\(\)/);
+  assert.match(source,/image\.addEventListener\('error',[\s\S]*?wrap\.replaceWith\(bookIcon\(\)\)/);
+  assert.match(css,/\.rl-book-icon\{/);
+  assert.doesNotMatch(source+css,/rl-design|lists\.design|lists\.placeholder/);
+});

@@ -124,9 +124,4 @@ html:has(.ag-panel[open]){overflow:hidden}
 @media(max-width:420px){.ag-nav{gap:4px;margin-inline:10px}.ag-nav .ag-tab{font-size:12px;padding:3px 1px}}
 @media(max-width:640px){
  body.rd-has-bottom-nav .ag-dock{bottom:calc(84px + env(safe-area-inset-bottom))}
- /* Give transport controls and the magazine menu space while the player is visible. */
- body.rd-jukebox-in-view .ag-dock{top:calc(86px + env(safe-area-inset-top));bottom:auto}
- body.rd-jukebox-in-view .ag-dock .ag-launcher{width:44px;height:44px}
- body.rd-jukebox-in-view .ag-launcher .ag-signature{display:none}
- body.rd-jukebox-in-view .ag-launcher img,body.rd-jukebox-in-view .ag-launcher .ag-face{width:40px;height:40px}
 }
