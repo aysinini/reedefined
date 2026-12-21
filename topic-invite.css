@@ -1,0 +1,35 @@
+/* Keep the contributor index compact, with clear focus and touch feedback. */
+.contrib-tags[data-write-topics]{gap:7px;position:relative}
+.contrib-tags button.tag{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:38px;padding:7px 12px;border:1px solid #c6cec5;border-radius:2px;
+  background:#fff;color:#213e30;font:400 14px/1.35 var(--rd-serif,Georgia,serif);
+  letter-spacing:0;text-transform:none;cursor:pointer;transition:background .15s,color .15s
+}
+.contrib-tags button.tag::after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:1px 1px 0 0}
+.contrib-tags button.tag:is(:hover,:focus-visible,[aria-busy=true]){color:white;background:#234738;border-color:#234738}
+.contrib-tags button.tag[aria-busy=true]{cursor:progress}
+.contrib-tags button.tag:focus-visible,.topic-dialog button:focus-visible{outline:2px solid #a43523;outline-offset:3px}
+#topic-status:not(:empty){display:block;font:400 14px/1.5 var(--rd-sans,Arial,sans-serif);margin-top:10px;color:#294939}
+dialog.topic-dialog:not([open]){display:none!important}
+dialog.topic-dialog{
+  margin:auto;position:fixed;inset:0;box-sizing:border-box;width:min(460px,calc(100vw - 32px));max-width:none;
+  max-height:90vh;max-height:90dvh;padding:clamp(22px,5vw,36px);background:#fffdf6;
+  color:#182920;border:1px solid #dad4c7;text-align:left;overflow:auto;overscroll-behavior:contain
+}
+.topic-dialog::backdrop{background:rgba(17,29,25,.46)}
+.topic-dialog .topic-name{font:650 12px/1.45 var(--rd-sans,Arial,sans-serif);color:#973823;letter-spacing:.13em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin:0}
+.topic-dialog .topic-name:before{content:'';height:2px;width:24px;background:currentColor}
+.topic-dialog h2{color:#182920;margin:18px 0 26px;font:400 clamp(23px,5vw,31px)/1.32 var(--rd-serif,Georgia,serif);letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:pretty;text-transform:none}
+.topic-dialog .topic-actions{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.topic-dialog .topic-actions button{
+  margin:0;padding:10px 0;min-height:44px;width:auto;max-width:100%;height:auto;border-radius:2px;border:0;
+  background:transparent;color:#234738;letter-spacing:0;text-transform:none;font:550 14px/1.4 var(--rd-sans,Arial,sans-serif);cursor:pointer
+}
+.topic-dialog .topic-actions .topic-yes{padding-inline:16px;background:#234738;color:white}
+.topic-dialog .topic-yes:hover{background:#122d23}
+.topic-dialog .topic-no:hover{text-decoration:underline;text-underline-offset:4px}
+.topic-dialog button:disabled{opacity:.6;cursor:progress}
+.topic-dialog .topic-message:not(:empty){font:400 14px/1.5 var(--rd-sans,Arial,sans-serif);margin:14px 0 0;color:#973823}
+@media (pointer:coarse),(max-width:640px){.contrib-tags button.tag{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.contrib-tags button.tag{transition:none}}

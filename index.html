@@ -288,6 +288,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <link rel="stylesheet" href="undiscovered.css">
 <script src="undiscovered.js" defer></script>
 <script src="notes.js" defer></script>
+<link rel="stylesheet" href="topic-invite.css">
+<script src="topic-invite.js" defer></script>
 <link rel="stylesheet" href="ada-reader.css">
 <script src="ada-weekend.js" defer></script>
 <script src="ada-conversation.js" defer></script>
@@ -414,22 +416,23 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
   </div>
 </section>
 <!-- CONTRIBUTOR -->
-<section class="contrib">
+<section class="contrib" id="write">
   <div class="contrib-inner">
     <div class="contrib-left fade">
       <h2 class="contrib-h" data-i18n="idx.contrib_h">Have something worth reading? Write for Reedefined.</h2>
       <p class="contrib-d" data-i18n="idx.contrib_d">Reedefined is built by its contributors. If you write, photograph, review, curate or create, this is your platform. Your column, your voice, your readers.</p>
-      <div class="contrib-tags">
-        <span class="tag" data-i18n="idx.tag_film">Film</span>
-        <span class="tag" data-i18n="cat.literature">Literature</span>
-        <span class="tag" data-i18n="cat.fashion">Fashion</span>
-        <span class="tag" data-i18n="cat.music">Music</span>
-        <span class="tag" data-i18n="cat.food">Food</span>
-        <span class="tag" data-i18n="cat.travel">Travel</span>
-        <span class="tag" data-i18n="idx.tag_photography">Photography</span>
-        <span class="tag" data-i18n="idx.tag_culture">Culture</span>
-        <span class="tag" data-i18n="idx.tag_design">Design</span>
+      <div class="contrib-tags" data-write-topics>
+        <button type="button" class="tag" data-topic="cinema" data-i18n="idx.tag_film">Film</button>
+        <button type="button" class="tag" data-topic="literature" data-i18n="cat.literature">Literature</button>
+        <button type="button" class="tag" data-topic="fashion" data-i18n="cat.fashion">Fashion</button>
+        <button type="button" class="tag" data-topic="music" data-i18n="cat.music">Music</button>
+        <button type="button" class="tag" data-topic="food" data-i18n="cat.food">Food</button>
+        <button type="button" class="tag" data-topic="travel" data-i18n="cat.travel">Travel</button>
+        <button type="button" class="tag" data-topic="photography" data-i18n="idx.tag_photography">Photography</button>
+        <button type="button" class="tag" data-topic="culture" data-i18n="idx.tag_culture">Culture</button>
+        <button type="button" class="tag" data-topic="design" data-i18n="idx.tag_design">Design</button>
       </div>
+      <span id="topic-status" role="status"></span>
       <p class="contrib-more" data-i18n="idx.tags_more">…and everything in between.</p>
     </div>
     <div class="contrib-right">

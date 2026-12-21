@@ -439,6 +439,12 @@ function safeUrl(u){ const s=(u||'').toString().trim(); return /^https?:\/\//i.t
           try{ JSON.parse(d.products || '[]').forEach(p => blocksList.appendChild(buildProductBlockEl(p))); }catch(e){}
         }
       }
+      // A topic invitation always starts a separate, unsaved draft.
+      if (!requested && !d && params.get('new')==='1') {
+        const category=document.getElementById('col-category');
+        const topic=params.get('topic');
+        if(topic && category && [...category.options].some(option=>option.value===topic)) category.value=topic;
+      }
       drafts=createDraftStore({client:sb,uid:session.user.id,read:readColumn,status:draftStatus,id:d?.id,revision:d?.review_revision,
         created:id=>history.replaceState(null,'','?draft='+id)});
       draftStatus(d ? 'ep.draft_saved_check' : '');
@@ -793,6 +799,7 @@ body{background:#fff}
       <option value="literature" data-i18n="cat.literature">Literature</option>
       <option value="travel" data-i18n="cat.travel">Travel</option>
       <option value="art" data-i18n="cat.art">Art</option>
+      <option value="photography" data-i18n="cat.photography">Photography</option>
       <option value="nightlife" data-i18n="cat.nightlife">Nightlife</option>
       <option value="beauty" data-i18n="cat.beauty">Beauty</option>
       <option value="astrology" data-i18n="cat.astrology">Astrology</option>

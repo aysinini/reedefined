@@ -467,13 +467,17 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
       if(becomeBtn) becomeBtn.style.display='';
     }
 
-    window.becomeContributor=async()=>{
-      const {data:{session}}=await sb.auth.getSession();
-      if(!session) return;
-      await sb.auth.updateUser({data:{role:'contrib'}});
-      await sb.from('profiles').update({role:'contrib'}).eq('id',session.user.id);
-      location.href='editor-portal.html';
-    };
+    async function becomeWriter(topic){
+      const {data:{session:current}}=await sb.auth.getSession();
+      if(!current || current.user.id!==session.user.id) throw Error('Session changed');
+      const updated=await sb.auth.updateUser({data:{role:'contrib'}});
+      if(updated.error) throw updated.error;
+      const profile=await sb.from('profiles').update({role:'contrib'}).eq('id',current.user.id);
+      if(profile.error) throw profile.error;
+      location.href=topic ? TopicInvite.destination(topic,'contrib') : 'editor-portal.html';
+    }
+    window.becomeContributor=()=>becomeWriter().catch(()=>alert(t('topic.error')));
+    window.TopicInvite?.offerWriting(role,becomeWriter);
 
     window.__sbSignOut=async()=>{await sb.auth.signOut();location.href='index.html';};
 
@@ -961,6 +965,8 @@ body:not(:has(#my-library:not([hidden]))) a[href="#my-library"]{display:none}
 @media(max-width:640px){.shelf-cover strong{-webkit-line-clamp:3}#before-cta{grid-column:1/-1}#my-library h2{font-size:28px}#before-cta a{font-size:13px}.ns-edition:has(#before-cta:not([hidden])){align-items:start}}
 </style>
 <link rel="stylesheet" href="my-cover.css">
+<link rel="stylesheet" href="topic-invite.css">
+<script src="topic-invite.js" defer></script>
 </head>
 <body><div class="util"><div class="util-l"><div class="live"><div class="ldot"></div><span data-i18n="ticker.live">Issue No. 1 — February 2027 — In the Making</span></div></div><div class="util-r"><a href="newsstand.html" data-i18n="nav.magazine">The Magazine</a><div class="util-sep"></div><a href="portal.html" id="util-signin" data-i18n="nav.signin">Sign In</a><div class="util-sep"></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">EN</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">DE</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">TR</button></div><div class="util-sep"></div><span id="util-date">Loading…</span></div></div><nav class="nav"><div class="nav-inner"><div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><div class="nav-links"><button class="nl " onclick="location.href='index.html'" data-i18n="disc.footer_home">Home</button><button class="nl on" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</button><button class="nl  red" id="write-btn" style="display:none" onclick="location.href='editor-portal.html'" data-i18n="ns.write_cta">Write →</button><button class="nl  red" id="become-contrib-btn" style="display:none" onclick="becomeContributor()" data-i18n="ns.become_contributor">Become a Contributor →</button></div><div class="nav-r" id="nav-r-logged-out"><button class="btn-o" onclick="location.href='portal.html'" data-i18n="nav.signin">Sign In</button><button class="btn-p" onclick="location.href='portal.html'" data-i18n="nav.join">Sign Up →</button></div><div class="nav-r" id="nav-r-logged-in" style="display:none;position:relative">
   <div class="nav-av" id="nav-av" onclick="toggleNavAvMenu()" title="Account" style="cursor:pointer"></div>

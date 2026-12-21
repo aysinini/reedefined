@@ -21,7 +21,7 @@
         update();
       };
     }
-    fetch('notes.html', {mode: 'same-origin'}).then(response => {
+    window.rdNotesReady = fetch('notes.html', {mode: 'same-origin'}).then(response => {
       if (!response.ok) throw new Error('Notes index unavailable');
       return response.text();
     }).then(text => {

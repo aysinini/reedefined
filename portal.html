@@ -357,6 +357,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="session-storage.js"></script>
 <script src="/i18n.js"></script>
+<script src="topic-invite.js"></script>
 <script>
 const SBU='https://gseuejqqwkdjkhxfxxwy.supabase.co';
 const SBK='sb_publishable_0Nmw1mwGx__b_jJHLHBDKg__1OAsRuy';
@@ -374,10 +375,18 @@ let pendingSignup=null; // {email, pw, role} — set once the signup OTP has bee
 // truncates the target path for these auth redirects).
 let inPasswordRecovery=new URLSearchParams(location.search).get('recovery')==='1' || location.hash.includes('type=recovery');
 
+// The selected category is an allow-listed slug, never an arbitrary redirect.
+function portalDestination(role){
+  const fallback=role==='contrib'?'choose.html':'newsstand.html';
+  if(!window.TopicInvite || inPasswordRecovery) return fallback;
+  const topic=TopicInvite.queryTopic();
+  return topic ? TopicInvite.destination(topic,role==='contrib'?'contrib':'reader') : fallback;
+}
+
 async function redirectSignedInUser(session){
   document.querySelector('.main')?.classList.add('rd-busy');
   const {data:p}=await sb.from('profiles').select('role').eq('id',session.user.id).single();
-  location.href=(p&&p.role==='contrib')?'choose.html':'newsstand.html';
+  location.href=portalDestination(p?.role);
 }
 
 // Keep the active step's translation keys in sync with the language switcher.
@@ -543,7 +552,7 @@ async function doSignIn(){
     return;
   }
   const {data:p}=await sb.from('profiles').select('role').eq('id',data.user.id).single();
-  location.href=(p&&p.role==='contrib')?'choose.html':'newsstand.html';
+  location.href=portalDestination(p?.role);
 }
 
 async function doSignUp(){
@@ -598,7 +607,7 @@ async function verifySignupOtp(){
 
   const role=pendingSignup.role;
   pendingSignup=null;
-  location.href=role==='contrib'?'choose.html':'newsstand.html';
+  location.href=portalDestination(role);
 }
 
 async function resendSignupOtp(){
