@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const origin = 'https://desk.test';
 function mockClient() {
-  const session = {user:{id:'writer',user_metadata:{role:'contrib'}},access_token:'test'};
+  const session = {user:{id:'writer',user_metadata:{role:'contrib',full_name:'Deniz Example'}},access_token:'test'};
   window.requests=[]; window.saves=[];
   window.supabase = {createClient:()=>({
     auth:{getSession:async()=>({data:{session}}),onAuthStateChange(fn){window.authEvent=fn;}},
@@ -49,7 +49,17 @@ function mockClient() {
     const click=async selector=>l(selector).click();
     const snap=async file=>{if(process.env.ADA_SCREENSHOTS) await page.screenshot({path:file+'.png'});};
     const tr=async lang=>click('.lang-btn[data-lang="'+lang+'"]');
-    const send=async()=>{await l('#ada-consent').check();await click('#ada-send');};
+    const send=async(include=false)=>{
+      const before=await page.evaluate(()=>requests.length);
+      await click('#ada-send');
+      await l('#ada-preview').waitFor();
+      assert.match(await l('#ada-notice').innerText(),/Anthropic/);
+      assert.equal(await page.evaluate(()=>requests.length),before);
+      assert.equal(await l('#ada-include').isChecked(),false);
+      if(include)await l('#ada-include').check();
+      await click('#ada-consent');
+      await page.waitForFunction(n=>requests.length===n+1,before);
+    };
     const checkWidth=async()=>{
       const dims=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,
         document.querySelector('#ada-scroll').scrollWidth,document.querySelector('#ada-scroll').clientWidth]);
@@ -66,16 +76,22 @@ function mockClient() {
       document.querySelector('.topbar').getBoundingClientRect().bottom);
     await snap('ada-closed');
     await click('.ada-intro');
-    const welcomes={en:'What would you like to write about today?',de:'Worüber möchtest du heute schreiben?',tr:'Bugün ne yazmak istersin?'};
+    const welcomes={en:'What’s been on your mind lately?',de:'Was beschäftigt dich gerade?',tr:'Bugün aklında ne var?'};
     for(const lang of ['en','de','tr']){
       await tr(lang);
-      assert.equal(await l('#ada h3').textContent(),welcomes[lang]);
+      assert.equal(await l('#ada-start h3').textContent(),welcomes[lang]);
       assert.ok(await l('#ada [data-ada]').evaluateAll(nodes=>nodes.every(n=>n.textContent.trim())));
       await l('#ada-question').fill('Question '+lang);
-      assert.ok(await l('#ada-send').isDisabled());
+      assert.ok(await l('#ada-consent').isHidden());
+      assert.match(await l('#ada-greeting').innerText(),/Deniz/);
+      assert.equal(await l('#ada-start button').count(),4);
+      assert.equal(await l('#ada select').count(),0);
+      assert.ok(await l('#ada-settings').isHidden());
       await send();
       await l('#ada-log article').waitFor();
       assert.equal(await page.evaluate(()=>requests.at(-1).body.lang),lang);
+      assert.equal(await page.evaluate(()=>requests.at(-1).body.task),'chat');
+      assert.ok(!await page.evaluate(()=>JSON.stringify(requests).includes('Deniz')));
       assert.equal(await l('#ada-log img').count(),0);
       await click('#ada-clear');
       assert.equal(await l('#ada-log article').count(),0);
@@ -114,14 +130,14 @@ function mockClient() {
     await click('.tb-submit');await l('#submit-overlay.open').waitFor();await page.evaluate(()=>closeSubmit());
     console.log('PASS Selected text isolation, reject, stale guard, apply, explicit save, submission dialog');
     await click('#ada-clear');
-    await click('#ada-notes');await l('#ada-note').fill('Selected post');
+    await click('#ada-clip');await click('#ada-notes');await l('#ada-note').fill('Selected post');
     await l('#ada-file').setInputFiles({name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('My note')});
     await l('#ada-files').setInputFiles('images/ada-editor.webp');
     await l('#ada-photos img').waitFor();
     assert.equal(await page.evaluate(()=>requests.length),6);
-    await click('#ada-settings summary');
+    await click('#ada-options');
     await l('#ada-preference').fill('Short sentences');
-    await l('#ada-remember').check();
+    await l('#ada-remember').check();await click('#ada-done');
     await send();
     const sent=await page.evaluate(()=>requests.at(-1).body);
     assert.equal(sent.note,'Selected post\nMy note');assert.equal(sent.passage,'');assert.equal(sent.previous,'');
@@ -129,12 +145,12 @@ function mockClient() {
     assert.ok(!JSON.stringify(sent).includes('webp'));
     assert.equal(await l('#ada-photos img').count(),0);
     assert.equal(await l('#ada-note').inputValue(),'');
-    await l('#ada-include').check();await l('#ada-question').fill('And then?');await send();
+    await l('#ada-question').fill('And then?');await send(true);
     assert.match(await page.evaluate(()=>requests.at(-1).body.previous),/Feedback/);
     await click('#ada-clear');
     assert.equal(await page.evaluate(()=>localStorage.getItem('rd-ada-style-v1:writer')),'Short sentences');
     assert.ok(!await page.evaluate(()=>JSON.stringify(localStorage).includes('Selected post')));
-    await click('#ada-settings summary');await click('#ada-erase');
+    await click('#ada-options');await click('#ada-erase');await click('#ada-done');
     assert.equal(await page.evaluate(()=>localStorage.getItem('rd-ada-style-v1:writer')),null);
     console.log('PASS Note, selected social post, photo re-encoding, opt-in previous turn, preference deletion');
     await page.evaluate(()=>window.fail=true);await l('#ada-question').fill('A request');await send();
@@ -147,6 +163,61 @@ function mockClient() {
     await page.evaluate(()=>{window.hold=false;window.authEvent('SIGNED_OUT',null);});
     assert.ok(!await l('#ada').isVisible());
     console.log('PASS Quota error, clearing while pending, logout');
+    await page.goto(origin+'/editor-portal.html?ada=1');
+    await l('#ada[open]').waitFor();
+    await tr('en');
+    await click('#ada-draft');
+    assert.ok(await l('#ada-note').isHidden());
+    assert.match(await l('#ada-question').getAttribute('placeholder'),/Paste/);
+    await click('#ada-mode');
+    await click('#ada-start [data-mode="ideas"]');
+    assert.ok(await l('#ada-brief').isVisible());
+    await click('#ada-mode');
+    await click('#ada-start [data-mode="challenge"]');
+    await l('#ada-question').fill('Every city should ban cars.');
+    await l('#ada-question').press('Enter');
+    assert.ok(await l('#ada-consent').isVisible());
+    assert.equal(await page.evaluate(()=>requests.length),0);
+    await click('#ada-edit');
+    await l('#ada-question').fill('All cities should ban cars.');
+    await send();
+    assert.equal(await page.evaluate(()=>requests.at(-1).body.task),'challenge');
+    assert.equal(await page.evaluate(()=>requests.at(-1).body.message),'All cities should ban cars.');
+    await l('#ada-question').fill('Second question');await send();
+    assert.equal(await page.evaluate(()=>requests.at(-1).body.previous),'');
+    await click('#ada-clear');
+    await page.evaluate(()=>setBodyPlainText('My opening line.\n\nA better opening.'));
+    await click('#ada-draft');
+    assert.equal(await l('#ada-selection blockquote').textContent(),'My opening line.\n\nA better opening.');
+    await click('#ada-send');
+    assert.match(await l('#ada-summary').innerText(),/better opening/);
+    await click('#ada-close');
+    await click('.ada-intro');
+    assert.ok(await l('#ada-consent').isHidden());
+    assert.equal(await page.evaluate(()=>requests.length),2);
+    await send();
+    assert.equal(await page.evaluate(()=>requests.at(-1).body.task),'review');
+    assert.equal(await page.evaluate(()=>requests.at(-1).body.passage),'My opening line.\n\nA better opening.');
+    await click('#ada-clear');
+    const chooser=page.waitForEvent('filechooser');
+    await click('#ada-explore');
+    await (await chooser).setFiles('images/ada-editor.webp');
+    await l('#ada-photos img').waitFor();
+    await click('#ada-send');
+    assert.equal(await l('#ada-preview img').count(),1);
+    assert.equal(await page.evaluate(()=>requests.length),3);
+    await tr('de');
+    assert.ok(await l('#ada-consent').isHidden());
+    await click('#ada-photos button');
+    await click('#ada-mode');
+    for(const mode of ['titles','adapt','copy','evidence']){
+      await click('#ada-more');
+      await click('#ada-tools [data-mode="'+mode+'"]');
+      assert.ok(await l('#ada-brief').isVisible());
+      await click('#ada-mode');
+    }
+    assert.equal(await page.evaluate(()=>requests.length),3);
+    console.log('PASS Four conversation starters, edit before sending, optional history, photo preview and language change');
     for(const width of [320,390,768,1024,1440]){
       await page.setViewportSize({width,height:844});
       await page.goto(origin+'/editor-portal.html');
@@ -154,6 +225,16 @@ function mockClient() {
       await click(width<=950?'.ada-mobile':'.ada-intro');
       await l('#ada[open]').waitFor();
       await snap('ada-'+width);await checkWidth();
+      const bounds=await l('#ada-send').boundingBox();
+      assert.ok(bounds.y>=0&&bounds.y+bounds.height<=844 && bounds.width>=44);
+      await l('#ada-question').fill('a day in my life');
+      await click('#ada-send');
+      assert.match(await l('#ada-summary').innerText(),/a day in my life/);
+      assert.equal(await page.evaluate(()=>requests.length),0);
+      await page.keyboard.press('Escape');
+      assert.ok(await l('#ada-preview').isHidden());
+      assert.equal(await l('#ada-question').inputValue(),'a day in my life');
+      await checkWidth();
       await page.keyboard.press('Escape');
       assert.ok(!await l('#ada').isVisible());
       assert.ok(await l('#col-category').isVisible());

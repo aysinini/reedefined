@@ -77,3 +77,24 @@ test('no actionable replacement for ideas, evidence, long or missing text',async
     const r=await call({body});assert.equal(r.data.replacement,'');
   }
 });
+
+test('editorial tasks route the writer’s words as data without applying automatic changes', async () => {
+  for (const [task, instruction] of [
+    ['chat', /one surprising, answerable question/],
+    ['challenge', /vulnerable assumption/],
+    ['review', /better opening/],
+    ['ideas', /actually visible/]
+  ]) {
+    const message = 'A day in my life by the pier';
+    const result = await call({body:{task, message, lang:'en'}});
+    assert.equal(result.status, 200);
+    const model = JSON.parse(result.calls.at(-1).body);
+    assert.match(model.system, instruction);
+    assert.ok(!model.system.includes(message));
+    assert.equal(JSON.parse(model.messages[0].content.at(-1).text).authorRequest, message);
+    assert.equal(result.data.replacement, '');
+  }
+  const rejected = await call({body:{task:'challenge',consent:false}});
+  assert.equal(rejected.status, 400);
+  assert.equal(rejected.calls.length, 2);
+});
