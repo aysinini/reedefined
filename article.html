@@ -28,6 +28,8 @@
 <script src="session-storage.js"></script>
 <script src="i18n.js"></script>
 <script src="/reader-access.js"></script>
+<link rel="stylesheet" href="undiscovered.css">
+<script src="undiscovered.js"></script>
 <style>
 :root{
   --ink:#0C0C0C;--mid:#3A3A3A;--muted:#4A4A4A;--light:#6B6B6B;
@@ -531,7 +533,7 @@ async function loadArticle(){
     ${photosHtml}
     ${videosHtml}
     ${shopHtml}
-    ${isPreview ? '' : `<div class="a-share-end">${shareHtml('end')}</div>`}
+    ${isPreview ? '' : `<aside id="rd-afterword" hidden></aside><div class="a-share-end">${shareHtml('end')}</div>`}
 
     <div class="engage-row">
       <button class="like-btn" id="like-btn" onclick="toggleLike(${a.id})">
@@ -556,6 +558,7 @@ async function loadArticle(){
     wrap.querySelectorAll('.engage-row,.comments-section,#a-translate-cta').forEach(el => el.remove());
     return;
   }
+  window.RDOpenings?.afterword(a.category);
   renderTranslateCta();
 
   loadLikes(a.id, session);

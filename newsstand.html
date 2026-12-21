@@ -486,6 +486,8 @@ footer.site-ft{background:var(--ink);padding:60px 32px 34px}.ft-w{max-width:1400
 
   window.setNewsstandCategory = function(cat){
     activeCategory = cat;
+    document.getElementById('undiscovered').toggleAttribute('data-filtered',cat!=='all');
+    document.querySelector('[data-ud-nav]').toggleAttribute('data-filtered',cat!=='all');
     window.filterReadingLists?.(cat);
     renderContributorsGrid();
     loadIssueArticles(cat);
@@ -911,6 +913,8 @@ body:not(.has-issue) [data-reader-only],.flip-cta-btn[hidden],#issue-contents[hi
 <link rel="stylesheet" href="reading-lists.css">
 <script src="reading-lists.js" defer></script>
 <script src="jukebox.js" defer></script>
+<link rel="stylesheet" href="undiscovered.css">
+<script src="undiscovered.js" defer></script>
 <script src="notes.js" defer></script>
 <link rel="stylesheet" href="ada-reader.css">
 <script src="ada-weekend.js" defer></script>
@@ -956,6 +960,7 @@ body:not(:has(#my-library:not([hidden]))) a[href="#my-library"]{display:none}
 .shelf-actions a:hover{text-decoration:underline}
 @media(max-width:640px){.shelf-cover strong{-webkit-line-clamp:3}#before-cta{grid-column:1/-1}#my-library h2{font-size:28px}#before-cta a{font-size:13px}.ns-edition:has(#before-cta:not([hidden])){align-items:start}}
 </style>
+<link rel="stylesheet" href="my-cover.css">
 </head>
 <body><div class="util"><div class="util-l"><div class="live"><div class="ldot"></div><span data-i18n="ticker.live">Issue No. 1 — February 2027 — In the Making</span></div></div><div class="util-r"><a href="newsstand.html" data-i18n="nav.magazine">The Magazine</a><div class="util-sep"></div><a href="portal.html" id="util-signin" data-i18n="nav.signin">Sign In</a><div class="util-sep"></div><div style="display:flex;gap:6px;align-items:center"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">EN</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">DE</button><span style="color:rgba(255,255,255,.3)">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:inherit;letter-spacing:inherit;cursor:pointer;padding:0;color:rgba(255,255,255,.8)">TR</button></div><div class="util-sep"></div><span id="util-date">Loading…</span></div></div><nav class="nav"><div class="nav-inner"><div class="nav-logo" onclick="goHome()" style="display:flex;align-items:center;gap:10px;"><img class="rd-brand-wordmark" src="brand-wordmark.svg" alt="Reedefined" width="160" height="37" style="display:block;width:clamp(112px,16vw,160px);height:auto;max-width:100%;object-fit:contain"></div><div class="nav-links"><button class="nl " onclick="location.href='index.html'" data-i18n="disc.footer_home">Home</button><button class="nl on" onclick="location.href='newsstand.html'" data-i18n="nav.magazine">The Magazine</button><button class="nl  red" id="write-btn" style="display:none" onclick="location.href='editor-portal.html'" data-i18n="ns.write_cta">Write →</button><button class="nl  red" id="become-contrib-btn" style="display:none" onclick="becomeContributor()" data-i18n="ns.become_contributor">Become a Contributor →</button></div><div class="nav-r" id="nav-r-logged-out"><button class="btn-o" onclick="location.href='portal.html'" data-i18n="nav.signin">Sign In</button><button class="btn-p" onclick="location.href='portal.html'" data-i18n="nav.join">Sign Up →</button></div><div class="nav-r" id="nav-r-logged-in" style="display:none;position:relative">
   <div class="nav-av" id="nav-av" onclick="toggleNavAvMenu()" title="Account" style="cursor:pointer"></div>
@@ -969,7 +974,7 @@ body:not(:has(#my-library:not([hidden]))) a[href="#my-library"]{display:none}
 </div></div></nav>
 <!-- Language switcher for phones/tablets (the .util bar holding it is hidden there) -->
 <div class="lang-m" role="group" aria-label="Language"><button class="lang-btn" data-lang="en" onclick="setLang('en');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">EN</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="de" onclick="setLang('de');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">DE</button><span class="lang-sep" aria-hidden="true">/</span><button class="lang-btn" data-lang="tr" onclick="setLang('tr');renderUtilDate();loadHoroscopeWidget();window.refreshShelfLanguage?.();applyUtilSignin()" style="background:none;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0">TR</button></div>
-<div class="sec-strip"><div class="ss  on" onclick="ssel(this,'all')" data-i18n="cat.all">All</div><a class="ss" style="text-decoration:none" href="#jukebox">Jukebox</a><div class="ss" onclick="ssel(this,'culture')" data-i18n="cat.culture">Culture</div><div class="ss" onclick="ssel(this,'sport')" data-i18n="cat.sport">Sport</div><div class="ss" onclick="ssel(this,'cinema')" data-i18n="cat.cinema">Cinema</div><div class="ss" onclick="ssel(this,'fashion')" data-i18n="cat.fashion">Fashion</div><div class="ss" onclick="ssel(this,'music')" data-i18n="cat.music">Music</div><div class="ss" onclick="ssel(this,'food')" data-i18n="cat.food">Food</div><div class="ss" onclick="ssel(this,'literature')" data-i18n="cat.literature">Literature</div><div class="ss" onclick="ssel(this,'travel')" data-i18n="cat.travel">Travel</div><div class="ss" onclick="ssel(this,'art')" data-i18n="cat.art">Art</div><div class="ss" onclick="ssel(this,'nightlife')" data-i18n="cat.nightlife">Nightlife</div><div class="ss" onclick="ssel(this,'beauty')" data-i18n="cat.beauty">Beauty</div><div class="ss" onclick="if(document.body.classList.contains('has-issue')) location.href='magazine-reader.html?horoscope=1'; else ssel(this,'astrology')" data-i18n="cat.astrology">Astrology</div><div class="ss" onclick="ssel(this,'design')" data-i18n="cat.design">Design</div><div class="ss" onclick="ssel(this,'tech')" data-i18n="cat.tech">Tech</div></div>
+<div class="sec-strip"><div class="ss  on" onclick="ssel(this,'all')" data-i18n="cat.all">All</div><a class="ss" style="text-decoration:none" hidden data-ud-nav href="#undiscovered"></a><a class="ss" style="text-decoration:none" href="#jukebox">Jukebox</a><div class="ss" onclick="ssel(this,'culture')" data-i18n="cat.culture">Culture</div><div class="ss" onclick="ssel(this,'sport')" data-i18n="cat.sport">Sport</div><div class="ss" onclick="ssel(this,'cinema')" data-i18n="cat.cinema">Cinema</div><div class="ss" onclick="ssel(this,'fashion')" data-i18n="cat.fashion">Fashion</div><div class="ss" onclick="ssel(this,'music')" data-i18n="cat.music">Music</div><div class="ss" onclick="ssel(this,'food')" data-i18n="cat.food">Food</div><div class="ss" onclick="ssel(this,'literature')" data-i18n="cat.literature">Literature</div><div class="ss" onclick="ssel(this,'travel')" data-i18n="cat.travel">Travel</div><div class="ss" onclick="ssel(this,'art')" data-i18n="cat.art">Art</div><div class="ss" onclick="ssel(this,'nightlife')" data-i18n="cat.nightlife">Nightlife</div><div class="ss" onclick="ssel(this,'beauty')" data-i18n="cat.beauty">Beauty</div><div class="ss" onclick="if(document.body.classList.contains('has-issue')) location.href='magazine-reader.html?horoscope=1'; else ssel(this,'astrology')" data-i18n="cat.astrology">Astrology</div><div class="ss" onclick="ssel(this,'design')" data-i18n="cat.design">Design</div><div class="ss" onclick="ssel(this,'tech')" data-i18n="cat.tech">Tech</div></div>
 <div class="page">
   <div class="ih">
     <div class="ih-g">
@@ -999,6 +1004,8 @@ body:not(:has(#my-library:not([hidden]))) a[href="#my-library"]{display:none}
         <div style="font-family:var(--C);font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:12px" data-i18n="ns.flip_eyebrow">Digital Edition</div>
         <div style="font-family:var(--H);font-style:italic;font-weight:400;font-size:30px;color:var(--ink);margin-bottom:6px" id="edition-heading" data-i18n="flip.pending">Your issue is taking shape</div>
         <div style="font-family:var(--H);font-size:13px;color:var(--muted)" id="edition-info" role="status" data-i18n="common.loading">Loading…</div>
+        <button type="button" id="mc-design" aria-haspopup="dialog" aria-controls="mc-dialog" hidden></button>
+        <span id="mc-status" role="status"></span>
       </div>
       <div id="before-cta" hidden>
         <p id="before-lead"></p>
@@ -1050,6 +1057,7 @@ body:not(:has(#my-library:not([hidden]))) a[href="#my-library"]{display:none}
     <button id="shelf-retry" type="button" data-i18n="shelf.retry">Try again</button></p>
   <ol id="past-issues"></ol>
 </section>
+<section id="undiscovered" hidden></section>
 <section id="notes" class="nl-section nl-stand" data-notes="stand">
   <header class="nl-heading">
     <div>
@@ -1196,7 +1204,38 @@ if(isIOS && !isInStandalone && !localStorage.getItem('pwa-dismissed') && !window
   }, 3000);
 }
 </script>
+<dialog id="mc-dialog" aria-labelledby="mc-title">
+  <form autocomplete="off">
+    <h2 id="mc-title" data-mc="0"></h2>
+    <button class="mc-close" type="button">×</button>
+    <div class="mc-grid">
+      <div class="mc-sample" aria-hidden="true">
+        <small data-issue-date="full"></small><strong dir="auto">Reedefined</strong>
+      </div>
+      <div>
+        <label for="mc-name" data-mc="1"></label>
+        <input id="mc-name" name="masthead" type="text" dir="auto" maxlength="26" placeholder="Reedefined" aria-describedby="mc-local">
+        <fieldset>
+          <legend data-mc="2"></legend>
+          <div class="mc-palette">
+            <label><input type="radio" name="ink" data-ink="claret" value="claret" checked><span data-mc="3"></span></label>
+            <label><input type="radio" name="ink" data-ink="pine" value="pine"><span data-mc="4"></span></label>
+            <label><input type="radio" name="ink" data-ink="navy" value="navy"><span data-mc="5"></span></label>
+            <label><input type="radio" name="ink" data-ink="umber" value="umber"><span data-mc="6"></span></label>
+          </div>
+        </fieldset>
+        <p data-mc="7" id="mc-local"></p>
+        <p id="mc-error" role="alert"></p>
+        <div class="mc-buttons">
+          <button type="submit" class="mc-save" data-mc="8"></button>
+          <button type="button" id="mc-restore" data-mc="9" hidden></button>
+        </div>
+      </div>
+    </div>
+  </form>
+</dialog>
 <script src="/i18n.js"></script>
+<script src="my-cover.js" defer></script>
 <script src="/reader-access.js"></script>
 <script src="mobile-navigation.js" defer></script>
 </body></html>

@@ -634,7 +634,13 @@
       }
     };
     refresh();
-    if (location.hash === '#ada' || new URLSearchParams(location.search).get('ada') === '1') open();
+    const params = new URLSearchParams(location.search);
+    if (location.hash === '#ada' || params.get('ada') === '1') {
+      // Only accept the index of a house prompt, never text from the URL.
+      const seed = window.RDOpenings?.opening(params.get('opening'),typeof getLang === 'function' ? getLang() : lang());
+      if (seed && !$('question').value) $('question').value = seed;
+      open();
+    }
   };
 })();
 

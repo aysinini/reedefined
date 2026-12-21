@@ -334,6 +334,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 </style>
 <link rel="stylesheet" href="illustrated-pages.css">
 <link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="undiscovered.css">
+<script src="undiscovered.js" defer></script>
 <script src="notes.js" defer></script>
 </head>
 <body>
@@ -433,19 +435,7 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <!-- PAGE BODY -->
 <div class="page-body">
 
-  <!-- ── FEATURED PUBLIC ISSUES ──
-       Hidden: no code fills #featured-grid yet (there is no "featured"
-       data in Supabase), so this showed as an empty heading. Remove
-       `hidden` once something renders .feat-card items into the grid. -->
-  <section id="featured-sec" hidden>
-  <div class="sec-head">
-    <span class="sec-title" data-i18n="discover.featured">Featured This Month</span>
-    <span class="sec-sub" data-i18n="disc.featured_sub">Hand-picked public issues</span>
-  </div>
-
-  <div class="featured-grid" id="featured-grid"></div>
-  </section>
-
+<section id="undiscovered" hidden></section>
 <section id="notes" class="nl-section nl-discover" data-notes="discover">
   <header class="nl-heading">
     <div>
@@ -537,6 +527,7 @@ let contribLoading = true; // until loadRealContributors() has answered
 
 // ── RENDER CONTRIBUTORS ──
 function renderContribs(){
+  document.getElementById('undiscovered').toggleAttribute('data-filtered',activeFilter!=='all' || !!searchQuery);
   const grid = document.getElementById('contrib-grid');
   if(contribLoading){
     // Not "No contributors match" while Supabase is still answering

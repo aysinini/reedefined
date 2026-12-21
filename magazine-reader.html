@@ -646,6 +646,7 @@ body[data-reader-pending] > :not(#reader-loading),body:not([data-reader-pending]
 #reader-loading{margin:auto;padding:2rem;color:#54514b;background:#fff;font:16px/1.6 var(--rd-sans,sans-serif);text-align:center}
 #reader-loading a{display:block;color:inherit}
 </style>
+<link rel="stylesheet" href="my-cover.css">
 </head>
 <body data-reader-pending>
 <p id="reader-loading" role="status"><span data-i18n="common.loading">Loading…</span><a href="newsstand.html" data-i18n="dash.newsstand">Newsstand</a></p>
@@ -725,6 +726,7 @@ body[data-reader-pending] > :not(#reader-loading),body:not([data-reader-pending]
 <script src="session-storage.js"></script>
 <script src="/i18n.js"></script>
 <script src="/reader-access.js"></script>
+<script src="my-cover.js"></script>
 <script>
 // Issue dates come from the ISSUE object in i18n.js. Most labels below sit
 // under CSS text-transform:uppercase, which turns Turkish i into I instead
@@ -1260,9 +1262,12 @@ function monoCover(){
   const lead = CONTRIBUTIONS[0];
   const photo = readerPhoto(lead);
   const number = basePages().length;
-  return `<section class="rd-front" aria-label="${escMR(t('mr.label_cover'))}">
+  const cover = window.RDMyCover?.get(readerUser);
+  const design = cover ? ` data-ink="${escMR(cover.ink)}"${cover.name.length>14 ? ' data-long' : ''}` : '';
+  return `<section class="rd-front"${design} aria-label="${escMR(t('mr.label_cover'))}">
     <div class="rd-front-kicker"><span>${escMR(tUp('idx.hero_eyebrow'))}</span><span>01</span></div>
-    <img class="rd-front-logo" src="brand-wordmark.svg" width="1240" height="282" alt="Reedefined">
+    ${cover?.name ? `<div class="mc-masthead" dir="auto">${escMR(cover.name)}</div>` :
+      '<img class="rd-front-logo" src="brand-wordmark.svg" width="1240" height="282" alt="Reedefined">'}
     <button class="rd-lead" type="button" onclick="jumpToPage(${number})">
       ${photo ? `<span class="rd-lead-photo"><img src="${safeUrlMR(photo.url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true;this.parentElement.style.display='none'"></span>` : ''}
       <span class="rd-lead-cat">${escMR(tUp('mr.cover_story'))}</span>

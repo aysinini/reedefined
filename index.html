@@ -285,6 +285,8 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 <link rel="stylesheet" href="reading-lists.css">
 <script src="reading-lists.js" defer></script>
 <script src="jukebox.js" defer></script>
+<link rel="stylesheet" href="undiscovered.css">
+<script src="undiscovered.js" defer></script>
 <script src="notes.js" defer></script>
 <link rel="stylesheet" href="ada-reader.css">
 <script src="ada-weekend.js" defer></script>
@@ -355,11 +357,13 @@ html{scroll-padding-top:calc(80px + env(safe-area-inset-top))}
 </section>
 
 <nav class="rl-links">
+  <a hidden data-ud-nav href="#undiscovered"></a>
   <a href="#notes" data-i18n="lists.notes">In the Margins</a>
   <a href="#literature" data-i18n="cat.literature">Literature</a>
   <a href="#music" data-i18n="cat.music">Music</a>
   <a href="#jukebox">Jukebox</a>
 </nav>
+<section id="undiscovered" class="ud-home" hidden></section>
 <section id="notes" class="nl-section nl-home" data-notes="home">
   <header class="nl-heading">
     <div>

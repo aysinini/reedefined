@@ -1,0 +1,48 @@
+/* The same four inks are used in the dialog, thumbnail and Flip Reader. */
+[data-ink="claret"]{--mc-ink:#66261f}
+[data-ink="pine"]{--mc-ink:#234436}
+[data-ink="navy"]{--mc-ink:#213953}
+[data-ink="umber"]{--mc-ink:#974529}
+.rd-front[data-ink],.ns-edition .rd-thumbnail[data-ink],.mc-sample[data-ink]{background:var(--mc-ink);color:#fff9ee}
+.mc-masthead,.ns-edition .rd-thumbnail[data-ink] strong,.mc-sample strong{
+  display:block;font:italic 400 12cqw/1.1 var(--rd-serif,'Libre Baskerville',Georgia,serif);text-align:center;letter-spacing:-.055em;
+  overflow-wrap:anywhere;white-space:normal;text-wrap:balance;text-transform:none;color:inherit
+}
+.rd-front .mc-masthead{margin:5% 0 7%}
+.rd-front[data-long] .mc-masthead,.ns-edition .rd-thumbnail[data-ink][data-long] strong,.mc-sample[data-long] strong{font-size:8.8cqw}
+.ns-edition .rd-thumbnail[data-ink]{overflow:hidden}
+.ns-edition .rd-thumbnail[data-ink] .rd-art,.ns-edition .rd-thumbnail[data-ink] strong:before{display:none}
+.ns-edition .rd-thumbnail[data-ink] strong{inset:14% 6% auto;position:absolute;border-top:1px solid #fff9ee88;padding-top:10%}
+.ns-edition .rd-thumbnail[data-ink]:after,.mc-sample:after{content:"";position:absolute;bottom:6%;left:6%;right:6%;aspect-ratio:480/252;background:url("cover-bay.svg") center/contain no-repeat}
+.rd-front[data-ink] .rd-lead:not(:has(.rd-lead-photo:not([hidden])))::before{content:"";display:block;width:100%;flex:1 0 28cqw;max-height:58cqw;background:url("cover-bay.svg") center/contain no-repeat;margin-bottom:4%}
+#mc-design[hidden],#mc-dialog [hidden],#mc-dialog:not([open]){display:none!important}
+#mc-design,#mc-dialog button{cursor:pointer;background:transparent;color:#214b3b;letter-spacing:normal;text-transform:none;border:0;border-radius:0;padding:0;min-height:44px;font:550 14px/1.4 var(--rd-sans,Arial,sans-serif);text-align:left}
+#mc-design{display:block;text-decoration:underline;text-underline-offset:4px;margin:6px 0 -7px}
+#mc-dialog{margin:auto;width:min(670px,calc(100vw - 28px));max-width:none;max-height:90vh;max-height:90dvh;padding:0;border:1px solid #d6d1c5;background:#fffdf7;color:#23261f;overflow:auto;overscroll-behavior:contain}
+#mc-dialog::backdrop{background:#10241c88}
+#mc-dialog form{padding:clamp(18px,4vw,36px);font:500 14px/1.5 var(--rd-sans,Arial,sans-serif);text-align:left}
+#mc-dialog h2{margin:0 40px 24px 0;font:400 clamp(24px,4vw,34px)/1.25 var(--rd-serif,Georgia,serif);letter-spacing:-.04em}
+#mc-dialog .mc-close{position:absolute;right:10px;top:10px;min-width:44px;font:400 25px Arial;text-align:center}
+.mc-grid{display:grid;grid-template-columns: minmax(0,4fr) minmax(0,6fr);align-items:center;gap:26px}
+.mc-sample{position:relative;container-type:inline-size;box-shadow:0 6px 12px #50382626;aspect-ratio:3/4}
+.mc-sample small{position:absolute;inset:5% 6% auto;font:500 5.3cqw/1.2 var(--rd-sans,Arial,sans-serif)}
+.mc-sample strong{position:absolute;inset:14% 6% auto;border-top:1px solid #fff9ee88;padding-top:10%}
+#mc-dialog input[type=text]{box-sizing:border-box;font:400 16px/1.4 var(--rd-sans,Arial,sans-serif);color:#191b16;background:white;width:100%;margin:6px 0 16px;border:1px solid #b0b0a7;border-radius:0;padding:10px}
+#mc-dialog fieldset{margin:0;padding:0;border:0;min-width:0}
+#mc-dialog legend{padding:0 0 3px}
+#mc-dialog .mc-palette{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}
+#mc-dialog .mc-palette label{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:13px}
+#mc-dialog input[type=radio]{appearance:none;flex:none;width:24px;height:24px;margin:3px;border-radius:50%;border:2px solid #fffdf7;background:var(--mc-ink);cursor:pointer}
+#mc-dialog input[type=radio]:checked{box-shadow:0 0 0 2px var(--mc-ink)}
+#mc-dialog button:focus-visible,#mc-dialog input:focus-visible,#mc-design:focus-visible{outline:2px solid #a13223;outline-offset:4px}
+#mc-dialog p{font:400 13px/1.5 var(--rd-sans,Arial,sans-serif);color:#52564c;margin:12px 0}
+#mc-dialog #mc-error{color:#972a1d}
+.mc-buttons{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center}
+#mc-dialog .mc-save{padding:8px 18px;background:#224b39;color:white}
+#mc-status{font:400 13px/1.45 var(--rd-sans,Arial,sans-serif);color:#224b39}
+@media(max-width:600px){
+  #mc-dialog .mc-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .mc-sample{width:min(136px,26vh);margin:auto}
+  #mc-dialog h2{margin-bottom:16px}
+  #mc-dialog .mc-palette label{font-size:12px;gap:5px}
+}
