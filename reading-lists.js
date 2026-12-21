@@ -4,44 +4,46 @@
   const section = document.getElementById('lists');
   if (!section) return;
   const playlist = '37i9dQZEVXbMDoHDwVN2tF';
-  const checked = '2026-12-19';
+  // Spotify's playlist last_updated date and our verification date can differ.
+  const playlistUpdated = '2026-12-20';
+  const checked = '2026-12-21';
   // Weekly editions. A verified press cover is stored locally, otherwise use
-  // a Reedefined typographic design. Keep the three check dates independent.
+  // a typographic placeholder. Keep the three check dates independent.
   const editions = {
     "tr": {
-      "checked": "2026-12-20",
-      "chart": ["Kitapyurdu","https://www.kitapyurdu.com/index.php?list_id=16&route=product/list"],
+      "checked": "2026-12-21",
+      "chart": ["BKM Kitap","https://www.bkmkitap.com/cok-satan-kitaplar"],
       "books": [
-        {"kind":"award","title":"Sardunyalar Güneşe Bayılır","author":"Başak Arslan","award":"Sait Faik Hikâye Armağanı 2026","href":"https://selyayincilik.com/kitap/sardunyalar-gunese-bayilir-1950","design":"bloom"},
-        {"kind":"award","title":"Kırmızı Buğday","author":"Ahmet Büke","award":"Orhan Kemal Roman Armağanı 2026","href":"https://www.orhankemal.org/v05/odul_tr.htm","design":"grain"},
-        {"kind":"new","title":"La Mancha Rehberi","author":"Ali Ayçil","published":"2026-12","href":"https://iletisim.com.tr/kitap/la-mancha-rehberi/11056","design":"hills"},
-        {"kind":"new","title":"Kanın Hükmü","author":"Maurizio De Giovanni","translator":"Bülent Ayyıldız","published":"2026-12","href":"https://iletisim.com.tr/kitap/kanin-hukmu/11058","design":"noir"},
-        {"kind":"classic","title":"Kürk Mantolu Madonna","author":"Sabahattin Ali","href":"https://www.yapikrediyayinlari.com.tr/kurk-mantolu-madonna-butun-yapitlari.aspx","design":"portrait"},
-        {"kind":"ada","title":"Görünmez Kentler","author":"Italo Calvino","translator":"Işıl Saatçıoğlu","note":"Her akşam bir kent okuyun. Bakalım hangisinde kendi sokağınızı bulacaksınız.","href":"https://www.yapikrediyayinlari.com.tr/gorunmez-kentler.aspx","design":"city"}
+        {"kind":"award","title":"Şimdi Dönecek Dünya","author":"Burçe Bahadır","award":"Sait Faik Hikâye Armağanı 2025","href":"https://iletisim.com.tr/kitap/simdi-donecek-dunya/10546","design":"bloom"},
+        {"kind":"award","title":"Bir Dava","author":"Ayhan Geçgin","award":"Orhan Kemal Roman Armağanı 2020","href":"https://metiskitap.com/catalog/book/36569","design":"noir"},
+        {"kind":"new","title":"Sarkaç Ritmi","author":"Behçet Çelik","published":"2026-12","href":"https://iletisim.com.tr/kitap/sarkac-ritmi/11052","design":"stars"},
+        {"kind":"new","title":"Forsyte Efsanesi","author":"John Galsworthy","translator":"Mîna Urgan","published":"2026-12","href":"https://iletisim.com.tr/kitap/forsyte-efsanesi/11053","design":"arch"},
+        {"kind":"classic","title":"Mai ve Siyah","author":"Halit Ziya Uşaklıgil","href":"https://iletisim.com.tr/kitap/mai-ve-siyah-elestirel-basim/9563","design":"city"},
+        {"kind":"ada","title":"Korkuyu Beklerken","author":"Oğuz Atay","note":"Kitaba adını veren öyküde kapıya kulak verin. Sizce anlatıcı ne zaman dışarıdan çok kendi evinden korkmaya başlıyor?","href":"https://iletisim.com.tr/kitap/korkuyu-beklerken/7067","design":"eclipse"}
       ]
     },
     "de": {
-      "checked": "2026-12-20",
+      "checked": "2026-12-21",
       "chart": ["SPIEGEL · Thalia","https://www.thalia.de/themenwelten/spiegel-bestseller/best-spiegel-literatur"],
       "books": [
-        {"kind":"award","title":"Die Lücken","author":"Shida Bazyar","award":"Deutscher Buchpreis 2026","href":"https://www.deutscher-buchpreis.de/news/eintrag/die-luecken-ist-der-roman-des-jahres-2026/","cover":"die-luecken","publisher":"Kiepenheuer & Witsch"},
-        {"kind":"award","title":"Unwucht","author":"Sarah Elena Müller","award":"Schweizer Buchpreis 2026","href":"https://www.schweizerbuchpreis.ch/unwucht/","cover":"unwucht","publisher":"Limmat Verlag"},
-        {"kind":"new","title":"Amazonen","author":"Don DeLillo als Cleo Birdwell","translator":"Frank Heibert","published":"2026-11","href":"https://www.kiwi-verlag.de/buch/cleo-birdwell-amazonen-9783462056099","cover":"amazonen","publisher":"Kiepenheuer & Witsch"},
-        {"kind":"new","title":"Stumme Fjorde","author":"Michael Hjorth & Bjarni Thorsson","translator":"Wibke Kuhn","published":"2026-11","href":"https://www.rowohlt.de/buch/michael-hjorth-bjarni-thorsson-stumme-fjorde-9783805201322","cover":"stumme-fjorde","publisher":"Rowohlt Wunderlich"},
-        {"kind":"classic","title":"Schachnovelle","author":"Stefan Zweig","href":"https://www.suhrkamp.de/buch/stefan-zweig-schachnovelle-t-9783458359012","cover":"schachnovelle","publisher":"Insel Verlag"},
-        {"kind":"ada","title":"Die Wand","author":"Marlen Haushofer","note":"Achtet auf die Tiere. An ihnen zeigt sich, was Nähe in der Einsamkeit bedeuten kann.","href":"https://www.ullstein.de/werke/die-wand/taschenbuch/9783548605715","cover":"die-wand","publisher":"Ullstein"}
+        {"kind":"award","title":"Hey guten Morgen, wie geht es dir?","author":"Martina Hefter","award":"Deutscher Buchpreis 2024","href":"https://www.klett-cotta.de/produkt/martina-hefter-hey-guten-morgen-wie-geht-es-dir-9783608123531-t-8828","cover":"hey-guten-morgen","publisher":"Klett-Cotta"},
+        {"kind":"award","title":"Echtzeitalter","author":"Tonio Schachinger","award":"Deutscher Buchpreis 2023","href":"https://www.rowohlt.de/buch/tonio-schachinger-echtzeitalter-9783499010118","cover":"echtzeitalter","publisher":"Rowohlt Taschenbuch"},
+        {"kind":"new","title":"Die Schwestern","author":"Jonas Hassen Khemiri","translator":"Ursel Allenstein","published":"2026-12","href":"https://www.rowohlt.de/buch/jonas-hassen-khemiri-die-schwestern-9783499014208","cover":"die-schwestern","publisher":"Rowohlt Taschenbuch"},
+        {"kind":"new","title":"Wörtersee","author":"Bettina Rust","published":"2026-12","href":"https://www.rowohlt.de/buch/bettina-rust-woertersee-9783499020261","cover":"woertersee","publisher":"Rowohlt Polaris"},
+        {"kind":"classic","title":"Radetzkymarsch","author":"Joseph Roth","href":"https://www.suhrkamp.de/buch/joseph-roth-radetzkymarsch-t-9783458351764","cover":"radetzkymarsch","publisher":"Insel Verlag"},
+        {"kind":"ada","title":"Der Spaziergang","author":"Robert Walser","note":"Lies den ersten Satz laut. Wie lange braucht Walser, um aus dem Haus zu kommen, und wie schnell ist er dann die Treppe hinunter?","href":"https://www.suhrkamp.de/buch/robert-walser-der-spaziergang-t-9783458194491","cover":"der-spaziergang","publisher":"Insel Verlag"}
       ]
     },
     "en": {
-      "checked": "2026-12-20",
+      "checked": "2026-12-21",
       "chart": ["Bookshop.org","https://bookshop.org/lists/bestselling-books-in-fiction"],
       "books": [
-        {"kind":"award","title":"The End of Everything","author":"M. John Harrison","award":"Booker Prize 2026","href":"https://thebookerprizes.com/media-centre/press-releases/the-end-of-everything-by-m-john-harrison-wins-the-booker-prize-2026","design":"eclipse"},
-        {"kind":"award","title":"Taiwan Travelogue","author":"Yáng Shuāng-zǐ","translator":"Lin King","award":"International Booker Prize 2026","href":"https://thebookerprizes.com/the-booker-library/books/taiwan-travelogue","design":"waves"},
-        {"kind":"new","title":"Rabbit Rabbit","author":"Jennifer E. Smith","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/830015/rabbit-rabbit-by-jennifer-e-smith/9798217375196/","design":"pair"},
-        {"kind":"new","title":"Night on the Galactic Railroad","author":"Kenji Miyazawa","published":"2026-12","translator":"Asa Yoneda & David Boyd","href":"https://www.penguinrandomhouse.com/books/781849/night-on-the-galactic-railroad-by-kenji-miyazawa-illustrated-by-osamu-tsukasa-translated-from-the-japanese-by-asa-yoneda-and-david-boyd/9781962770309/","design":"stars"},
-        {"kind":"classic","title":"The Enchanted April","author":"Elizabeth von Arnim","href":"https://www.penguinrandomhouse.com/books/318861/the-enchanted-april-by-elizabeth-von-arnim-introduction-by-brenda-bowen/9780143107736/","design":"arch"},
-        {"kind":"ada","title":"A Month in the Country","author":"J. L. Carr","note":"Watch what happens to Tom as he uncovers a medieval mural, one patch of paint at a time.","href":"https://www.penguinrandomhouse.com/books/24451/a-month-in-the-country-by-jl-carr-introduction-by-michael-hoyroyd/","design":"fields"}
+        {"kind":"award","title":"Flesh","author":"David Szalay","award":"Booker Prize 2025","href":"https://www.penguin.co.uk/books/420940/flesh-by-szalay-david/9781529932423","design":"portrait"},
+        {"kind":"award","title":"Heart Lamp","author":"Banu Mushtaq","translator":"Deepa Bhasthi","award":"International Booker Prize 2025","href":"https://www.penguin.co.in/book/heart-lamp/","design":"bloom"},
+        {"kind":"new","title":"Exhumation","author":"Nicholas Binge","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/804814/exhumation-by-nicholas-binge/9798217179183/","design":"noir"},
+        {"kind":"new","title":"The Ruiners","author":"Ellena Savage","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/827741/the-ruiners-by-ellena-savage/9781646223503/","design":"arch"},
+        {"kind":"classic","title":"Passing","author":"Nella Larsen","href":"https://www.penguinrandomhouse.com/books/696665/passing-by-nella-larsen-with-an-introduction-by-brit-bennett/","design":"pair"},
+        {"kind":"ada","title":"The Summer Book","author":"Tove Jansson","translator":"Thomas Teal","note":"Linger over the tiny Venice Sophia and her grandmother build. Which of them takes the fate of the city more seriously?","href":"https://www.penguinrandomhouse.com/books/643099/the-summer-book-movie-tie-in-edition-by-tove-jansson-translated-from-the-swedish-by-thomas-teal-introduction-by-kathryn-davis/9798896230595/","design":"waves"}
       ]
     }
   };
@@ -50,7 +52,7 @@
   const tracks = [
     ['Last Christmas','Wham!','2FRnf9qhLbvw8fu4IBXx78'],
     ['All I Want for Christmas Is You','Mariah Carey','0bYg9bo50gSsH3LtXe2SQn'],
-    ["Rockin’ Around the Christmas Tree",'Brenda Lee','2EjXfH91m7f8HiJN1yQg97'],
+    ["Rockin' Around The Christmas Tree",'Brenda Lee','2EjXfH91m7f8HiJN1yQg97'],
     ['Jingle Bell Rock','Bobby Helms','7vQbuQcyTflfCIOu3Uzzya']
   ];
   const external = (name,href) => {
@@ -98,11 +100,11 @@
   library.deck.replaceWith(bookStamp);
   bookStamp.append(library.deck,booksDate);
   const sources = make('div','rl-sources');
-  const artCredit = make('small','rl-art-credit');
   library.box.append(sources);
   const music = column('music','lists.music','lists.snapshot');
   const date = make('time');
-  date.setAttribute('datetime',checked);
+  date.setAttribute('datetime',playlistUpdated);
+  date.dataset.checked = checked;
   const stamp = make('div','rl-date');
   music.deck.replaceWith(stamp);
   stamp.append(music.deck,date);
@@ -114,7 +116,7 @@
     function typeset() {
       const design = make('span','rl-design rl-'+(book.design || 'fields'));
       design.append(make('span','rl-by',book.author),make('span','rl-name',book.title));
-      wrap.title = t('lists.design');
+      wrap.title = t('lists.placeholder');
       wrap.replaceChildren(design);
     }
     if (book.cover) {
@@ -124,7 +126,7 @@
       image.decoding = 'async';
       image.addEventListener('error',typeset,{once:true});
       image.src = 'images/books/'+book.cover+'.webp';
-      wrap.title = '© '+book.publisher;
+      wrap.title = book.publisher;
       wrap.append(image);
     } else {
       typeset();
@@ -160,13 +162,14 @@
     const fullDate = {day:'numeric',month:'long',year:'numeric'};
     booksDate.setAttribute('datetime',booksChecked);
     booksDate.textContent = fmtIssueDate(booksChecked,fullDate,lang);
-    date.textContent = fmtIssueDate(checked,fullDate,lang);
+    date.textContent = fmtIssueDate(playlistUpdated,fullDate,lang);
+    date.title = t('lists.checked')+' '+fmtIssueDate(checked,fullDate,lang);
     library.list.replaceChildren(...books.map(book=>bookEntry(book,lang)));
     const publishers = [...new Set(books.filter(book=>book.cover).map(book=>book.publisher))];
-    const credits = publishers.length ? [t('lists.covers')+' © '+publishers.join(', ')] : [];
-    if (books.some(book=>!book.cover)) credits.push(t('lists.design'));
-    artCredit.textContent = credits.join(' · ');
-    sources.replaceChildren(make('h3','',t('lists.bestsellers')),external(chart[0]+' ↗',chart[1]),artCredit);
+    sources.replaceChildren(make('h3','',t('lists.bestsellers')),external(chart[0]+' ↗',chart[1]));
+    if (publishers.length) {
+      sources.append(make('small','rl-art-credit',t('lists.covers')+' · '+publishers.join(', ')));
+    }
   }
   showEdition();
   // Refresh only the literature and timestamps. Leave an open player playing.
