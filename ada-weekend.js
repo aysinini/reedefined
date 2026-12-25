@@ -2,63 +2,63 @@
 // Check dates and source links before changing the Friday edition.
 window.AdaWeekend = {
   "weekly": {
-    "friday": "2026-12-18",
+    "friday": "2026-12-25",
     "books": {
       "tr": {
-        "title": "Görünmez Kentler",
-        "author": "Italo Calvino",
-        "href": "https://www.yapikrediyayinlari.com.tr/gorunmez-kentler.aspx"
+        "title": "Kar",
+        "author": "Orhan Pamuk",
+        "href": "https://iletisim.com.tr/kitap/kar/7568"
       },
       "de": {
-        "title": "Die Wand",
-        "author": "Marlen Haushofer",
-        "href": "https://www.ullstein.de/werke/die-wand/taschenbuch/9783548605715"
+        "title": "Bergkristall",
+        "author": "Adalbert Stifter",
+        "href": "https://www.reclam.de/produktdetail/bergkristall-9783150039120"
       },
       "en": {
-        "title": "A Month in the Country",
-        "author": "J. L. Carr",
-        "href": "https://www.penguinrandomhouse.com/books/24451/a-month-in-the-country-by-jl-carr-introduction-by-michael-hoyroyd/"
+        "title": "Small Things Like These",
+        "author": "Claire Keegan",
+        "href": "https://groveatlantic.com/book/small-things-like-these/"
       }
     },
     "film": {
-      "title": "The Red Balloon",
-      "credit": "Albert Lamorisse · 1956",
-      "href": "https://www.criterion.com/films/886-the-red-balloon"
+      "title": "The Snowman",
+      "credit": "Dianne Jackson · 1982",
+      "href": "https://www.thesnowman.com/about/"
     },
     "exhibit": {
-      "title": "The Surrealist Book · Tomorrow Lives in Mirrors",
-      "credit": "MoMA · New York",
-      "until": "2027-01-23",
-      "href": "https://www.moma.org/calendar/exhibitions/5918"
+      "title": "Shara Hughes · Sink In",
+      "credit": "ALBERTINA · Wien",
+      "until": "2027-02-28",
+      "href": "https://www.albertina.at/ausstellungen/shara-hughes/"
     },
     "song": {
-      "title": "Blue in Green",
-      "credit": "Miles Davis",
-      "href": "https://milesdavis.com/track/blue-in-green-5/"
+      "title": "River",
+      "credit": "Joni Mitchell",
+      "href": "https://jonimitchell.com/music/song.cfm?id=8"
     },
     "find": {
-      "title": "Closer to Johannes Vermeer",
-      "credit": "Rijksmuseum",
-      "href": "https://www.rijksmuseum.nl/en/story/closer-to-johannes-vermeer"
+      "title": "Snowflake Bentley",
+      "credit": "Wilson A. Bentley · Jericho Historical Society",
+      "href": "https://snowflakebentley.com/images"
     },
     "intro": {
-      "tr": "Bu hafta ayrıntıların peşindeyim. Paris’te bir kırmızı balonla başla, Vermeer’in ışığıyla bitir.",
-      "en": "A weekend for noticing small things. Start with a red balloon in Paris and finish with Vermeer’s light.",
-      "de": "Ein Wochenende für kleine Entdeckungen. Fang mit einem roten Ballon in Paris an und hör mit Vermeers Licht auf."
+      "tr": "Kars sokaklarından tek bir kar tanesine geçelim. Bentley’nin fotoğraflarına bakınca sen de bir şehir planı görüyor musun?",
+      "en": "Join Bill Furlong on his coal rounds, then fly over the rooftops with the snowman. Which house would you stop at?",
+      "de": "Bei Stifter verschwindet der Weg im Schnee. Bei Bentley hat jede Flocke klare Konturen. Ich würde das Buch neben den Fotos aufschlagen."
     }
   },
   "cities": [
-    {"name":"Nürnberg","lat":49.452,"lon":11.077,"aliases":"Nuremberg Nurnberg","art":["Neues Museum Nürnberg","https://www.nmn.de/de/"],"events":["Stadt Nürnberg","https://www.nuernberg.de/internet/veranstaltungskalender/"],"books":["Buchhandlung Jakob","https://www.buch-jakob.de/shop/magazine/139821/veranstaltungen.html"],"pick":{"title":"Danner-Preis-Ausstellung 2026","until":"2027-04-04","href":"https://www.nmn.de/de/programm/ausstellungen/danner-preis-ausstellung-2026.htm","tip":{"tr":"Bir vitrinin önünde dur. Buradan evine tek bir parça götürsen hangisi olurdu?","en":"Stop at one display case. If you could take just one piece home, which would it be?","de":"Bleib vor einer Vitrine stehen. Welches Stück würdest du mit nach Hause nehmen?"}}},
-    {"name":"München","lat":48.137,"lon":11.575,"aliases":"Munich Münih","art":["Haus der Kunst","https://www.hausderkunst.de/kalender/ausstellungen"],"events":["Münchner Philharmoniker","https://www.mphil.de/kalender/"],"books":["Literaturhaus München","https://www.literaturhaus-muenchen.de/programm/kalender-lm/"],"pick":{"title":"Tomás Saraceno · Verwobene Welten","until":"2027-05-23","href":"https://www.hausderkunst.de/eintauchen/tomas-saraceno","tip":{"tr":"Havada asılı bir heykelin gölgesi de esere dâhil mi sence?","en":"Does the shadow of a floating sculpture belong to the work?","de":"Gehört der Schatten einer schwebenden Skulptur auch zum Werk?"}}},
-    {"name":"Berlin","lat":52.52,"lon":13.405,"aliases":"","art":["Berlinische Galerie","https://berlinischegalerie.de/ausstellungen"],"events":["Berlin.de","https://www.berlin.de/land/kalender/index.php"],"books":["Literaturhaus Berlin","https://www.literaturhaus-berlin.de/programm"],"pick":{"title":"Jeewi Lee · Residual Memories","until":"2027-04-05","href":"https://berlinischegalerie.de/ausstellungen","tip":{"tr":"Bir mekânın hafızası olsaydı, ilk hangi izi saklardı?","en":"If a room had a memory, which trace would it keep?","de":"Welche Spur würde ein Raum bewahren, wenn er ein Gedächtnis hätte?"}}},
-    {"name":"Hamburg","lat":53.55,"lon":9.994,"aliases":"","art":["Hamburger Kunsthalle","https://www.hamburger-kunsthalle.de/de/unsere-ausstellungen"],"events":["Elbphilharmonie","https://www.elbphilharmonie.de/de/programm"],"books":["Literaturhaus Hamburg","https://www.literaturhaus-hamburg.de/programm/"],"pick":{"title":"David Novros · Painting","until":"2027-02-21","href":"https://www.hamburger-kunsthalle.de/de/ausstellungen/david-novros","tip":{"tr":"Bir adım geri çekil. Tablo nerede bitiyor, duvar nerede başlıyor?","en":"Take a step back. Where does the painting end and the wall begin?","de":"Geh einen Schritt zurück. Wo endet das Bild und wo beginnt die Wand?"}}},
-    {"name":"İstanbul","lat":41.008,"lon":28.978,"aliases":"Istanbul","art":["İstanbul Modern","https://www.istanbulmodern.org/"],"events":["İKSV","https://iksv.org/tr/etkinlikler/etkinlikler"],"books":["SALT Beyoğlu","https://saltonline.org/tr/salt-beyoglu"],"pick":{"title":"Akıp Giden Şehir","until":"2027-06-27","href":"https://www.istanbulmodern.org/sergi/akip-giden-sehir","tip":{"tr":"İstanbul’u bu kez sudan seyret. Kıyıda tanıdığın ilk yapıyı bul.","en":"Look at Istanbul from the water. Which building on the shore do you recognise first?","de":"Sieh Istanbul vom Wasser aus. Welches Gebäude am Ufer erkennst du zuerst?"}}},
-    {"name":"Ankara","lat":39.933,"lon":32.86,"aliases":"","art":["Erimtan Arkeoloji ve Sanat Müzesi","https://erimtanmuseum.org/index.php/tr/koleksiyon"],"events":["Bilkent Senfoni Orkestrası","https://bso.bilkent.edu.tr/tr/index.php/sezon-konserleri/"],"books":["Dost Kitabevi","https://dostkitabevi.com/contactus"],"pick":{"title":"Erimtan","until":null,"href":"https://erimtanmuseum.org/index.php/tr/koleksiyon","tip":{"tr":"Mühür taşlarına yakından bak. Bir imza yerine hangi şekli seçerdin?","en":"Look closely at the seal stones. Which shape would you use as a signature?","de":"Schau dir die Siegelsteine an. Welches Motiv wäre deine Unterschrift?"}}},
-    {"name":"İzmir","lat":38.42,"lon":27.14,"aliases":"Izmir","art":["Lucien Arkas Sanat Merkezi","https://arkassanatmerkezi.com/"],"events":["İzmir Kültür Sanat","https://kultursanat.izmir.bel.tr/"],"books":["İZKİTAP","https://www.kitapizmir.com/tr"],"pick":{"title":"Lumina · Renk ve Işık Sanatı","until":"2027-02-14","href":"https://arkassanat.com/portfolio/lumina-renk-ve-isik-sanati/","tip":{"tr":"Önce ışığı takip et. Renk nerede değişmeye başlıyor?","en":"Follow the light first. Where does the colour start to shift?","de":"Folge zuerst dem Licht. Wo beginnt die Farbe zu wechseln?"}}},
-    {"name":"London","lat":51.507,"lon":-0.128,"aliases":"Londra","art":["The National Gallery","https://www.nationalgallery.org.uk/whats-on/"],"events":["Southbank Centre","https://www.southbankcentre.co.uk/whats-on/"],"books":["London Review Bookshop","https://www.londonreviewbookshop.co.uk/events"],"pick":{"title":"Van Eyck · The Portraits","until":"2027-04-11","href":"https://www.nationalgallery.org.uk/exhibitions/van-eyck-the-portraits","tip":{"tr":"Portrelerde önce ellere bak. Yüzlerin sakladığı bir şey anlatıyorlar mı?","en":"Look at the hands first. Do they give away anything the faces hide?","de":"Schau zuerst auf die Hände. Verraten sie etwas, das die Gesichter verbergen?"}}},
-    {"name":"New York","lat":40.713,"lon":-74.006,"aliases":"NYC","art":["MoMA","https://www.moma.org/calendar/exhibitions/"],"events":["Lincoln Center","https://www.lincolncenter.org/home?lang=en"],"books":["McNally Jackson","https://mcnallyjackson.com/events/list/upcoming-events?page=0"],"pick":{"title":"The Surrealist Book · Tomorrow Lives in Mirrors","until":"2027-01-23","href":"https://www.moma.org/calendar/exhibitions/5918","tip":{"tr":"Bir kitabın sayfalarını çevirmeden de hikâyesini okuyabilir misin?","en":"Can you read the story of a book without turning a page?","de":"Kannst du die Geschichte eines Buches lesen, ohne umzublättern?"}}},
-    {"name":"San Francisco","lat":37.775,"lon":-122.419,"aliases":"SF","art":["SFMOMA","https://www.sfmoma.org/exhibitions/"],"events":["San Francisco Symphony","https://www.sfsymphony.org/Calendar/"],"books":["Green Apple Books","https://greenapplebooks.com/locations-directions-hours"],"pick":{"title":"Klee Behind the Mask","until":"2027-04-18","href":"https://www.sfmoma.org/exhibition/klee-behind-the-mask/","tip":{"tr":"Klee’nin maskelerinde bir yüzü tanımak için kaç çizgiye ihtiyacın var?","en":"How many lines do you need to see a face in one of Klee’s masks?","de":"Wie viele Linien brauchst du, um in Klees Masken ein Gesicht zu sehen?"}}},
-    {"name":"Wien","lat":48.208,"lon":16.374,"aliases":"Vienna Viyana","art":["Albertina","https://www.albertina.at/ausstellungen/"],"events":["WienTourismus","https://www.wien.info/en/now-on/events"],"books":["Alte Schmiede","https://alte-schmiede.at/literatur"],"pick":{"title":"Picasso – Bacon","until":"2027-01-31","href":"https://www.albertina.at/en/exhibitions/picasso-bacon/","tip":{"tr":"Aynı duyguyu iki farklı ressamın fırçasında ara.","en":"Look for the same feeling in two different painters’ brushstrokes.","de":"Finde dasselbe Gefühl im Pinselstrich zweier Künstler."}}},
-    {"name":"Paris","lat":48.857,"lon":2.352,"aliases":"","art":["Petit Palais","https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions"],"events":["Philharmonie de Paris","https://philharmoniedeparis.fr/fr/agenda"],"books":["Shakespeare and Company","https://www.shakespeareandcompany.com/prepare-your-visit"],"pick":{"title":"Eva Gonzalès","until":"2027-01-24","href":"https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/eva-gonzales","tip":{"tr":"Bir resimdeki en sessiz köşeyi bul. Orası neden dikkatini çekti?","en":"Find the quietest corner of a painting. What drew your eye there?","de":"Finde die stillste Ecke eines Bildes. Was hat deinen Blick dorthin gelenkt?"}}}
+    {"name":"Nürnberg","lat":49.452,"lon":11.077,"aliases":"Nuremberg Nurnberg","art":["Neues Museum Nürnberg","https://www.nmn.de/de/"],"events":["Stadt Nürnberg","https://www.nuernberg.de/internet/veranstaltungskalender/"],"books":["Albrecht-Dürer-Haus","https://museen.nuernberg.de/duererhaus/"],"pick":{"title":"Elke Haarer · Le Rouge et le Noir","until":"2027-02-28","href":"https://www.nmn.de/de/programm/ausstellungen/elke-haarer.htm","tip":{"tr":"Müze 25 Aralık’ta kapalı. Meydandan cepheye bak. Kırmızıyla siyah köşelerde nasıl birleşiyor?","en":"The museum is closed on 25 December. From the square, see how red and black meet at the corners.","de":"Am 25. Dezember ist das Museum geschlossen. Schau vom Platz aus, wie Rot und Schwarz an den Ecken aufeinandertreffen."}}},
+    {"name":"München","lat":48.137,"lon":11.575,"aliases":"Munich Münih","art":["Haus der Kunst","https://www.hausderkunst.de/kalender/ausstellungen"],"events":["Münchner Philharmoniker","https://www.mphil.de/kalender/"],"books":["Literaturhaus München","https://www.literaturhaus-muenchen.de/programm/kalender-lm/"],"pick":{"title":"Tao Schirrmachers Sammlung. Eisbach Treasures","until":"2027-05-16","href":"https://www.hausderkunst.de/eintauchen/tao-schirrmachers-sammlung","tip":{"tr":"Her şey bir altın yüzükle başlamış. Sence yüzük Eisbach’a nasıl düştü?","en":"It started with a gold ring. Give it a story that ends with a splash in the Eisbach.","de":"Alles fing mit einem Goldring an. Wie ist er wohl im Eisbach gelandet?"}}},
+    {"name":"Berlin","lat":52.52,"lon":13.405,"aliases":"","art":["Berlinische Galerie","https://berlinischegalerie.de/ausstellungen"],"events":["Berlin.de","https://www.berlin.de/land/kalender/index.php"],"books":["Literaturhaus Berlin","https://li-be.de/programm/veranstaltungen/"],"pick":{"title":"Lovis Corinth. Dann kam Berlin!","until":"2027-01-25","href":"https://berlinischegalerie.de/ausstellungen/aktuell/lovis-corinth-dann-kam-berlin/","tip":{"tr":"Junge Frau mit Katzen’de önce kedilere bak. Portre için kim daha sabırla poz veriyor?","en":"Start with the cats in Junge Frau mit Katzen. Who’s the most patient sitter?","de":"Schau bei „Junge Frau mit Katzen“ zuerst auf die Katzen. Wer hält am längsten still?"}}},
+    {"name":"Hamburg","lat":53.55,"lon":9.994,"aliases":"","art":["Hamburger Kunsthalle","https://www.hamburger-kunsthalle.de/de/unsere-ausstellungen"],"events":["Elbphilharmonie","https://www.elbphilharmonie.de/de/programm/"],"books":["Literaturhaus Hamburg","https://www.literaturhaus-hamburg.de/programm/"],"pick":{"title":"Carrie Yamaoka","until":"2027-01-10","href":"https://www.hamburger-kunsthalle.de/de/ausstellungen/carrie-yamaoka","tip":{"tr":"Yana doğru bir adım at. Yansıman çekilince resimde ne beliriyor?","en":"Take a step sideways. What comes into view as your reflection slips away?","de":"Geh einen Schritt zur Seite. Was kommt zum Vorschein, wenn dein Spiegelbild verschwindet?"}}},
+    {"name":"İstanbul","lat":41.008,"lon":28.978,"aliases":"Istanbul","art":["İstanbul Modern","https://www.istanbulmodern.org/"],"events":["İstanbul Modern","https://www.istanbulmodern.org/etkinlikler"],"books":["SALT Beyoğlu","https://saltonline.org/tr/salt-beyoglu"],"pick":{"title":"Manuel Çıtak: Kendine Ait Bir Ada","until":"2027-05-23","href":"https://www.istanbulmodern.org/sergi/manuel-citak-kendine-ait-bir-ada","tip":{"tr":"Siyah beyaz kıyı fotoğraflarından birini seç. Kadrajın dışından hangi ses geliyor?","en":"Pick a black-and-white photograph of the shore. What can you hear just beyond the frame?","de":"Such dir eine Schwarzweißaufnahme vom Ufer aus. Was hörst du jenseits des Bildrands?"}}},
+    {"name":"Ankara","lat":39.933,"lon":32.86,"aliases":"","art":["Erimtan Arkeoloji ve Sanat Müzesi","https://erimtanmuseum.org/index.php/tr"],"events":["Erimtan","https://erimtanmuseum.org/index.php/tr/takvim"],"books":["CerModern","https://www.cermodern.org/ziyaret"],"pick":{"title":"BOTANICA: Anadolu’nun Bitkileri","until":"2027-01-10","href":"https://erimtanmuseum.org/index.php/tr/sureli-sergiler","tip":{"tr":"Bir yaprağın damarlarını gözünle çiz. Aynı ayrıntıyı kurutulmuş bir örnekte bulabilir misin?","en":"Trace a leaf vein with your eyes. Can you spot the same detail in a pressed specimen?","de":"Folge einer Blattader mit den Augen. Findest du das gleiche Detail an einer gepressten Pflanze?"}}},
+    {"name":"İzmir","lat":38.42,"lon":27.14,"aliases":"Izmir","art":["Arkas Sanat Alsancak","https://arkassanat.com/center/arkas-sanat-alsancak/"],"events":["Arkas Sanat","https://arkassanat.com/program/"],"books":["Arkas Sanat Bornova","https://arkassanat.com/center/arkas-sanat-bornova/"],"pick":{"title":"Modernin İnşası: André Lhote ve Türkiye’den Öğrencileri","until":"2027-07-10","href":"https://arkassanat.com/portfolio/modernin-insasi-andre-lhote-ve-turkiyeden-ogrencileri/","tip":{"tr":"Eskiz defterlerinde Lhote’un düzeltmelerini ara. Sen hangi çizgiyi olduğu gibi bırakırdın?","en":"Look for Lhote’s corrections in the sketchbooks. Which line would you have left alone?","de":"Such in den Skizzenbüchern nach Lhotes Korrekturen. Welche Linie hättest du stehen lassen?"}}},
+    {"name":"London","lat":51.507,"lon":-0.128,"aliases":"Londra","art":["The National Gallery","https://www.nationalgallery.org.uk/whats-on/"],"events":["The National Gallery","https://www.nationalgallery.org.uk/events"],"books":["London Review Bookshop","https://www.londonreviewbookshop.co.uk/events"],"pick":{"title":"Renoir and Love","until":"2027-01-31","href":"https://www.nationalgallery.org.uk/exhibitions/renoir-and-love","tip":{"tr":"Galeri 25 ve 26 Aralık’ta kapalı. Pazar günü dansçıların ellerine bak. İlk adımı kim atıyor?","en":"The gallery is closed on 25 and 26 December. On Sunday, look at the dancers’ hands. Who’s leading?","de":"Am 25. und 26. Dezember ist die Galerie geschlossen. Schau am Sonntag auf die Hände der Tanzenden. Wer führt?"}}},
+    {"name":"New York","lat":40.713,"lon":-74.006,"aliases":"NYC","art":["Whitney Museum of American Art","https://whitney.org/exhibitions"],"events":["Whitney Museum","https://whitney.org/events"],"books":["McNally Jackson","https://mcnallyjackson.com/events/list/upcoming-events?page=0"],"pick":{"title":"Roy Lichtenstein: Like New","until":"2027-05-10","href":"https://whitney.org/exhibitions/lichtenstein","tip":{"tr":"25 Aralık’ta müze kapalı. Birkaç adım geri çekil. Noktalar ne zaman tek renge dönüşüyor?","en":"Closed on 25 December. Step back until the dots melt into a single colour.","de":"Am 25. Dezember geschlossen. Geh langsam zurück, bis die Punkte zu einer Farbfläche verschmelzen."}}},
+    {"name":"San Francisco","lat":37.775,"lon":-122.419,"aliases":"SF","art":["SFMOMA","https://www.sfmoma.org/exhibitions/"],"events":["SFMOMA","https://www.sfmoma.org/events/"],"books":["Green Apple Books","https://greenapplebooks.com/locations-directions-hours"],"pick":{"title":"2026 SECA Art Award: CrossLypka, Em Kettner, Chanell Stone","until":"2027-05-30","href":"https://www.sfmoma.org/exhibition/2026-seca-art-award-crosslypka-em-kettner-chanell-stone/","tip":{"tr":"25 Aralık’ta müze kapalı. CrossLypka’nın seramiklerinde simetriyi bozan küçücük bir ayrıntı ara.","en":"Closed on 25 December. Hunt for a tiny break in the symmetry of CrossLypka’s ceramics.","de":"Am 25. Dezember geschlossen. Wo gerät die Symmetrie in den Keramiken von CrossLypka aus dem Takt?"}}},
+    {"name":"Wien","lat":48.208,"lon":16.374,"aliases":"Vienna Viyana","art":["Albertina","https://www.albertina.at/ausstellungen/"],"events":["ALBERTINA","https://www.albertina.at/besuch/kalender/"],"books":["Alte Schmiede","https://alte-schmiede.at/programm"],"pick":{"title":"HER STORY · Künstlerinnen der ALBERTINA","until":"2027-02-14","href":"https://www.albertina.at/ausstellungen/kuenstlerinnen-der-albertina/","tip":{"tr":"Vigée Le Brun imzalı çizimde ışık nereden geliyor, mavi kâğıttan mı, beyaz tebeşirden mi?","en":"Look at the blue paper in Vigée Le Brun’s drawing. Where does the light come from, the paper or the white chalk?","de":"Achte bei Vigée Le Brun auf das blaue Papier. Was bringt das Blatt zum Leuchten, das Papier oder die weiße Kreide?"}}},
+    {"name":"Paris","lat":48.857,"lon":2.352,"aliases":"","art":["Petit Palais","https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions"],"events":["Petit Palais","https://www.petitpalais.paris.fr/decouvrir-la-programmation/agenda"],"books":["Shakespeare and Company","https://www.shakespeareandcompany.com/prepare-your-visit"],"pick":{"title":"Bruxelles 1900","until":"2027-04-25","href":"https://www.petitpalais.paris.fr/decouvrir-la-programmation/expositions/bruxelles-1900","tip":{"tr":"25 Aralık’ta müze kapalı. Bir afişteki kıvrımı seç. Bir mücevherde aynı çizgiyi bulabilir misin?","en":"Closed on 25 December. Pick a curve from a poster. Can you find it again in a piece of jewellery?","de":"Am 25. Dezember geschlossen. Such dir einen Schwung auf einem Plakat aus. Findest du ihn in einem Schmuckstück wieder?"}}}
   ]
 };
