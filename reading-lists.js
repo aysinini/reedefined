@@ -5,45 +5,45 @@
   if (!section) return;
   const playlist = '37i9dQZEVXbMDoHDwVN2tF';
   // Spotify's playlist last_updated date and our verification date can differ.
-  const playlistUpdated = '2026-12-20';
-  const checked = '2026-12-21';
+  const playlistUpdated = '2026-12-27';
+  const checked = '2026-12-28';
   // Weekly editions. Only use "cover" and "publisher" for a verified local
   // press image. Otherwise show a book icon. Check each language separately.
   const editions = {
     "tr": {
-      "checked": "2026-12-21",
+      "checked": "2026-12-28",
       "chart": ["BKM Kitap","https://www.bkmkitap.com/cok-satan-kitaplar"],
       "books": [
-        {"kind":"award","title":"Şimdi Dönecek Dünya","author":"Burçe Bahadır","award":"Sait Faik Hikâye Armağanı 2025","href":"https://iletisim.com.tr/kitap/simdi-donecek-dunya/10546"},
-        {"kind":"award","title":"Bir Dava","author":"Ayhan Geçgin","award":"Orhan Kemal Roman Armağanı 2020","href":"https://metiskitap.com/catalog/book/36569"},
-        {"kind":"new","title":"Sarkaç Ritmi","author":"Behçet Çelik","published":"2026-12","href":"https://iletisim.com.tr/kitap/sarkac-ritmi/11052"},
-        {"kind":"new","title":"Forsyte Efsanesi","author":"John Galsworthy","translator":"Mîna Urgan","published":"2026-12","href":"https://iletisim.com.tr/kitap/forsyte-efsanesi/11053"},
-        {"kind":"classic","title":"Mai ve Siyah","author":"Halit Ziya Uşaklıgil","href":"https://iletisim.com.tr/kitap/mai-ve-siyah-elestirel-basim/9563"},
-        {"kind":"ada","title":"Korkuyu Beklerken","author":"Oğuz Atay","note":"Kitaba adını veren öyküde kapıya kulak verin. Sizce anlatıcı ne zaman dışarıdan çok kendi evinden korkmaya başlıyor?","href":"https://iletisim.com.tr/kitap/korkuyu-beklerken/7067"}
+        {"kind":"award","title":"Anatomi Dersi","author":"Ayşegül Devecioğlu","award":"Sait Faik Hikâye Armağanı 2023","href":"https://www.metiskitap.com/catalog/book/37024"},
+        {"kind":"award","title":"Taş ve Gölge","author":"Burhan Sönmez","award":"Orhan Kemal Roman Armağanı 2022","href":"https://iletisim.com.tr/kitap/tas-ve-golge/9995"},
+        {"kind":"new","title":"Çöl","author":"Yılmaz Şener","published":"2026-12","href":"https://iletisim.com.tr/kitap/col/11054"},
+        {"kind":"new","title":"Kanın Hükmü","author":"Maurizio De Giovanni","translator":"Bülent Ayyıldız","published":"2026-12","href":"https://iletisim.com.tr/kitap/kanin-hukmu/11058"},
+        {"kind":"classic","title":"Araba Sevdası","author":"Recaizade Mahmut Ekrem","href":"https://iletisim.com.tr/kitap/araba-sevdasi/8986"},
+        {"kind":"ada","title":"Yazıcı Bartleby","author":"Herman Melville","translator":"Murat Belge","note":"Bartleby’nin her reddinden sonra avukatın açıklamalarına kulak verin. Sizce kimin kendini haklı çıkarmaya daha çok ihtiyacı var?","href":"https://iletisim.com.tr/kitap/yazici-bartleby/10136"}
       ]
     },
     "de": {
-      "checked": "2026-12-21",
+      "checked": "2026-12-28",
       "chart": ["SPIEGEL · Thalia","https://www.thalia.de/themenwelten/spiegel-bestseller/best-spiegel-literatur"],
       "books": [
-        {"kind":"award","title":"Hey guten Morgen, wie geht es dir?","author":"Martina Hefter","award":"Deutscher Buchpreis 2024","href":"https://www.klett-cotta.de/produkt/martina-hefter-hey-guten-morgen-wie-geht-es-dir-9783608123531-t-8828","cover":"hey-guten-morgen","publisher":"Klett-Cotta"},
-        {"kind":"award","title":"Echtzeitalter","author":"Tonio Schachinger","award":"Deutscher Buchpreis 2023","href":"https://www.rowohlt.de/buch/tonio-schachinger-echtzeitalter-9783499010118","cover":"echtzeitalter","publisher":"Rowohlt Taschenbuch"},
-        {"kind":"new","title":"Die Schwestern","author":"Jonas Hassen Khemiri","translator":"Ursel Allenstein","published":"2026-12","href":"https://www.rowohlt.de/buch/jonas-hassen-khemiri-die-schwestern-9783499014208","cover":"die-schwestern","publisher":"Rowohlt Taschenbuch"},
-        {"kind":"new","title":"Wörtersee","author":"Bettina Rust","published":"2026-12","href":"https://www.rowohlt.de/buch/bettina-rust-woertersee-9783499020261","cover":"woertersee","publisher":"Rowohlt Polaris"},
-        {"kind":"classic","title":"Radetzkymarsch","author":"Joseph Roth","href":"https://www.suhrkamp.de/buch/joseph-roth-radetzkymarsch-t-9783458351764","cover":"radetzkymarsch","publisher":"Insel Verlag"},
-        {"kind":"ada","title":"Der Spaziergang","author":"Robert Walser","note":"Lies den ersten Satz laut. Wie lange braucht Walser, um aus dem Haus zu kommen, und wie schnell ist er dann die Treppe hinunter?","href":"https://www.suhrkamp.de/buch/robert-walser-der-spaziergang-t-9783458194491","cover":"der-spaziergang","publisher":"Insel Verlag"}
+        {"kind":"award","title":"Blaue Frau","author":"Antje Rávik Strubel","award":"Deutscher Buchpreis 2021","href":"https://www.fischerverlage.de/buch/antje-ravik-strubel-blaue-frau-9783596708154","cover":"blaue-frau-9783596708154","publisher":"FISCHER Taschenbuch"},
+        {"kind":"award","title":"Archipel","author":"Inger-Maria Mahlke","award":"Deutscher Buchpreis 2018","href":"https://www.rowohlt.de/buch/inger-maria-mahlke-archipel-9783499291562","cover":"archipel-9783499291562","publisher":"Rowohlt Taschenbuch"},
+        {"kind":"new","title":"Papiergeflüster","author":"Susanne Bohne","published":"2026-12","href":"https://www.rowohlt.de/buch/susanne-bohne-papiergefluester-9783499014062","cover":"papiergefluester-9783499014062","publisher":"Rowohlt Taschenbuch"},
+        {"kind":"new","title":"Eine gebrochene Frau","author":"Simone de Beauvoir","translator":"Claudia Marquardt und Amelie Thoma","published":"2026-12","href":"https://www.rowohlt.de/buch/simone-de-beauvoir-eine-gebrochene-frau-9783498007843"},
+        {"kind":"classic","title":"Die Verwandlung / Das Urteil","author":"Franz Kafka","href":"https://www.suhrkamp.de/buch/franz-kafka-die-verwandlung-das-urteil-t-9783458352419","cover":"kafka-9783458352419","publisher":"Insel Verlag"},
+        {"kind":"ada","title":"Siddhartha","author":"Hermann Hesse","note":"Lies die Stelle, an der Siddhartha und der Fährmann dem Fluss lauschen, einmal laut. Wann verschmelzen für dich die vielen Stimmen zu einer einzigen?","href":"https://www.suhrkamp.de/buch/hermann-hesse-siddhartha-t-9783518012277","cover":"siddhartha-9783518012277","publisher":"Suhrkamp Verlag"}
       ]
     },
     "en": {
-      "checked": "2026-12-21",
+      "checked": "2026-12-28",
       "chart": ["Bookshop.org","https://bookshop.org/lists/bestselling-books-in-fiction"],
       "books": [
-        {"kind":"award","title":"Flesh","author":"David Szalay","award":"Booker Prize 2025","href":"https://www.penguin.co.uk/books/420940/flesh-by-szalay-david/9781529932423"},
-        {"kind":"award","title":"Heart Lamp","author":"Banu Mushtaq","translator":"Deepa Bhasthi","award":"International Booker Prize 2025","href":"https://www.penguin.co.in/book/heart-lamp/"},
-        {"kind":"new","title":"Exhumation","author":"Nicholas Binge","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/804814/exhumation-by-nicholas-binge/9798217179183/"},
-        {"kind":"new","title":"The Ruiners","author":"Ellena Savage","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/827741/the-ruiners-by-ellena-savage/9781646223503/"},
-        {"kind":"classic","title":"Passing","author":"Nella Larsen","href":"https://www.penguinrandomhouse.com/books/696665/passing-by-nella-larsen-with-an-introduction-by-brit-bennett/"},
-        {"kind":"ada","title":"The Summer Book","author":"Tove Jansson","translator":"Thomas Teal","note":"Linger over the tiny Venice Sophia and her grandmother build. Which of them takes the fate of the city more seriously?","href":"https://www.penguinrandomhouse.com/books/643099/the-summer-book-movie-tie-in-edition-by-tove-jansson-translated-from-the-swedish-by-thomas-teal-introduction-by-kathryn-davis/9798896230595/"}
+        {"kind":"award","title":"Orbital","author":"Samantha Harvey","award":"Booker Prize 2024","href":"https://groveatlantic.com/book/orbital/"},
+        {"kind":"award","title":"Kairos","author":"Jenny Erpenbeck","translator":"Michael Hofmann","award":"International Booker Prize 2024","href":"https://www.ndbooks.com/book/kairos/"},
+        {"kind":"new","title":"Rabbit Rabbit","author":"Jennifer E. Smith","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/830015/rabbit-rabbit-by-jennifer-e-smith/"},
+        {"kind":"new","title":"Friends","author":"Aurora Venturini","translator":"Kit Maude","published":"2026-12","href":"https://www.penguinrandomhouse.com/books/827744/friends-by-aurora-venturini/9781593768232/"},
+        {"kind":"classic","title":"Persuasion","author":"Jane Austen","href":"https://www.penguinrandomhouse.com/books/286398/persuasion-by-jane-austen-edited-with-an-introduction-and-notes-by-gillian-beer-cover-illustrated-by-coralie-bickford-smith/9780141439686/"},
+        {"kind":"ada","title":"We Have Always Lived in the Castle","author":"Shirley Jackson","note":"Walk through the village with Merricat. Which of her private rules would make you feel safer, and which would make you turn back?","href":"https://www.penguinrandomhouse.com/books/350817/we-have-always-lived-in-the-castle-by-shirley-jackson-afterword-by-jonathan-lethem/9780143039976/"}
       ]
     }
   };
@@ -53,7 +53,7 @@
     ['Last Christmas','Wham!','2FRnf9qhLbvw8fu4IBXx78'],
     ['All I Want for Christmas Is You','Mariah Carey','0bYg9bo50gSsH3LtXe2SQn'],
     ["Rockin' Around The Christmas Tree",'Brenda Lee','2EjXfH91m7f8HiJN1yQg97'],
-    ['Jingle Bell Rock','Bobby Helms','7vQbuQcyTflfCIOu3Uzzya']
+    ['Snowman','Sia','7uoFMmxln0GPXQ0AcCBXRq']
   ];
   const external = (name,href) => {
     const link = document.createElement('a');
