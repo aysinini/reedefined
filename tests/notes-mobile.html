@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In the Margins · Mobile layout checks</title>
+<style>
+ body { font: 16px system-ui; margin: 20px; }
+ section { display: flex; flex-wrap: wrap; gap: 12px; }
+ iframe { border: 1px solid #ccc; display: block; }
+ output { display: block; margin: 14px 0; white-space: pre-wrap; }
+</style>
+<h1>In the Margins · Mobile layout checks</h1>
+<button>Check archive and latest stories</button>
+<output aria-live="polite"></output>
+<section></section>
+<script>
+const start = document.querySelector('button');
+const result = document.querySelector('output');
+async function check(width, lang) {
+  const frame = document.createElement('iframe');
+  frame.title = lang + ' · ' + width + 'px';
+  frame.width = width;
+  frame.height = 720;
+  document.querySelector('section').append(frame);
+  const pages = [new URL('../notes.html?lang=' + lang, location.href)];
+  for (const url of pages) {
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Timeout ' + url.pathname)), 30000);
+      frame.onload = () => { clearTimeout(timer); resolve(); };
+      frame.src = url.href;
+    });
+    const doc = frame.contentDocument;
+    if (!doc) throw Error('Cannot read ' + url.pathname);
+    await doc.fonts.ready;
+    const visible = selector => [...doc.querySelectorAll(selector)].filter(el => el.getClientRects().length);
+    const root = doc.documentElement;
+    const assert = (ok, name) => {
+      if (!ok) throw Error(lang + ' ' + width + ' ' + url.pathname + ' ' + name);
+    };
+    assert(root.lang === lang && visible('h1 [lang]').length === 1 && visible('h1 [lang]')[0].lang === lang, 'language');
+    assert(root.clientWidth <= width && root.scrollWidth <= root.clientWidth, 'horizontal overflow');
+    assert(visible('.nl-credit > span').length === 1, 'byline');
+    if (url === pages[0]) {
+      const links = visible('#notes-contents > li > a');
+      assert(links.length && visible('[data-notes-archive] > li > a').length, 'archive');
+      for (const link of links) {
+        const next = new URL(link.href);
+        assert(next.origin === location.origin && /^\/notes-[a-z0-9-]+(\.html)?$/.test(next.pathname), 'story URL');
+        assert(next.searchParams.get('lang') === lang, 'language link');
+        pages.push(next);
+      }
+    } else {
+      assert(visible('.nl-body').length === 1 && visible('.nl-body aside').length === 1, 'commentary');
+      assert(visible('.nl-sources a').length >= 2, 'sources');
+    }
+  }
+  return lang + ' · ' + width + 'px · ' + pages.length + ' pages passed';
+}
+start.onclick = async () => {
+  start.disabled = true;
+  result.textContent = 'Checking…';
+  document.querySelector('section').replaceChildren();
+  const checks = await Promise.allSettled([check(320,'tr'), check(375,'en'), check(414,'de')]);
+  result.textContent = checks.map(r => r.value || r.reason.message).join('\n');
+  start.disabled = false;
+};
+</script>
+</html>

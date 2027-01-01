@@ -26,7 +26,7 @@
       return response.text();
     }).then(text => {
       const doc = new DOMParser().parseFromString(text, 'text/html');
-      const items = [...doc.querySelectorAll('#notes-contents > li')];
+      const items = [...doc.querySelectorAll('#notes-contents > li, [data-notes-archive] > li')];
       // Share the public archive with the reader guide. Never use a private issue.
       if (mode==='home' || mode==='stand') {
         const labels = (item,field) => Object.fromEntries(['tr','en','de'].map(lang =>
